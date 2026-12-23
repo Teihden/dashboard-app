@@ -55,6 +55,7 @@ export const Btn: IBtn = (props) => {
   } = props;
   const isLink = "href" in props || "to" in props;
   const component = isLink ? "a" : "button";
+  const hasCustomContent = Boolean(children);
 
   return (
     <S.Btn
@@ -73,7 +74,7 @@ export const Btn: IBtn = (props) => {
       {...(style ? { style } : {})}
       {...rest}
     >
-      {children
+      {hasCustomContent
         ? (
             children
           )

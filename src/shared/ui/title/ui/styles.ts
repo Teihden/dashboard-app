@@ -24,9 +24,9 @@ export const getVariantStyles = (
     : variantSet[1];
 
   return css`
-    font-size: ${style?.fontSize};
-    font-weight: ${style?.fontWeight};
-    line-height: ${style?.lineHeight};
+    font-size: ${style.fontSize};
+    font-weight: ${style.fontWeight};
+    line-height: ${style.lineHeight};
   `;
 };
 

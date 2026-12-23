@@ -72,7 +72,7 @@ export const PostCardContainer: IPostCardContainer = (props) => {
   const isLoading = isPostsLoading || isCommentsLoading;
   const isFetching = isPostsFetching || isCommentsFetching;
   const isError = isPostsError || isCommentsError;
-  const isCanLoadMore = (postsData?.posts ?? [])?.length < MAX_LIMIT;
+  const isCanLoadMore = (postsData?.posts ?? []).length < MAX_LIMIT;
 
   useEffect(() => {
     const node = sentinelRef.current;
@@ -121,10 +121,10 @@ export const PostCardContainer: IPostCardContainer = (props) => {
     >
       {(!(isLoading) && !(isError)) && (
         (postsData?.posts ?? []).map(({ id, title, body, reactions }) => {
-          const avatarSrc = pick(avatarImgs, `avatar:${id}`);
-          const mediaSrc = pick(mediaImgs, `media:${id}`);
-          const userName = pick((commentsData?.comments ?? [])?.map(({ user }) => user?.fullName ?? "Amanda"), `user:${id}`);
-          const timestamp = pick(timestamps, `timestamp:${id}`);
+          const avatarSrc = pick(avatarImgs, `avatar:${String(id)}`);
+          const mediaSrc = pick(mediaImgs, `media:${String(id)}`);
+          const userName = pick((commentsData?.comments ?? []).map(({ user }) => user?.fullName ?? "Amanda"), `user:${String(id)}`);
+          const timestamp = pick(timestamps, `timestamp:${String(id)}`);
 
           return (
             <PostCard

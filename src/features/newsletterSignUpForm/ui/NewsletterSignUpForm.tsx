@@ -54,8 +54,15 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
           {
             loading: tCommon(($) => $.loading),
 
-            success: ({ message }) => message ? message : tFeatures(($) => $.newsletter.success),
-            error: ({ message }) => message ? message : tCommon(($) => $.errorOccurred),
+            // An empty server message should still show the localized fallback.
+            success: ({ message }) => {
+              const hasMessage = !!message;
+              return hasMessage ? message : tFeatures(($) => $.newsletter.success);
+            },
+            error: ({ message }) => {
+              const hasMessage = !!message;
+              return hasMessage ? message : tCommon(($) => $.errorOccurred);
+            },
 
           },
         );

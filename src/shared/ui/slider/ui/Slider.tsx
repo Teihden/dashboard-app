@@ -141,7 +141,7 @@ export const Slider: ISlider = (props) => {
     const [ swiper ] = data;
 
     if (swiper.el.matches(":hover") && swiper.autoplay?.running) {
-      swiper.autoplay?.stop();
+      swiper.autoplay.stop();
 
       if (!autoplayListenerAddedRef.current) {
         /**
@@ -209,11 +209,11 @@ export const Slider: ISlider = (props) => {
         onSlideChange={(swiper: TSwiper) => {
           updatePaginationButtonState(swiper);
         }}
-        onAutoplayTimeLeft={swiperConfig?.autoplay
-          ? (swiper: TSwiper, time: number, progress: number) => {
-              handleAutoplay.call(swiper, time, progress);
-            }
-          : () => {}}
+        onAutoplayTimeLeft={(swiper: TSwiper, time: number, progress: number) => {
+          if (swiperConfig.autoplay) {
+            handleAutoplay.call(swiper, time, progress);
+          }
+        }}
         onResize={(swiper: TSwiper) => {
           handleResize.call(swiper);
         }}
@@ -244,7 +244,7 @@ export const Slider: ISlider = (props) => {
             setThumbsSwiper(swiper);
           }}
         >
-          {thumbsSlides?.map((slide, i) => {
+          {thumbsSlides.map((slide, i) => {
             return (
               <SwiperSlide
                 key={i}

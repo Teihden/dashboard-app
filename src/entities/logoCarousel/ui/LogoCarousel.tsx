@@ -13,15 +13,13 @@ import { useState } from "react";
  */
 export const LogoCarousel: ILogoCarousel = (props) => {
   const {
-    items = [],
+    items,
     ...rest
   } = props;
   const [ animationState, setAnimationState ] = useState("running");
 
   /**
    * Pauses the logo animation while the carousel is hovered.
-   *
-   * @returns void
    */
   const handlePointerEnter = () => {
     setAnimationState("paused");
@@ -29,8 +27,6 @@ export const LogoCarousel: ILogoCarousel = (props) => {
 
   /**
    * Resumes the logo animation when the pointer leaves the carousel.
-   *
-   * @returns void
    */
   const handlePointerLeave = () => {
     setAnimationState("running");
@@ -49,7 +45,7 @@ export const LogoCarousel: ILogoCarousel = (props) => {
       >
         {items?.map(({ src, width, height, alt }, i) => (
           <S.Btn
-            key={`${alt}-${i}`}
+            key={`${String(alt)}-${String(i)}`}
             forwardedAs={Link}
             to={"/"}
             variant={"blank"}

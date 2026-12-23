@@ -65,7 +65,7 @@ export const IndexPage: FC = () => {
         <Suspense
           fallback={(
             <ContentLoader
-              viewBox={`0 0 1652 ${getSliderContentLoaderHeight()}`}
+              viewBox={`0 0 1652 ${String(getSliderContentLoaderHeight())}`}
               height={getSliderContentLoaderHeight()}
               width={1652}
               title={"Slider"}
@@ -145,7 +145,7 @@ export const IndexPage: FC = () => {
         <Suspense
           fallback={(
             <ContentLoader
-              viewBox={`0 0 1652 ${getSliderContentLoaderHeight()}`}
+              viewBox={`0 0 1652 ${String(getSliderContentLoaderHeight())}`}
               height={getSliderContentLoaderHeight()}
               width={1652}
               title={"Latest Videos"}

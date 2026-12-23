@@ -1,4 +1,4 @@
-import type { RouteObject } from "react-router";
+import type { RouteObject, UIMatch } from "react-router";
 import type { resources } from "@shared/i18n/resources";
 
 export type TThemeMode = "light" | "dark";
@@ -16,6 +16,8 @@ export interface IRouteHandle {
   navLabelKey?: TWidgetPageLabelKey;
   showInMenu?: boolean;
 }
+
+export type TAppRouteMatch = UIMatch<unknown, IRouteHandle | undefined>;
 
 export type TAppRouteObject = RouteObject & {
   handle?: IRouteHandle;

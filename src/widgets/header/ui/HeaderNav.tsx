@@ -8,9 +8,8 @@ import { Tooltip } from "react-tooltip";
 import { Btn } from "@shared/ui/btn";
 import { Stack } from "@bedrock-layout/primitives";
 import { Link, useMatches } from "react-router";
-import type { UIMatch } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { IRouteHandle } from "@shared/types";
+import type { TAppRouteMatch } from "@shared/types";
 
 /**
  * Renders the header navigation with a page list inside a tooltip.
@@ -24,7 +23,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
     pages = [],
   } = props;
   const { t } = useTranslation([ "widgets" ]);
-  const matches = useMatches() as UIMatch<unknown, IRouteHandle>[];
+  const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false);
   const tooltipId = useId();

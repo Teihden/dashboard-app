@@ -8,10 +8,9 @@ import { Stack } from "@bedrock-layout/primitives";
 import { BurgerBtn } from "@features/burgerBtn";
 import type { IBurgerBtnRef } from "@features/burgerBtn";
 import { useMatches } from "react-router";
-import type { UIMatch } from "react-router";
 import { WithIndicator } from "@entities/withIndicator";
 import { useTranslation } from "react-i18next";
-import type { IRouteHandle } from "@shared/types";
+import type { TAppRouteMatch } from "@shared/types";
 
 /**
  * Renders the mobile header menu with navigation links and overlay handling.
@@ -28,7 +27,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
   const [ isMenuOpen, setIsMenuOpen ] = useState(false);
   const headerInnerMenuRef = useRef<HTMLDivElement | null>(null);
   const burgerBtnRef = useRef<IBurgerBtnRef>(null);
-  const matches = useMatches() as UIMatch<unknown, IRouteHandle>[];
+  const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 
   /**

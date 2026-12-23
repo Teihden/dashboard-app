@@ -21,7 +21,7 @@ export const useAppStore = create(
          * @param newThemeMode - New theme mode to apply, either `"light"` or `"dark"`.
          */
         updateTheme: (newThemeMode: TThemeMode = "light") => {
-          newThemeMode && document.documentElement.setAttribute("data-theme", newThemeMode);
+          document.documentElement.setAttribute("data-theme", newThemeMode);
 
           set({
             themeMode: newThemeMode,

@@ -18,7 +18,7 @@ export const Overlay: IOverlay = (props) => {
     background = null,
     opacity = null,
     backdropFilter = null,
-    onClick = () => {},
+    onClick,
     children = null,
     ...rest
   } = props;

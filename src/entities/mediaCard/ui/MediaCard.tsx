@@ -38,10 +38,10 @@ export const MediaCard: IMediaCard = (props) => {
       className={className}
       {...rest}
     >
-      {imgProps && isPlainObject(imgProps) && !isEmpty(imgProps) && (
+      {isPlainObject(imgProps) && !isEmpty(imgProps) && (
         <S.Img {...imgProps} />
       )}
-      {videoProps && isPlainObject(videoProps) && !isEmpty(videoProps) && (
+      {isPlainObject(videoProps) && !isEmpty(videoProps) && (
         <S.Video {...videoProps} />
       )}
       <S.Wrapper>

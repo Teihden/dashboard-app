@@ -18,7 +18,7 @@ export const apiClient = createApi({
     }),
     getComments: builder.query<ICommentsResp, ICommentsReq>({
       query: ({ limit = 4, skip = 0 }) => ({
-        url: `${API_ENDPOINTS.comments}${limit ? `&limit=${limit}` : ""}${skip ? `&skip=${skip}` : ""}`,
+        url: `${API_ENDPOINTS.comments}${limit ? `&limit=${String(limit)}` : ""}${skip ? `&skip=${String(skip)}` : ""}`,
         method: "GET",
       }),
       serializeQueryArgs: ({ endpointName }) => endpointName,
@@ -32,7 +32,7 @@ export const apiClient = createApi({
     }),
     getPosts: builder.query<IPostsResp, IPostsReq>({
       query: ({ limit = 8, skip = 0 }) => ({
-        url: `${API_ENDPOINTS.posts.all}${limit ? `&limit=${limit}` : ""}${skip ? `&skip=${skip}` : ""}`,
+        url: `${API_ENDPOINTS.posts.all}${limit ? `&limit=${String(limit)}` : ""}${skip ? `&skip=${String(skip)}` : ""}`,
         method: "GET",
       }),
       serializeQueryArgs: ({ endpointName }) => endpointName,
@@ -46,7 +46,7 @@ export const apiClient = createApi({
     }),
     updatePost: builder.mutation<IUpdatePostResp, IUpdatePostReq>({
       query: ({ id, reactions }) => ({
-        url: `${API_ENDPOINTS.posts.updatePosts}${id}`,
+        url: `${API_ENDPOINTS.posts.updatePosts}${String(id)}`,
         method: "PUT",
         body: { reactions },
       }),

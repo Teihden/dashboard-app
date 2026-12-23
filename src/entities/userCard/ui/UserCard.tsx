@@ -30,7 +30,7 @@ export const UserCard: IUserCard = (props) => {
       className={className}
       {...rest}
     >
-      {imgProps && isPlainObject(imgProps) && !isEmpty(imgProps) && (
+      {isPlainObject(imgProps) && !isEmpty(imgProps) && (
         <S.Img {...imgProps} />
       )}
       {name && (

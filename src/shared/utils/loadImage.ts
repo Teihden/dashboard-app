@@ -17,7 +17,7 @@ export const loadImage = (src: string): Promise<void> => {
     img.src = src;
 
     img.onload = () => {
-      if (img.decode) {
+      if (typeof img.decode === "function") {
         img
           .decode()
           .then(resolve)

@@ -34,7 +34,7 @@ export const Preloader: IPreloader = (props) => {
       };
     }
 
-    return () => {};
+    return;
   }, [ progress ]);
 
   return (

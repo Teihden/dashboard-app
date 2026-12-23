@@ -59,7 +59,7 @@ export const FooterComments: FC<IFooterCommentsProps> = (props) => {
         )}
 
         <S.CommentWrapper>
-          {(comments ?? data?.comments?.slice(0, 4) ?? [])?.map(({ postId, body = "", user = {} }) => (
+          {(comments ?? data?.comments?.slice(0, 4) ?? []).map(({ postId, body = "", user }) => (
             <S.Comment key={postId}>
               <Title variantLevel={5} as={"p"} marginBlock={"0"}>
                 {user?.username}

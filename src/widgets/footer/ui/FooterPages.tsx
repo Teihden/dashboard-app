@@ -6,10 +6,9 @@ import { WithIndicator } from "@entities/withIndicator";
 import { Title } from "@shared/ui/title";
 import type { IFooterPagesProps } from "@widgets/footer/config";
 import { Link, useMatches } from "react-router";
-import type { UIMatch } from "react-router";
 import type { DefaultTheme } from "styled-components";
 import { useTranslation } from "react-i18next";
-import type { IRouteHandle } from "@shared/types";
+import type { TAppRouteMatch } from "@shared/types";
 
 /**
  * Displays the list of footer navigation pages.
@@ -23,7 +22,7 @@ export const FooterPages: FC<IFooterPagesProps> = (props) => {
     pages = [],
   } = props;
   const { t } = useTranslation([ "widgets" ]);
-  const matches = useMatches() as UIMatch<unknown, IRouteHandle>[];
+  const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 
   return (

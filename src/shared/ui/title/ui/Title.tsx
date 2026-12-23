@@ -29,7 +29,7 @@ export const Title: ITitle = (props) => {
     style,
     ...rest
   } = props;
-  const tag = `h${level}` as keyof JSX.IntrinsicElements;
+  const tag = `h${String(level)}` as keyof JSX.IntrinsicElements;
 
   return (
     <S.Title

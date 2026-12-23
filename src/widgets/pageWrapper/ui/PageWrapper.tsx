@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { FC } from "react";
 import { Outlet, useLocation, useMatches, useNavigation } from "react-router";
-import type { UIMatch } from "react-router";
 import {
   PAGE_WRAPPER_DEFAULT_DESCRIPTION,
   PAGE_WRAPPER_SITE_NAME,
@@ -10,7 +9,7 @@ import {
 
 } from "../config";
 import type { IPageWrapperProps } from "../config";
-import type { IRouteHandle } from "@shared/types";
+import type { TAppRouteMatch } from "@shared/types";
 import * as S from "./styles";
 import { Container } from "@shared/ui/container";
 import { Loader } from "@shared/ui/loader";
@@ -36,7 +35,7 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
 
   const navigation = useNavigation();
   const location = useLocation();
-  const matches = useMatches() as UIMatch<unknown, IRouteHandle>[];
+  const matches = useMatches() as TAppRouteMatch[];
   const language = useAppStore(({ language }) => language);
   const { t: tCommon } = useTranslation("common");
   const { t: tMeta } = useTranslation("meta");

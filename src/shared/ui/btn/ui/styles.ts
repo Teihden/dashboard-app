@@ -139,5 +139,5 @@ export const Btn = styled.button<IStyledBtnProps>`
 export const Icon = styled.span<IStyledIconProps>`
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: ${({ $fontSize }) => `${$fontSize}px`};
+  font-size: ${({ $fontSize }) => `${String($fontSize)}px`};
 `;
