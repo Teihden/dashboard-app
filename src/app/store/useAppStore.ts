@@ -4,14 +4,20 @@ import type { TLanguage, TThemeMode } from "@shared/types";
 import { getThemeMode } from "@shared/utils";
 import { i18n } from "@shared/i18n";
 
+interface IAppState {
+  themeMode: TThemeMode;
+  language: TLanguage;
+}
+
+const initialState: IAppState = {
+  themeMode: getThemeMode(),
+  language: "en",
+};
+
 export const useAppStore = create(
   devtools(
     combine(
-      // initial state
-      {
-        themeMode: getThemeMode(),
-        language: "en",
-      },
+      initialState,
 
       // actions
       (set, _get, store) => ({

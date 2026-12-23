@@ -4,7 +4,6 @@ import type { Btn, Icon } from "../ui/styles";
 import type { Link } from "react-router";
 
 export interface ICommonBtnProps extends PropsWithChildren {
-  as?: typeof Link | null;
   variant?: keyof typeof defaultTheme.btn.variants;
   size?: keyof typeof defaultTheme.btn.sizes;
   icon?: ReactNode;
@@ -20,8 +19,7 @@ export interface ICommonBtnProps extends PropsWithChildren {
 }
 
 export type TButtonProps = ICommonBtnProps & ButtonHTMLAttributes<HTMLButtonElement> & {
-  href?: never;
-  to?: never;
+  as?: null;
   hrefLang?: never;
   download?: never;
   target?: never;
@@ -32,9 +30,11 @@ export type TButtonProps = ICommonBtnProps & ButtonHTMLAttributes<HTMLButtonElem
 export type TAnchorProps = ICommonBtnProps & AnchorHTMLAttributes<HTMLAnchorElement> & {
   disabled?: never;
   type?: never;
-  to?: string;
   ref?: Ref<HTMLAnchorElement>;
-};
+} & (
+  | { as?: null; href: string; to?: string }
+  | { as?: typeof Link | null; to: string }
+  );
 
 export type TBtnProps = TButtonProps | TAnchorProps;
 

@@ -1,14 +1,15 @@
-import type { RouteObject, UIMatch } from "react-router";
-import type { resources } from "@shared/i18n/resources";
+import type { IndexRouteObject, NonIndexRouteObject, UIMatch } from "react-router";
+import type { TTranslationResources } from "@shared/i18n/resources";
 
 export type TThemeMode = "light" | "dark";
 
 export type TLanguage = "en" | "ru";
 
-export type TMetaTitleKey = (src: (typeof resources)["en"]["meta"]) => string;
-export type TMetaDescriptionKey = (src: (typeof resources)["en"]["meta"]) => string;
+export type TMetaTitleKey = (src: TTranslationResources["meta"]) => string;
 
-export type TWidgetPageLabelKey = (src: (typeof resources)["en"]["widgets"]) => string;
+export type TMetaDescriptionKey = (src: TTranslationResources["meta"]) => string;
+
+export type TWidgetPageLabelKey = (src: TTranslationResources["widgets"]) => string;
 
 export interface IRouteHandle {
   titleKey?: TMetaTitleKey;
@@ -19,10 +20,10 @@ export interface IRouteHandle {
 
 export type TAppRouteMatch = UIMatch<unknown, IRouteHandle | undefined>;
 
-export type TAppRouteObject = RouteObject & {
-  handle?: IRouteHandle;
-  children?: TAppRouteObject[];
-};
+export type TAppRouteObject = (
+  | Omit<IndexRouteObject, "handle">
+  | (Omit<NonIndexRouteObject, "handle" | "children"> & { children?: TAppRouteObject[] })
+) & { handle?: IRouteHandle };
 
 export interface IMenuRoute {
   id: string;

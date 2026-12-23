@@ -1,7 +1,6 @@
 {
   "include": [
     "src/**/*",
-    "modules.d.ts",
     "*.config.ts",
     "scripts/**/*.ts"
   ],

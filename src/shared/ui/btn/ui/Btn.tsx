@@ -1,6 +1,5 @@
 import type { IBtn } from "@shared/ui/btn/config";
 import * as S from "./styles";
-import type { Ref } from "react";
 
 /**
  * Renders the shared button component.
@@ -30,7 +29,6 @@ import type { Ref } from "react";
  */
 export const Btn: IBtn = (props) => {
   const {
-    as = null,
     variant = "primary",
     size = "sm",
     icon = null,
@@ -38,65 +36,67 @@ export const Btn: IBtn = (props) => {
     iconSize = 20,
     text = null,
     children = null,
-    disabled = false,
     isActive = false,
     isHover = false,
     isDisabled = false,
     isRound = false,
     isSquare = false,
     isInline = false,
-    href,
-    to,
-    target,
-    rel,
-    ref,
-    style,
-    ...rest
+    ...elementProps
   } = props;
-  const isLink = "href" in props || "to" in props;
-  const component = isLink ? "a" : "button";
   const hasCustomContent = Boolean(children);
+  const content = hasCustomContent
+    ? children
+    : (
+        <>
+          {icon && iconPosition === "left" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+          {text}
+          {icon && iconPosition === "right" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+        </>
+      );
+  const visualProps = {
+    $variant: variant,
+    $size: size,
+    $isHover: isHover,
+    $isActive: isActive,
+    $isDisabled: isDisabled,
+    $isRound: isRound,
+    $isSquare: isSquare,
+    $isInline: isInline,
+  };
+
+  if ("to" in elementProps && elementProps.as) {
+    return (
+      <S.Btn
+        {...elementProps}
+        {...visualProps}
+        as={elementProps.as}
+        to={elementProps.to}
+      >
+        {content}
+      </S.Btn>
+    );
+  }
+  if ("href" in elementProps || "to" in elementProps) {
+    return (
+      <S.Btn
+        {...elementProps}
+        {...visualProps}
+        as={"a"}
+      >
+        {content}
+      </S.Btn>
+    );
+  }
 
   return (
     <S.Btn
-      ref={ref}
-      as={as ?? component}
-      $variant={variant}
-      $size={size}
-      $isHover={isHover}
-      $isActive={isActive}
-      $isDisabled={isDisabled}
-      $isRound={isRound}
-      $isSquare={isSquare}
-      $isInline={isInline}
-      {...(isLink ? { href, to, target, rel } : {})}
-      {...(!isLink ? { disabled: isDisabled || disabled } : {})}
-      {...(style ? { style } : {})}
-      {...rest}
+      {...elementProps}
+      {...visualProps}
+      as={"button"}
+      disabled={isDisabled || (elementProps.disabled ?? false)}
     >
-      {hasCustomContent
-        ? (
-            children
-          )
-        : (
-            <>
-              {icon && iconPosition === "left" && (
-                <S.Icon
-                  $fontSize={iconSize}
-                >
-                  {icon}
-                </S.Icon>
-              )}
-              {text}
-              {icon && iconPosition === "right" && (
-                <S.Icon
-                  $fontSize={iconSize}
-                >
-                  {icon}
-                </S.Icon>
-              )}
-            </>
-          )}
+      {content}
     </S.Btn>
   );
 };

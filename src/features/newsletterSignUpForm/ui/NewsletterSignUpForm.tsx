@@ -47,9 +47,12 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
                 throw data;
               }
             })
-            .catch((err) => {
+            .catch((err: unknown) => {
               console.error("Network error", err);
-              throw ({ message: tFeatures(($) => $.newsletter.networkError), ...err.data });
+              const data = typeof err === "object" && err !== null && "data" in err ? err.data : undefined;
+              const networkMessage = tFeatures(($) => $.newsletter.networkError);
+              const message = typeof data === "object" && data !== null && "message" in data ? data.message : networkMessage;
+              throw new Error(typeof message === "string" ? message : "", { cause: err });
             }),
           {
             loading: tCommon(($) => $.loading),
@@ -59,9 +62,8 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
               const hasMessage = !!message;
               return hasMessage ? message : tFeatures(($) => $.newsletter.success);
             },
-            error: ({ message }) => {
-              const hasMessage = !!message;
-              return hasMessage ? message : tCommon(($) => $.errorOccurred);
+            error: (err: unknown) => {
+              return err instanceof Error && err.message.length > 0 ? err.message : tCommon(($) => $.errorOccurred);
             },
 
           },
