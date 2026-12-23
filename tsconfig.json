@@ -1,0 +1,75 @@
+{
+  "include": [
+    "src/**/*",
+    "modules.d.ts",
+    "*.config.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": [
+    "build",
+    "dist",
+    "public",
+    "assets",
+    "node_modules",
+    ".temp",
+    ".cache",
+    ".eslintcache",
+    ".vercel"
+  ],
+  "compilerOptions": {
+    "incremental": true,
+    "target": "ESNext",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "moduleDetection": "force",
+    "module": "ESNext",
+    "paths": {
+      "@public/*": [
+        "./public/*"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@entities/*": [
+        "./src/entities/*"
+      ],
+      "@features/*": [
+        "./src/features/*"
+      ],
+      "@pages/*": [
+        "./src/pages/*"
+      ],
+      "@shared/*": [
+        "./src/shared/*"
+      ],
+      "@widgets/*": [
+        "./src/widgets/*"
+      ]
+    },
+    "types": [
+      "node",
+      "vite/client",
+      "vite-plugin-pwa/client",
+      "vite-plugin-svgr/client"
+    ],
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+    "skipLibCheck": true
+  }
+}
