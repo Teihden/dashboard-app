@@ -6,17 +6,17 @@ export const Input = styled.input<IStyledInputProps>`
   display: flex;
   width: 100%;
   max-width: 100%;
-  height: ${({ theme, $componentSize }) => theme.input.sizes[$componentSize!].height};
-  padding-inline: ${({ theme, $componentSize }) => theme.input.sizes[$componentSize!].paddingInline};
-  border-color: ${({ theme, $variant }) => theme.input.variants[$variant!].borderColor};
+  height: ${({ theme, $componentSize }) => theme.input.sizes[$componentSize].height};
+  padding-inline: ${({ theme, $componentSize }) => theme.input.sizes[$componentSize].paddingInline};
+  border-color: ${({ theme, $variant }) => theme.input.variants[$variant].borderColor};
   border-style: solid;
   border-width: ${({ theme }) => theme.input.borderWidth};
   border-radius: ${({ theme }) => theme.input.borderRadius};
   font-size: ${({ theme }) => theme.input.fontSize};
   line-height: ${({ theme }) => theme.input.lineHeight};
-  color: ${({ theme, $variant }) => theme.input.variants[$variant!].color};
+  color: ${({ theme, $variant }) => theme.input.variants[$variant].color};
   appearance: none;
-  background: ${({ theme, $variant }) => theme.input.variants[$variant!].bg};
+  background: ${({ theme, $variant }) => theme.input.variants[$variant].bg};
   box-shadow: none;
   transition: ${({ theme }) => theme.default.transitionDuration} ease-in-out;
   -webkit-tap-highlight-color: transparent;
@@ -30,13 +30,13 @@ export const Input = styled.input<IStyledInputProps>`
 
   @media (hover: hover) {
     &:hover {
-      border-color: ${({ theme, $variant }) => theme.input.variants[$variant!].hover.borderColor};
-      color: ${({ theme, $variant }) => theme.input.variants[$variant!].hover.color};
-      background: ${({ theme, $variant }) => theme.input.variants[$variant!].hover.bg};
+      border-color: ${({ theme, $variant }) => theme.input.variants[$variant].hover.borderColor};
+      color: ${({ theme, $variant }) => theme.input.variants[$variant].hover.color};
+      background: ${({ theme, $variant }) => theme.input.variants[$variant].hover.bg};
     }
 
     &::placeholder {
-      color: ${({ theme, $variant }) => theme.input.variants[$variant!].hover.placeholderColor};
+      color: ${({ theme, $variant }) => theme.input.variants[$variant].hover.placeholderColor};
     }
   }
 
@@ -79,50 +79,50 @@ export const Input = styled.input<IStyledInputProps>`
 
   &::placeholder {
     font: inherit;
-    color: ${({ theme, $variant }) => theme.input.variants[$variant!].placeholderColor};
+    color: ${({ theme, $variant }) => theme.input.variants[$variant].placeholderColor};
   }
 
   &:focus-visible {
-    border-color: ${({ theme, $variant }) => theme.input.variants[$variant!].focus.borderColor};
-    color: ${({ theme, $variant }) => theme.input.variants[$variant!].focus.color};
-    background: ${({ theme, $variant }) => theme.input.variants[$variant!].focus.bg};
+    border-color: ${({ theme, $variant }) => theme.input.variants[$variant].focus.borderColor};
+    color: ${({ theme, $variant }) => theme.input.variants[$variant].focus.color};
+    background: ${({ theme, $variant }) => theme.input.variants[$variant].focus.bg};
 
     &::placeholder {
-      color: ${({ theme, $variant }) => theme.input.variants[$variant!].focus.placeholderColor};
+      color: ${({ theme, $variant }) => theme.input.variants[$variant].focus.placeholderColor};
     }
   }
 
   &:invalid {
-    border-color: ${({ theme, $variant }) => theme.input.variants[$variant!].invalid.borderColor};
-    color: ${({ theme, $variant }) => theme.input.variants[$variant!].invalid.color};
-    background: ${({ theme, $variant }) => theme.input.variants[$variant!].invalid.bg};
+    border-color: ${({ theme, $variant }) => theme.input.variants[$variant].invalid.borderColor};
+    color: ${({ theme, $variant }) => theme.input.variants[$variant].invalid.color};
+    background: ${({ theme, $variant }) => theme.input.variants[$variant].invalid.bg};
 
     &::placeholder {
-      color: ${({ theme, $variant }) => theme.input.variants[$variant!].invalid.placeholderColor};
+      color: ${({ theme, $variant }) => theme.input.variants[$variant].invalid.placeholderColor};
     }
   }
 
   &:disabled,
   &[disabled] {
     cursor: not-allowed;
-    border-color: ${({ theme, $variant }) => theme.input.variants[$variant!].disabled.borderColor};
-    color: ${({ theme, $variant }) => theme.input.variants[$variant!].disabled.color};
-    background: ${({ theme, $variant }) => theme.input.variants[$variant!].disabled.bg};
+    border-color: ${({ theme, $variant }) => theme.input.variants[$variant].disabled.borderColor};
+    color: ${({ theme, $variant }) => theme.input.variants[$variant].disabled.color};
+    background: ${({ theme, $variant }) => theme.input.variants[$variant].disabled.bg};
 
     &::placeholder {
-      color: ${({ theme, $variant }) => theme.input.variants[$variant!].disabled.placeholderColor};
+      color: ${({ theme, $variant }) => theme.input.variants[$variant].disabled.placeholderColor};
     }
   }
 
   ${({ theme, $variant, $isHover }) => {
     return $isHover && css`
       pointer-events: none;
-      border-color: ${theme.input.variants[$variant!].hover.borderColor};
-      color: ${theme.input.variants[$variant!].hover.color};
-      background: ${theme.input.variants[$variant!].hover.bg};
+      border-color: ${theme.input.variants[$variant].hover.borderColor};
+      color: ${theme.input.variants[$variant].hover.color};
+      background: ${theme.input.variants[$variant].hover.bg};
 
       &::placeholder {
-        color: ${theme.input.variants[$variant!].hover.placeholderColor};
+        color: ${theme.input.variants[$variant].hover.placeholderColor};
       }
     `;
   }}
@@ -130,24 +130,24 @@ export const Input = styled.input<IStyledInputProps>`
   ${({ theme, $variant, $isFocus }) => {
     return $isFocus && css`
       pointer-events: none;
-      border-color: ${theme.input.variants[$variant!].focus.borderColor};
-      color: ${theme.input.variants[$variant!].focus.color};
-      background: ${theme.input.variants[$variant!].focus.bg};
+      border-color: ${theme.input.variants[$variant].focus.borderColor};
+      color: ${theme.input.variants[$variant].focus.color};
+      background: ${theme.input.variants[$variant].focus.bg};
 
       &::placeholder {
-        color: ${theme.input.variants[$variant!].focus.placeholderColor};
+        color: ${theme.input.variants[$variant].focus.placeholderColor};
       }
     `;
   }}
 
   ${({ theme, $variant, $isInvalid }) => {
     return $isInvalid && css`
-      border-color: ${theme.input.variants[$variant!].invalid.borderColor};
-      color: ${theme.input.variants[$variant!].invalid.color};
-      background: ${theme.input.variants[$variant!].invalid.bg};
+      border-color: ${theme.input.variants[$variant].invalid.borderColor};
+      color: ${theme.input.variants[$variant].invalid.color};
+      background: ${theme.input.variants[$variant].invalid.bg};
 
       &::placeholder {
-        color: ${theme.input.variants[$variant!].invalid.placeholderColor};
+        color: ${theme.input.variants[$variant].invalid.placeholderColor};
       }
     `;
   }}

@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { INewsletterSignUpFormReq, INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
+import type { INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
 import { API_URL, API_ENDPOINTS } from "@shared/config/constants";
 import type { IUpdatePostReq, IUpdatePostResp } from "@entities/postCard";
 import type { ICommentsReq, ICommentsResp } from "@widgets/footer";
@@ -9,7 +9,7 @@ export const apiClient = createApi({
   reducerPath: "apiClient",
   baseQuery: fetchBaseQuery({ baseUrl: API_URL }),
   endpoints: (builder) => ({
-    subscribeNewsletter: builder.mutation<INewsletterSignUpFormResp, INewsletterSignUpFormReq>({
+    subscribeNewsletter: builder.mutation<INewsletterSignUpFormResp, FormData>({
       query: (body) => ({
         url: API_ENDPOINTS.forms.newsletter,
         method: "POST",
@@ -55,7 +55,7 @@ export const apiClient = createApi({
         const patchResults = cachedArgs.map((arg) => {
           return lifecycleApi.dispatch(
             apiClient.util.updateQueryData("getPosts", arg, (draft) => {
-              const post = draft.posts.find((p) => p.id === postId);
+              const post = draft.posts?.find((p) => p.id === postId);
               if (post?.reactions.likes) {
                 post.reactions.likes += 1;
               }

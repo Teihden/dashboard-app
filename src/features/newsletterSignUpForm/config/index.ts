@@ -1,5 +1,3 @@
-export interface INewsletterSignUpFormProps {}
-
 export interface INewsletterSignUpFormFormik {
   email: string;
 }

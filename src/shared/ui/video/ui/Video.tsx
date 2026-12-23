@@ -39,7 +39,14 @@ export const Video: IVideo = (props) => {
       return;
     }
 
-    video[video.paused ? "play" : "pause"]();
+    if (video.paused) {
+      video.play().catch((error: unknown) => {
+        console.error("Video playback error:", error);
+        setIsPlaying(!video.paused);
+      });
+    } else {
+      video.pause();
+    }
     setIsPlaying(!video.paused);
   };
 

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Stack } from "@bedrock-layout/primitives";
 import { WithIndicator } from "@entities/withIndicator";
 import { Btn } from "@shared/ui/btn";
 import { Text } from "@shared/ui/text";
@@ -21,6 +22,12 @@ export const Footer = styled.div`
 
   ${({ theme }) => theme.bp.down("mobile")} {
     padding: 0;
+  }
+`;
+
+export const PageLinks = styled(Stack)`
+  ${({ theme }) => theme.bp.down("mobile")} {
+    flex-flow: row wrap;
   }
 `;
 

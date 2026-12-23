@@ -99,12 +99,10 @@ export const IndexPage: FC = () => {
           >
             <LazyMainSlider
               swiperCfg={cfgs.mainCfg}
-              slides={mediaCardMock.main.map((props, i) => (
-                <MediaCard
-                  key={i}
-                  {...props}
-                />
-              ))}
+              slides={mediaCardMock.main.map(({ id, props }) => ({
+                id,
+                content: <MediaCard {...props} />,
+              }))}
             />
           </ErrorBoundary>
         </Suspense>
@@ -180,36 +178,38 @@ export const IndexPage: FC = () => {
             <LazyLatestVideosSlider
               isLazyLoadingSlide={false}
               swiperCfg={cfgs.latestVideosCfg}
-              slides={mediaCardMock.latestVideosTablet.map((props, i) => (
-                <Inline
-                  key={i}
-                  align={"center"}
-                  css={`
-                    height: 100%;
-                    gap: 3rem;
-                  `}
-                >
-                  <MediaCard
-                    {...props}
-                  />
-                  {isTabletAbove && (
-                    <Stack
-                      gap={"size8"}
-                    >
-                      {mediaCardMock.latestVideosDesktop[i * 2] && (
-                        <LatestVideosMediaCard
-                          {...mediaCardMock.latestVideosDesktop[i * 2]}
-                        />
-                      )}
-                      {mediaCardMock.latestVideosDesktop[i * 2 + 1] && (
-                        <LatestVideosMediaCard
-                          {...mediaCardMock.latestVideosDesktop[i * 2 + 1]}
-                        />
-                      )}
-                    </Stack>
-                  )}
-                </Inline>
-              ))}
+              slides={mediaCardMock.latestVideosTablet.map(({ id, props }, i) => ({
+                id,
+                content: (
+                  <Inline
+                    align={"center"}
+                    css={`
+                      height: 100%;
+                      gap: 3rem;
+                    `}
+                  >
+                    <MediaCard
+                      {...props}
+                    />
+                    {isTabletAbove && (
+                      <Stack
+                        gap={"size8"}
+                      >
+                        {mediaCardMock.latestVideosDesktop[i * 2] && (
+                          <LatestVideosMediaCard
+                            {...mediaCardMock.latestVideosDesktop[i * 2]}
+                          />
+                        )}
+                        {mediaCardMock.latestVideosDesktop[i * 2 + 1] && (
+                          <LatestVideosMediaCard
+                            {...mediaCardMock.latestVideosDesktop[i * 2 + 1]}
+                          />
+                        )}
+                      </Stack>
+                    )}
+                  </Inline>
+                ),
+              }))}
             />
           </ErrorBoundary>
         </Suspense>

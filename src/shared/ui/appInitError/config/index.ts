@@ -1,3 +1,1 @@
-import type { PropsWithChildren } from "react";
-
-export interface IAppInitErrorProps extends PropsWithChildren {}
+export type { PropsWithChildren as IAppInitErrorProps } from "react";

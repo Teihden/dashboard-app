@@ -150,7 +150,7 @@ export const ComponentPage: FC = () => {
         headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.mediaCard)}</Title>}
       >
         <MediaCard
-          {...mediaCardMock.main[0]}
+          {...mediaCardMock.main[0]?.props}
           css={`
             width: 45rem;
             height: 56rem;

@@ -14,10 +14,10 @@ export interface IPostCardContainer extends FC<IPostCardContainerProps> {
 }
 
 export interface IPostsResp {
-  posts: IPost[];
-  total: number;
-  skip: number;
-  limit: number;
+  posts?: IPost[];
+  total?: number;
+  skip?: number;
+  limit?: number;
 }
 
 export interface IPostsReq {

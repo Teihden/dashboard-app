@@ -1,3 +1,1 @@
-import type { ToasterProps } from "react-hot-toast";
-
-export interface IToastProps extends ToasterProps {}
+export type { ToasterProps as IToastProps } from "react-hot-toast";

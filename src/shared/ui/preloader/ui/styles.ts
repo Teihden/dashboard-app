@@ -1,7 +1,6 @@
 import styled from "styled-components";
-import type { IStyledPreloaderProps } from "../config";
 
-export const Preloader = styled.div<IStyledPreloaderProps>`
+export const Preloader = styled.div`
   display: flex;
   flex-flow: column nowrap;
   gap: 5.25rem;
@@ -20,7 +19,7 @@ export const Preloader = styled.div<IStyledPreloaderProps>`
   }
 `;
 
-export const Logo = styled.div<IStyledPreloaderProps>`
+export const Logo = styled.div`
   display: flex;
   width: 34rem;
   height: 7.375rem;

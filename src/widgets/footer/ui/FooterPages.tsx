@@ -1,12 +1,10 @@
 import type { FC } from "react";
 import * as S from "./styles";
-import { Stack } from "@bedrock-layout/primitives";
 import { Btn } from "@shared/ui/btn";
 import { WithIndicator } from "@entities/withIndicator";
 import { Title } from "@shared/ui/title";
 import type { IFooterPagesProps } from "@widgets/footer/config";
 import { Link, useMatches } from "react-router";
-import type { DefaultTheme } from "styled-components";
 import { useTranslation } from "react-i18next";
 import type { TAppRouteMatch } from "@shared/types";
 
@@ -31,14 +29,7 @@ export const FooterPages: FC<IFooterPagesProps> = (props) => {
         <Title level={2} variantLevel={4}>{t(($) => $.footer.pages)}</Title>
       </WithIndicator>
 
-      <Stack
-        gap={"size7"}
-        css={`
-          ${({ theme }: { theme: DefaultTheme }) => theme.bp.down("mobile")} {
-            flex-flow: row wrap;
-          }
-        `}
-      >
+      <S.PageLinks gap={"size7"}>
         {pages.map(({ id, href, navLabelKey }) => (
           <Btn
             key={id}
@@ -50,7 +41,7 @@ export const FooterPages: FC<IFooterPagesProps> = (props) => {
             isDisabled={id === currentNavRouteId}
           />
         ))}
-      </Stack>
+      </S.PageLinks>
     </S.Wrapper>
   );
 };

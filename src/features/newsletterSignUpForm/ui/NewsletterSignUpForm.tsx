@@ -1,13 +1,9 @@
 import { SESSION_STORAGE_KEY } from "../config";
-import type { INewsletterSignUpFormFormik, INewsletterSignUpFormProps, INewsletterSignUpFormReq } from "../config";
-import * as S from "./styles";
-import { useEffect } from "react";
+import type { INewsletterSignUpFormFormik } from "../config";
+import { NewsletterFields } from "./NewsletterFields";
 import type { FC } from "react";
 import { getSessionStorageInitialValues, getValidationSchema } from "../lib";
-import { ErrorMessage, Field, Formik } from "formik";
-import { Input } from "@shared/ui/input";
-import { Btn } from "@shared/ui/btn";
-import IconMail from "@shared/assets/images/icons/icon-mail.svg?react";
+import { Formik } from "formik";
 import toast from "react-hot-toast";
 import { useSubscribeNewsletterMutation } from "@shared/api";
 import { useTranslation } from "react-i18next";
@@ -17,7 +13,7 @@ import { useTranslation } from "react-i18next";
  *
  * @returns Newsletter sign-up form component.
  */
-export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
+export const NewsletterSignUpForm: FC = () => {
   const [ subscribeNewsletter ] = useSubscribeNewsletterMutation();
   const { t: tCommon } = useTranslation("common");
   const { t: tFeatures } = useTranslation("features");
@@ -36,7 +32,7 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
         formData.append("email", values.email);
 
         return await toast.promise(
-          subscribeNewsletter(formData as INewsletterSignUpFormReq).unwrap()
+          subscribeNewsletter(formData).unwrap()
             .then((data) => {
               if (data.status === 200) {
                 sessionStorage.removeItem(SESSION_STORAGE_KEY);
@@ -44,7 +40,7 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
 
                 return data;
               } else {
-                throw data;
+                throw new Error("Newsletter subscription failed.", { cause: data });
               }
             })
             .catch((err: unknown) => {
@@ -70,48 +66,7 @@ export const NewsletterSignUpForm: FC<INewsletterSignUpFormProps> = () => {
         );
       }}
     >
-      {({ touched, errors, values, isSubmitting }) => {
-        useEffect(() => {
-          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(values));
-        }, [ values ]);
-
-        return (
-          <S.Form>
-            <label
-              className={"visually-hidden"}
-              htmlFor={"email"}
-            >
-              {tFeatures(($) => $.newsletter.emailLabel)}
-            </label>
-            <Field
-              id={"email"}
-              name={"email"}
-              type={"email"}
-              variant={"secondary"}
-              componentSize={"md"}
-              placeholder={tFeatures(($) => $.newsletter.emailPlaceholder)}
-              title={tFeatures(($) => $.newsletter.emailTitle)}
-              autoComplete={"email"}
-              as={Input}
-              isInvalid={touched.email && errors.email}
-            />
-            <ErrorMessage
-              name={"email"}
-              component={S.ErrorMessage}
-            />
-            <Btn
-              variant={"blank"}
-              size={"md"}
-              iconSize={24}
-              icon={<IconMail />}
-              isSquare={true}
-              type={"submit"}
-              disabled={isSubmitting || Object.keys(errors).length > 0}
-              title={tFeatures(($) => $.newsletter.submitTitle)}
-            />
-          </S.Form>
-        );
-      }}
+      <NewsletterFields />
     </Formik>
   );
 };

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as S from "./styles";
-import type { IImg } from "@shared/ui/img/config";
+import { EMPTY_SOURCES } from "../config";
+import type { IImg } from "../config";
 import imgStub2 from "@shared/assets/images/stubs/placeholder-2.png";
 import { loadImage } from "@shared/utils";
 
@@ -18,53 +19,40 @@ import { loadImage } from "@shared/utils";
 export const Img: IImg = (props) => {
   const {
     src = "",
-    sources = [],
+    sources = EMPTY_SOURCES,
     placeholder = imgStub2,
     alt = "Image",
     ...rest
   } = props;
   const [ currentSrc, setCurrentSrc ] = useState<null | string>(null);
   const [ isLoaded, setIsLoaded ] = useState(false);
-  const [ isCancelledLoad, setIsCancelledLoad ] = useState(false);
 
   useEffect(() => {
-    const imgSrc = sources && sources.length > 0
-      ? sources.find(({ srcset = "", media = "" }) => {
-        const mq = window.matchMedia(media);
-        if (srcset && media && mq.matches) {
-          return srcset;
-        } else {
-          return null;
-        }
-      })?.srcset ?? src
-      : src;
+    const imgSrc = sources.find(({ srcset = "", media = "" }) => {
+      return Boolean(srcset && media && window.matchMedia(media).matches);
+    })?.srcset ?? src;
 
-    if (!imgSrc) {
-      setIsLoaded(true);
-      setCurrentSrc(placeholder);
-      return;
-    }
+    let isCancelled = false;
 
-    setIsCancelledLoad(false);
-
-    void loadImage(imgSrc)
-      .then(() => {
-        if (!isCancelledLoad) {
-          setCurrentSrc(imgSrc);
-        }
-        return;
-      })
-      .catch(() => {
-        if (!isCancelledLoad) {
-          setCurrentSrc(placeholder);
-        }
-      })
-      .finally(() => {
+    const finishLoad = (loadedSrc: string) => {
+      if (!isCancelled) {
+        setCurrentSrc(loadedSrc);
         setIsLoaded(true);
-      });
+      }
+    };
+
+    void loadImage(imgSrc).then(
+      () => {
+        finishLoad(imgSrc);
+        return;
+      },
+      () => {
+        finishLoad(placeholder);
+      },
+    );
 
     return () => {
-      setIsCancelledLoad(true);
+      isCancelled = true;
     };
   }, [ src, sources, placeholder ]);
 
@@ -83,7 +71,7 @@ export const Img: IImg = (props) => {
     />
   );
 
-  return ((sources && sources?.length > 0)
+  return ((sources.length > 0)
     ? (
         <S.Picture>
           {sources.map(({ srcset, media, type }) => (

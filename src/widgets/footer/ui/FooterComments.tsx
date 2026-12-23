@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { COMMENT_SKELETON_Y_OFFSETS } from "../config";
 import type { IFooterCommentsProps } from "../config";
 import * as S from "./styles";
 import { Title } from "@shared/ui/title";
@@ -44,11 +45,11 @@ export const FooterComments: FC<IFooterCommentsProps> = (props) => {
             foregroundColor={theme.placeholder.foregroundColor}
             preserveAspectRatio={"none"}
           >
-            {Array.from({ length: 4 }).map((_, i) => (
+            {COMMENT_SKELETON_Y_OFFSETS.map((y) => (
               <rect
-                key={i}
+                key={y}
                 x={0}
-                y={i * 94}
+                y={y}
                 rx={defaultTheme.default.borderRadius}
                 ry={defaultTheme.default.borderRadius}
                 width={360}

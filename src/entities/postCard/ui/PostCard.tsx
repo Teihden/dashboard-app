@@ -33,7 +33,7 @@ export const PostCard: IPostCard = (props) => {
    * Increments the post like counter.
    */
   const handleClick = () => {
-    updatePost({
+    void updatePost({
       id,
       reactions: {
         ...reactions,

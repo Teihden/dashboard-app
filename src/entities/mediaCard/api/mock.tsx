@@ -18,66 +18,89 @@ import imgPoster2 from "@shared/assets/images/posters/343-thumb-1080-0.jpg";
 import imgPoster3 from "@shared/assets/images/posters/44147-thumb-1080-0.jpg";
 import type { IMediaCardProps } from "../config";
 
-export const main: IMediaCardProps[] = [
+interface IMediaCardSlide {
+  id: string;
+  props: IMediaCardProps;
+}
+
+export const main: IMediaCardSlide[] = [
   {
-    imgProps: {
-      src: imgMusic8,
-      width: 360,
-      height: 452,
-      alt: "music",
+    id: "music-genre-classification",
+    props: {
+      imgProps: {
+        src: imgMusic8,
+        width: 360,
+        height: 452,
+        alt: "music",
+      },
+      title: "Music Genre Classification with Python",
+      text: "A Guide to analyzing Audio/Music signals in Python — Music is like a mirror, and it tells people a lot about who you are and what you care about, whether you like it or not. You’ve read all your free memberonly stories, become a member to get unlimited access. Your membership fee supports the voices you want to hear more from.",
     },
-    title: "Music Genre Classification with Python",
-    text: "A Guide to analyzing Audio/Music signals in Python — Music is like a mirror, and it tells people a lot about who you are and what you care about, whether you like it or not. You’ve read all your free memberonly stories, become a member to get unlimited access. Your membership fee supports the voices you want to hear more from.",
   },
   {
-    imgProps: {
-      src: imgCars1,
-      width: 360,
-      height: 452,
-      alt: "cars",
+    id: "safe-driving",
+    props: {
+      imgProps: {
+        src: imgCars1,
+        width: 360,
+        height: 452,
+        alt: "cars",
+      },
+      title: "How to Drive a Car Safely",
+      text: "Ah, the joy of the open road—it’s a good feeling. But if you’re new to driving, you may feel a little nervous about getting behind the wheel. Don’t worry. While it’s true that accidents can happen to anybody, there are things you can do to drive safely and do your best to avoid them.",
     },
-    title: "How to Drive a Car Safely",
-    text: "Ah, the joy of the open road—it’s a good feeling. But if you’re new to driving, you may feel a little nervous about getting behind the wheel. Don’t worry. While it’s true that accidents can happen to anybody, there are things you can do to drive safely and do your best to avoid them.",
   },
   {
-    imgProps: {
-      src: imgTechnology1,
-      width: 360,
-      height: 452,
-      alt: "technology",
+    id: "single-monitor",
+    props: {
+      imgProps: {
+        src: imgTechnology1,
+        width: 360,
+        height: 452,
+        alt: "technology",
+      },
+      title: "Why I Stopped Using Multiple Monitor",
+      text: "A Single Monitor Manifesto — Many developers believe multiple monitors improve productivity. Studies have proven it, right? Well, keep in mind, many of those studies are commissioned from monitor manufacturers like",
     },
-    title: "Why I Stopped Using Multiple Monitor",
-    text: "A Single Monitor Manifesto — Many developers believe multiple monitors improve productivity. Studies have proven it, right? Well, keep in mind, many of those studies are commissioned from monitor manufacturers like",
   },
   {
-    imgProps: {
-      src: imgDance1,
-      width: 360,
-      height: 452,
-      alt: "dance",
+    id: "dance-music",
+    props: {
+      imgProps: {
+        src: imgDance1,
+        width: 360,
+        height: 452,
+        alt: "dance",
+      },
+      title: "How to Make Dance Music",
+      text: "Download torrents from verified or trusted uploaders. If you're a BitTorrent user looking for safety tips, use this method. Both of the big-name BitTorrent indexers (The Pirate Bay and KickAssTorrents) use symbols to highlight torrents uploaded by verified users.",
     },
-    title: "How to Make Dance Music",
-    text: "Download torrents from verified or trusted uploaders. If you're a BitTorrent user looking for safety tips, use this method. Both of the big-name BitTorrent indexers (The Pirate Bay and KickAssTorrents) use symbols to highlight torrents uploaded by verified users.",
   },
   {
-    imgProps: {
-      src: imgDance8,
-      width: 360,
-      height: 452,
-      alt: "dance",
+    id: "music-programming",
+    props: {
+      imgProps: {
+        src: imgDance8,
+        width: 360,
+        height: 452,
+        alt: "dance",
+      },
+      title: "This free course can teach you music programming basics in less than an hour",
+      text: "A Berlin-based music software company, just released a free interactive music course that runs right in your browser. One thing that",
     },
-    title: "This free course can teach you music programming basics in less than an hour",
-    text: "A Berlin-based music software company, just released a free interactive music course that runs right in your browser. One thing that",
   },
   {
-    imgProps: {
-      src: imgCity1,
-      width: 360,
-      height: 452,
-      alt: "city",
+    id: "cooking-lessons",
+    props: {
+      imgProps: {
+        src: imgCity1,
+        width: 360,
+        height: 452,
+        alt: "city",
+      },
+      title: "10 Cooking Lessons to Use in Everyday Life",
+      text: "I recently stumbled upon this quote by Paul Theroux: “Cooking requires confident guesswork and improvisation ",
     },
-    title: "10 Cooking Lessons to Use in Everyday Life",
-    text: "I recently stumbled upon this quote by Paul Theroux: “Cooking requires confident guesswork and improvisation ",
   },
 ];
 
@@ -157,56 +180,65 @@ export const latestVideosDesktop: IMediaCardProps[] = [
   },
 ];
 
-export const latestVideosTablet: IMediaCardProps[] = [
+export const latestVideosTablet: IMediaCardSlide[] = [
   {
-    isBtnOverlay: false,
-    titleVariantLevel: 4,
-    videoProps: {
-      poster: imgPoster2,
-      width: 744,
-      height: 452,
-      sources: [
-        {
-          src: video2,
-          type: "video/mp4",
-        },
-      ],
+    id: "music-and-brain",
+    props: {
+      isBtnOverlay: false,
+      titleVariantLevel: 4,
+      videoProps: {
+        poster: imgPoster2,
+        width: 744,
+        height: 452,
+        sources: [
+          {
+            src: video2,
+            type: "video/mp4",
+          },
+        ],
+      },
+      title: "How Music Affects Your Brain (Plus 11 Artists To Listen To At Work)",
+      text: "You’ve read all your free member-only stories, become a member to get unlimited access. Your membership fee supports the voices you want to hear more from.",
     },
-    title: "How Music Affects Your Brain (Plus 11 Artists To Listen To At Work)",
-    text: "You’ve read all your free member-only stories, become a member to get unlimited access. Your membership fee supports the voices you want to hear more from.",
   },
   {
-    isBtnOverlay: false,
-    titleVariantLevel: 4,
-    videoProps: {
-      poster: imgPoster1,
-      width: 744,
-      height: 452,
-      sources: [
-        {
-          src: video1,
-          type: "video/mp4",
-        },
-      ],
+    id: "short-videos",
+    props: {
+      isBtnOverlay: false,
+      titleVariantLevel: 4,
+      videoProps: {
+        poster: imgPoster1,
+        width: 744,
+        height: 452,
+        sources: [
+          {
+            src: video1,
+            type: "video/mp4",
+          },
+        ],
+      },
+      title: "Why Short Videos Dominate Your Attention (And How Algorithms Keep You Hooked)",
+      text: "Watch the full breakdown on how platforms shape your viewing habits — plus tips to regain control of your screen time.",
     },
-    title: "Why Short Videos Dominate Your Attention (And How Algorithms Keep You Hooked)",
-    text: "Watch the full breakdown on how platforms shape your viewing habits — plus tips to regain control of your screen time.",
   },
   {
-    isBtnOverlay: false,
-    titleVariantLevel: 4,
-    videoProps: {
-      poster: imgPoster3,
-      width: 744,
-      height: 452,
-      sources: [
-        {
-          src: video3,
-          type: "video/mp4",
-        },
-      ],
+    id: "focus-from-home",
+    props: {
+      isBtnOverlay: false,
+      titleVariantLevel: 4,
+      videoProps: {
+        poster: imgPoster3,
+        width: 744,
+        height: 452,
+        sources: [
+          {
+            src: video3,
+            type: "video/mp4",
+          },
+        ],
+      },
+      title: "5 Proven Ways to Boost Focus While Working From Home",
+      text: "Learn simple routines and science-backed methods that improve productivity without burning out.",
     },
-    title: "5 Proven Ways to Boost Focus While Working From Home",
-    text: "Learn simple routines and science-backed methods that improve productivity without burning out.",
   },
 ];

@@ -33,24 +33,26 @@ import {
   placeholderDark,
 } from "./ui";
 
+type TThemeTokens = typeof themeTokens;
 export type TThemeType = typeof defaultTheme;
 
 /* eslint-disable @typescript-eslint/naming-convention */
 
 declare module "styled-components" {
-  export interface DefaultTheme extends TThemeType {}
+  export interface DefaultTheme extends TThemeTokens {
+    mode: TThemeType["mode"];
+  }
 }
 
 declare module "react" {
-  interface DOMAttributes<T> {
+  interface Attributes {
     css?: CSSProp;
   }
 }
 
 /* eslint-enable @typescript-eslint/naming-convention */
 
-export const defaultTheme = {
-  mode: "default",
+const themeTokens = {
   palette,
   bp,
   default: defaultStyles,
@@ -72,6 +74,11 @@ export const defaultTheme = {
   toast,
   tooltip,
   placeholder,
+};
+
+export const defaultTheme = {
+  mode: "default",
+  ...themeTokens,
 };
 
 export const lightTheme = {

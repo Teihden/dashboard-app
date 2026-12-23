@@ -16,12 +16,13 @@ import { HelmetProvider } from "react-helmet-async";
 export const App: FC = () => {
   const updateTheme = useAppStore(({ updateTheme }) => updateTheme);
   const updateLanguage = useAppStore(({ updateLanguage }) => updateLanguage);
-  const currentLanguage = ((i18n.resolvedLanguage ?? i18n.language) || "en") as TLanguage;
 
   useEffect(() => {
+    const currentLanguage = ((i18n.resolvedLanguage ?? i18n.language) || "en") as TLanguage;
     updateLanguage(currentLanguage, true);
-    return setThemeChangeListener(updateTheme);
-  }, []);
+  }, [ updateLanguage ]);
+
+  useEffect(() => setThemeChangeListener(updateTheme), [ updateTheme ]);
 
   return (
     <ReduxProvider>

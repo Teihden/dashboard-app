@@ -332,6 +332,8 @@ const commonSettings = {
       extensions: [ ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".json" ],
     },
     typescript: {
+      // Vite provides this exact virtual ID; the PWA package exports its declaration.
+      alias: { "virtual:pwa-register$": [ "vite-plugin-pwa/vanillajs" ] },
       alwaysTryTypes: true,
       project: "./tsconfig.json",
     },

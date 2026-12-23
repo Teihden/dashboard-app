@@ -49,7 +49,9 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
     }
 
     toggleMenu();
-    isMenuOpen && burgerBtnRef.current?.setIsBurgerBtnActive(false);
+    if (isMenuOpen) {
+      burgerBtnRef.current?.setIsBurgerBtnActive(false);
+    }
   };
 
   return (

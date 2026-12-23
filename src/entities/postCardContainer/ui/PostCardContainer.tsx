@@ -112,7 +112,7 @@ export const PostCardContainer: IPostCardContainer = (props) => {
     return () => {
       observer.disconnect();
     };
-  }, [ isCanLoadMore, isLoading, isFetching ]);
+  }, [ isCanLoadMore, isLoading, isFetching, isError ]);
 
   return (
     <S.PostCardContainer
@@ -173,8 +173,8 @@ export const PostCardContainer: IPostCardContainer = (props) => {
             size={"sm"}
             text={t(($) => $.refetch)}
             onClick={() => {
-              commentsRefetch();
-              postsRefetch();
+              void commentsRefetch();
+              void postsRefetch();
             }}
           />
         </Stack>

@@ -31,7 +31,7 @@ export const useStableRandomFromList = () => {
     }
 
     const index = randomInteger(0, list.length - 1);
-    const chosen = list[index]!;
+    const chosen = list[index];
     cacheRef.current.set(key, chosen);
     return chosen;
   };

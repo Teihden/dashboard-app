@@ -40,7 +40,11 @@ export const useAppStore = create(
          * @param isInit - Whether the update happens during the initial app bootstrap.
          */
         updateLanguage: (newLanguage: TLanguage = "en", isInit = false) => {
-          !isInit && i18n.changeLanguage(newLanguage);
+          if (!isInit) {
+            void i18n.changeLanguage(newLanguage).catch((error: unknown) => {
+              console.error("Language change failed:", error);
+            });
+          }
 
           set({
             language: newLanguage,

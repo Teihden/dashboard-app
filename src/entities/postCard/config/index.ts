@@ -26,17 +26,18 @@ export interface IPostReactions {
   dislikes?: number;
 }
 
-export interface IPost {
+export interface IUpdatePostResp {
   id: number;
   userId: number;
   title: string;
   body: string;
   tags: string[];
   reactions: IPostReactions;
-  views?: number;
 }
 
-export interface IUpdatePostResp extends Omit<IPost, "views"> {}
+export interface IPost extends IUpdatePostResp {
+  views?: number;
+}
 
 export interface IUpdatePostReq {
   id: IPost["id"];

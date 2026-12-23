@@ -7,7 +7,6 @@ import { initI18n } from "@shared/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppInitError } from "@shared/ui/appInitError";
 import { startMocking } from "@shared/api";
-// eslint-disable-next-line import/no-unresolved
 import { registerSW } from "virtual:pwa-register";
 
 /**
@@ -16,7 +15,12 @@ import { registerSW } from "virtual:pwa-register";
  * @returns Promise resolved after the app render starts.
  */
 const appStart = async () => {
-  const root = createRoot(document.getElementById("root")!);
+  const rootElement = document.getElementById("root");
+  if (!rootElement) {
+    throw new Error("Application root element #root was not found.");
+  }
+
+  const root = createRoot(rootElement);
   await startMocking();
   await initI18n();
 
@@ -36,7 +40,7 @@ await appStart()
     }
     return null;
   })
-  .catch((error) => {
+  .catch((error: unknown) => {
     console.error("Application initialization error:", error);
     document.body.innerHTML = renderToStaticMarkup(<AppInitError />);
   });

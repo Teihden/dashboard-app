@@ -15,6 +15,11 @@ import { STATE_CLASSES } from "@shared/config/constants";
 import { useTranslation } from "react-i18next";
 import type { SwiperOptions } from "swiper/types";
 
+// Swiper exposes these properties as required in its types, but only installs
+// optional modules when selected and deletes instance properties on destroy.
+type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "el">
+  & Partial<Pick<TSwiper, "autoplay" | "navigation" | "pagination" | "el">>;
+
 /**
  * Renders a Swiper-based slider with optional navigation, pagination, and thumbs.
  *
@@ -114,7 +119,7 @@ export const Slider: ISlider = (props) => {
    *
    * @param swiper - Swiper instance with rendered pagination bullets.
    */
-  const updatePaginationButtonState = (swiper: TSwiper) => {
+  const updatePaginationButtonState = (swiper: TSwiperRuntime) => {
     const bullets = swiper.pagination?.bullets ?? [];
 
     bullets.forEach((bullet) => {
@@ -137,37 +142,39 @@ export const Slider: ISlider = (props) => {
   });
 
   /* Restarts slider autoplay after a resize when hover has interrupted it. */
-  const handleResize = funnel((data: [ TSwiper ]) => {
+  const handleResize = funnel((data: [ TSwiperRuntime ]) => {
     const [ swiper ] = data;
 
-    if (swiper.el.matches(":hover") && swiper.autoplay?.running) {
-      swiper.autoplay.stop();
+    const { el, autoplay } = swiper;
+    if (el?.matches(":hover") && autoplay?.running) {
+      autoplay.stop();
 
       if (!autoplayListenerAddedRef.current) {
         /**
          * Restarts autoplay after the pointer leaves the slider element.
          */
         const onPointerLeave = () => {
-          if (!swiper.autoplay?.running) {
-            swiper.autoplay.start();
-            swiper.autoplay.resume();
+          const currentAutoplay = swiper.autoplay;
+          if (currentAutoplay && !currentAutoplay.running) {
+            currentAutoplay.start();
+            currentAutoplay.resume();
           }
         };
 
-        swiper.el.addEventListener("pointerleave", onPointerLeave);
+        el.addEventListener("pointerleave", onPointerLeave);
         autoplayListenerAddedRef.current = true;
       }
     }
   }, {
 
-    reducer: (_, ...args: [ TSwiper ]) => args,
+    reducer: (_, ...args: [ TSwiperRuntime ]) => args,
     minGapMs: 300,
     triggerAt: "start",
   });
 
   useEffect(() => {
-    const swiper = swiperRef.current?.swiper;
-    if (!swiper) {
+    const swiper: TSwiperRuntime | undefined = swiperRef.current?.swiper;
+    if (!swiper || swiper.destroyed) {
       return;
     }
 
@@ -200,7 +207,7 @@ export const Slider: ISlider = (props) => {
         pagination={paginationCfg}
         navigation={navigationCfg}
         thumbs={thumbsCfg}
-        onAfterInit={(swiper: TSwiper) => {
+        onAfterInit={(swiper: TSwiperRuntime) => {
           setTimeout(() => {
             swiper.el?.classList.add(STATE_CLASSES.isActive);
           }, 100);
@@ -218,14 +225,14 @@ export const Slider: ISlider = (props) => {
           handleResize.call(swiper);
         }}
       >
-        {slides?.map((slide, i) => {
+        {slides?.map(({ id, content }) => {
           return (
             <SwiperSlide
-              key={i}
+              key={id}
               className={clsx(S.Slide.styledComponentId)}
             >
               <S.SlideWrapper>
-                {slide}
+                {content}
               </S.SlideWrapper>
               {isLazyLoadingSlide && <div className={"swiper-lazy-preloader"} />}
             </SwiperSlide>
@@ -244,14 +251,14 @@ export const Slider: ISlider = (props) => {
             setThumbsSwiper(swiper);
           }}
         >
-          {thumbsSlides.map((slide, i) => {
+          {thumbsSlides.map(({ id, content }) => {
             return (
               <SwiperSlide
-                key={i}
+                key={id}
                 className={clsx(S.Slide.styledComponentId)}
               >
                 <S.SlideWrapper>
-                  {slide}
+                  {content}
                 </S.SlideWrapper>
                 {isLazyLoadingThumbSlide && <div className={"swiper-lazy-preloader"} />}
               </SwiperSlide>

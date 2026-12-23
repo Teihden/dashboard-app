@@ -59,7 +59,6 @@ const initI18n = async () => {
       resources: bundledResources,
       ns: bundledNS,
       defaultNS,
-      cleanCode: true,
       partialBundledLanguages: true,
       react: {
         useSuspense: true,

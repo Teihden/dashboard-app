@@ -2,16 +2,18 @@ import type { CSSProperties, FC, PropsWithChildren } from "react";
 import type { defaultTheme } from "@app/styles";
 import type { Text } from "../ui/styles";
 
+type TTextVariant = keyof typeof defaultTheme.text;
+
 export interface ITextProps extends PropsWithChildren {
   className?: string;
   as?: "div" | "p" | "span";
-  variant?: keyof typeof defaultTheme.text;
+  variant?: TTextVariant;
   align?: CSSProperties["textAlign"];
   marginBlock?: CSSProperties["marginBlock"] | null;
 }
 
 export interface IStyledTextProps {
-  $variant?: ITextProps["variant"];
+  $variant: TTextVariant;
   $align?: ITextProps["align"];
   $marginBlock?: ITextProps["marginBlock"];
 }

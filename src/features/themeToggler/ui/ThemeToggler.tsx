@@ -20,7 +20,7 @@ export const ThemeToggler: FC<IThemeTogglerProps> = (props) => {
   } = props;
 
   const { t } = useTranslation([ "features" ]);
-  const [ togglerThemeMode, setThemeTogglerMode ] = useState<typeof THEME_TOGGLER_MODES[number]>(() => getThemeTogglerMode());
+  const [ togglerThemeMode, setTogglerThemeMode ] = useState<typeof THEME_TOGGLER_MODES[number]>(() => getThemeTogglerMode());
   const updateTheme = useAppStore(({ updateTheme }) => updateTheme);
   const currentModeLabel = {
     dark: t(($) => $.themeToggler.modes.dark),
@@ -35,7 +35,7 @@ export const ThemeToggler: FC<IThemeTogglerProps> = (props) => {
     const nextIndex = (THEME_TOGGLER_MODES.indexOf(togglerThemeMode) + 1) % THEME_TOGGLER_MODES.length;
     const newTogglerThemeMode = THEME_TOGGLER_MODES[nextIndex] ?? "system";
 
-    setThemeTogglerMode(() => newTogglerThemeMode);
+    setTogglerThemeMode(newTogglerThemeMode);
 
     if (newTogglerThemeMode !== "system") {
       localStorage.setItem("theme", newTogglerThemeMode);

@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from "react";
+import type { FC, Key, ReactNode } from "react";
 import type { CSSProp } from "styled-components";
 import type Swiper from "swiper";
 import type { SwiperOptions } from "swiper/types";
@@ -13,12 +13,17 @@ import type {
   SlideWrapper,
 } from "../ui/styles";
 
+export interface ISliderSlide {
+  id: Key;
+  content: ReactNode;
+}
+
 export interface ISliderProps {
   className?: string;
   swiperCfg?: Swiper["params"];
   swiperThumbsCfg?: Swiper["params"];
-  slides?: ReactNode[] | null;
-  thumbsSlides?: ReactNode[] | null;
+  slides?: ISliderSlide[] | null;
+  thumbsSlides?: ISliderSlide[] | null;
   isLazyLoadingSlide?: boolean;
   isLazyLoadingThumbSlide?: boolean;
   css?: CSSProp;

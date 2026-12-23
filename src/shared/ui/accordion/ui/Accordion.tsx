@@ -1,4 +1,5 @@
 import type { IAccordion } from "../config";
+import type { TransitionEvent } from "react";
 import * as S from "./styles";
 import { useEffect, useRef, useState } from "react";
 import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
@@ -27,62 +28,61 @@ export const Accordion: IAccordion = (props) => {
     children = null,
     ...rest
   } = props;
-  const [ isOpen, setIsOpen ] = useState<boolean>(isControlledOpen);
-  const [ isVisible, setIsVisible ] = useState<boolean>(isControlledOpen);
+  const [ previousControlledOpen, setPreviousControlledOpen ] = useState(isControlledOpen);
+  const [ isOpen, setIsOpen ] = useState(isControlledOpen);
+  const [ isVisible, setIsVisible ] = useState(isControlledOpen);
   const [ height, setHeight ] = useState<string | number>(isControlledOpen ? "auto" : 0);
   const contentWrapperRef = useRef<HTMLDivElement>(null);
 
+  if (previousControlledOpen !== isControlledOpen) {
+    setPreviousControlledOpen(isControlledOpen);
+
+    if (isControlledOpen !== isOpen) {
+      setHeight(isControlledOpen ? "auto" : 0);
+      setIsOpen(isControlledOpen);
+      setIsVisible(isControlledOpen);
+    }
+  }
+
   /**
-   * Toggles the accordion open state when the header is clicked.
+   * Toggles the accordion and measures the content before animating its height.
    */
   const handleHeaderClick = () => {
-    setIsOpen((prev) => !prev);
+    const el = contentWrapperRef.current;
+    const nextOpen = !isOpen;
+
+    setIsOpen(nextOpen);
+    if (el) {
+      const isFullyOpen = nextOpen && el.clientHeight >= el.scrollHeight;
+      setHeight(isFullyOpen ? "auto" : nextOpen ? el.scrollHeight : el.clientHeight);
+      setIsVisible(isFullyOpen);
+    }
   };
 
   /**
    * Finalizes the open state after the content height transition ends.
+   *
+   * @param event - Transition event from the content wrapper.
    */
-  const handleTransitionEnd = () => {
-    if (isOpen) {
+  const handleTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
+    if (isOpen && event.target === event.currentTarget && event.propertyName === "height") {
       setHeight("auto");
       setIsVisible(true);
     }
   };
 
   useEffect(() => {
-    if (isControlledOpen === isOpen) {
+    if (isOpen || height === 0 || height === "auto") {
       return;
     }
 
-    setHeight(isControlledOpen ? "auto" : 0);
-    setIsOpen(() => isControlledOpen);
-    setIsVisible(() => isControlledOpen);
-  }, [ isControlledOpen ]);
-
-  useEffect(() => {
-    const el = contentWrapperRef.current;
-    if (!el) {
-      return;
-    }
-
-    if (isOpen && height !== "auto") {
-      setHeight(el.scrollHeight);
-    }
-
-    if (!isOpen && height === "auto") {
-      setHeight(el.scrollHeight);
-      setIsVisible(false);
-
-      const timeout = setTimeout(() => {
-        setHeight(0);
-      }, 100);
-      return () => {
-        clearTimeout(timeout);
-      };
-    }
-
-    return;
-  }, [ isOpen ]);
+    const timeout = setTimeout(() => {
+      setHeight(0);
+    }, 100);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [ height, isOpen ]);
 
   return (
     <S.Accordion {...rest}>
