@@ -3,13 +3,14 @@
   "vcs": {
     "enabled": true,
     "clientKind": "git",
+    "defaultBranch": "main",
     "useIgnoreFile": true
   },
   "files": {
     "ignoreUnknown": true,
     // Git ignore rules apply too. Force-ignore build output and static assets during scanning.
     "includes": [
-      "**/*.{js,mjs,cjs,jsx,mjsx,ts,mts,cts,tsx,mtsx,json,jsonc,css,pcss,scss,sass,less,html,md}",
+      "**/*.{js,mjs,cjs,jsx,mjsx,ts,mts,cts,tsx,mtsx,json,jsonc,css,pcss,scss,sass,less,html,md,yaml,yml}",
       "!!**/build",
       "!!**/dist",
       "!!**/public",
@@ -33,10 +34,19 @@
       "delimiterSpacing": false
     }
   },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
   "json": {
     "formatter": {
       "bracketSpacing": false
     }
+  },
+  "markdown": {
+    "analyzeEmbeds": true
   },
   "assist": {
     "enabled": true,
