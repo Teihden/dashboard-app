@@ -1,9 +1,11 @@
 export { defaultStyles, defaultStylesDark } from "./defaultStyles";
 export { fonts } from "./fonts";
 export { GlobalStyle } from "./global";
-export { breakpoints as bp, COMMON_MEDIA_BREAKPOINTS, MEDIA_BREAKPOINTS, type TMediaBreakpoints } from "./media";
+export type { TMediaBreakpoints } from "./media";
+export { breakpoints as bp, COMMON_MEDIA_BREAKPOINTS, MEDIA_BREAKPOINTS } from "./media";
 export { palette } from "./palette";
-export { darkTheme, defaultTheme, lightTheme, type TThemeType } from "./theme";
+export type { TThemeType } from "./theme";
+export { darkTheme, defaultTheme, lightTheme } from "./theme";
 export { btn, btnDark } from "./ui";
 export { container } from "./ui/container";
 export { section } from "./ui/section";
