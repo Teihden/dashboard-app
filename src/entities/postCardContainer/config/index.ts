@@ -1,4 +1,4 @@
-import type { IPost } from "@entities/postCard/config";
+import type { IPost } from "@entities/postCard";
 import type { FC } from "react";
 import type { CSSProp } from "styled-components";
 import type { PostCardContainer, Sentinel } from "../ui/styles";

@@ -111,6 +111,7 @@
         "noEmptyCharacterClassInRegex": "error",
         "noEmptyPattern": "error",
         "noGlobalObjectCalls": "error",
+        "noInnerDeclarations": "error",
         "noInvalidBuiltinInstantiation": "error",
         "noInvalidConstructorSuper": "error",
         "noInvalidDirectionInLinearGradient": "error",
@@ -180,11 +181,37 @@
         "useRegexpExec": "error",
         "useStringStartsEndsWith": "error"
       },
+      "security": {
+        "noGlobalEval": "error",
+        "noScriptUrl": "error"
+      },
       "style": {
         "noDescendingSpecificity": "error",
         "noInferrableTypes": "error",
         "noNamespace": "error",
         "noNonNullAssertion": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "react": {
+                "importNames": ["default"],
+                "message": "Use named React imports instead of the default import."
+              }
+            },
+            // Enforce the public API of slices without restricting shared segment imports.
+            "patterns": [
+              {
+                "group": [
+                  "@{entities,features,widgets}/*/**",
+                  "!@{entities,features,widgets}/*/index",
+                  "!@{entities,features,widgets}/*/index.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+                ],
+                "message": "Import from the slice public API or use relative imports within the same slice."
+              }
+            ]
+          }
+        },
         "useAsConstAssertion": "error",
         "useBlockStatements": "error",
         "useConsistentArrayType": {
@@ -199,6 +226,8 @@
             "style": "interface"
           }
         },
+        "useConst": "warn",
+        "useErrorCause": "error",
         "useForOf": "error",
         "useImportType": {
           "level": "error",
@@ -243,6 +272,7 @@
                 "selector": {
                   "kind": "enum"
                 },
+                "match": "(E[A-Z].*)",
                 "formats": ["PascalCase"]
               },
               {
@@ -270,6 +300,7 @@
         "useUnifiedTypeSignatures": "error"
       },
       "suspicious": {
+        "noAssignInExpressions": "error",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noClassAssign": "error",
@@ -284,6 +315,12 @@
         "noControlCharactersInRegex": "error",
         "noDebugger": "error",
         "noDeprecatedMediaType": "error",
+        "noDoubleEquals": {
+          "level": "error",
+          "options": {
+            "ignoreNull": false
+          }
+        },
         "noDuplicateAtImportRules": "error",
         "noDuplicateCase": "error",
         "noDuplicateClassMembers": "error",
@@ -299,6 +336,7 @@
         "noDuplicateSelectorsKeyframeBlock": "error",
         "noEmptyBlock": "error",
         "noEmptyBlockStatements": "error",
+        "noEmptyInterface": "error",
         "noExplicitAny": "error",
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
@@ -315,6 +353,7 @@
         "noShadowRestrictedNames": "error",
         "noShorthandPropertyOverrides": "error",
         "noSparseArray": "error",
+        "noTsIgnore": "error",
         "noUnassignedVariables": "error",
         "noUnknownAtRules": "error",
         "noUnnecessaryConditions": "error",

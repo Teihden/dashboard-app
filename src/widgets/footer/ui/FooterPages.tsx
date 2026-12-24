@@ -2,10 +2,10 @@ import { WithIndicator } from "@entities/withIndicator";
 import type { TAppRouteMatch } from "@shared/types";
 import { Btn } from "@shared/ui/btn";
 import { Title } from "@shared/ui/title";
-import type { IFooterPagesProps } from "@widgets/footer/config";
 import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useMatches } from "react-router";
+import type { IFooterPagesProps } from "../config";
 import * as S from "./styles";
 
 /**
