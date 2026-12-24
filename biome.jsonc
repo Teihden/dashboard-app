@@ -45,7 +45,6 @@
       "source": {
         "noDuplicateClasses": "on",
         "organizeImports": "on",
-        "useSortedPackageJson": "on",
         "useSortedProperties": "on"
       }
     }
