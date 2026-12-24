@@ -52,7 +52,7 @@ export const Pagination = styled.div`
     transform: none;
     display: flex;
     flex-direction: row;
-    gap: .75rem;
+    gap: 0.75rem;
     align-items: center;
     justify-content: center;
     width: fit-content;
@@ -121,7 +121,7 @@ export const mainSliderStyles = css`
 
   .${STATE_CLASSES.isActive} {
     ${Slide} {
-      transition: width .5s ease;
+      transition: width 0.5s ease;
     }
   }
 
@@ -140,20 +140,24 @@ export const mainSliderStyles = css`
     &.swiper-slide-next + .swiper-slide,
     &.swiper-slide-next + .swiper-slide + .swiper-slide {
       ${({ theme }) => theme.bp.up("desktopBelowLarge")} {
+        /* biome-ignore lint/complexity/noImportantStyles: Override Swiper's numeric slidesPerView inline width for narrower surrounding slides. */
         width: 45rem !important;
       }
 
       ${({ theme }) => theme.bp.between("tablet", "desktopBelowLarge")} {
+        /* biome-ignore lint/complexity/noImportantStyles: Override Swiper's numeric slidesPerView inline width for narrower surrounding slides. */
         width: 40rem !important;
       }
     }
 
     &.swiper-slide-next {
       ${({ theme }) => theme.bp.up("desktopBelowLarge")} {
+        /* biome-ignore lint/complexity/noImportantStyles: Override Swiper's numeric slidesPerView inline width for the wider next slide. */
         width: 93rem !important;
       }
 
       ${({ theme }) => theme.bp.between("tablet", "desktopBelowLarge")} {
+        /* biome-ignore lint/complexity/noImportantStyles: Override Swiper's numeric slidesPerView inline width for the wider next slide. */
         width: 80rem !important;
       }
     }

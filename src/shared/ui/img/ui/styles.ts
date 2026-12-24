@@ -20,7 +20,7 @@ export const Img = styled.img<IStyledImgProps>`
   max-height: 100%;
   border: 0;
   border-radius: ${({ theme }) => theme.default.borderRadius};
-  object-fit: ${({ $isPlaceholder }) => ($isPlaceholder ? "contain" : "cover")};;
+  object-fit: ${({ $isPlaceholder }) => ($isPlaceholder ? "contain" : "cover")};
   object-position: center;
   background: ${({ theme }) => (theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"])};
   box-shadow: none;
@@ -30,9 +30,9 @@ export const Img = styled.img<IStyledImgProps>`
     return (
       !$isLoaded
       && css`
-      opacity: .6;
-      filter: blur(1.25rem);
-    `
+        opacity: 0.6;
+        filter: blur(1.25rem);
+      `
     );
   }}
 `;

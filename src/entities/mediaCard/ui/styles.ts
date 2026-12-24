@@ -38,12 +38,12 @@ export const Btn = styled(ComponentBtn)<IStyledBtnProps>`
     return (
       $isOverlay
       && css`
-      &::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-      }
-    `
+        &::after {
+          content: "";
+          position: fixed;
+          inset: 0;
+        }
+      `
     );
   }}
 `;

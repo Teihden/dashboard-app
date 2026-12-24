@@ -23,6 +23,8 @@
     "lineWidth": 150
   },
   "javascript": {
+    // Experimental formatting and linting for embedded CSS and GraphQL templates.
+    "experimentalEmbeddedSnippetsEnabled": true,
     "formatter": {
       "operatorLinebreak": "before",
       "attributePosition": "multiline",

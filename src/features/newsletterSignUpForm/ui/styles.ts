@@ -20,6 +20,6 @@ export const ErrorMessage = styled.div`
   color: ${({ theme }) => theme.palette.secondary["100"]};
 
   &:not(:empty) {
-    margin-block: .75rem 0;
+    margin-block: 0.75rem 0;
   }
 `;

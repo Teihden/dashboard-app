@@ -74,7 +74,7 @@ export const ContrastWrapper = styled.div`
     background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"])};
 
     ${({ theme }) => theme.bp.down("mobile")} {
-      inset: ${({ theme }) => `0 -${theme.container.paddingInline.mobile} 0 -${theme.container.paddingInline.mobile}`};;
+      inset: ${({ theme }) => `0 -${theme.container.paddingInline.mobile} 0 -${theme.container.paddingInline.mobile}`};
     }
   }
 `;

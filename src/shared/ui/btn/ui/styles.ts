@@ -47,7 +47,7 @@ export const Btn = styled.button<IStyledBtnProps>`
 
   &:focus-visible {
     outline: ${({ theme }) => theme.btn.outline};
-    outline-offset: .25rem;
+    outline-offset: 0.25rem;
   }
 
   &:active {
@@ -76,15 +76,15 @@ export const Btn = styled.button<IStyledBtnProps>`
     return (
       $isHover
       && css`
-      pointer-events: none;
-      border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].hover.borderColor};
-      color: ${theme.btn.variants[$variant].hover.color};
-      background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].hover.bg};
+        pointer-events: none;
+        border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].hover.borderColor};
+        color: ${theme.btn.variants[$variant].hover.color};
+        background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].hover.bg};
 
-      svg {
-        color: ${theme.btn.variants[$variant].hover.iconColor};
-      }
-    `
+        svg {
+          color: ${theme.btn.variants[$variant].hover.iconColor};
+        }
+      `
     );
   }}
 
@@ -92,15 +92,15 @@ export const Btn = styled.button<IStyledBtnProps>`
     return (
       $isActive
       && css`
-      pointer-events: none;
-      border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].active.borderColor};
-      color: ${theme.btn.variants[$variant].active.color};
-      background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].active.bg};
+        pointer-events: none;
+        border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].active.borderColor};
+        color: ${theme.btn.variants[$variant].active.color};
+        background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].active.bg};
 
-      svg {
-        color: ${theme.btn.variants[$variant].active.iconColor};
-      }
-    `
+        svg {
+          color: ${theme.btn.variants[$variant].active.iconColor};
+        }
+      `
     );
   }}
 
@@ -108,15 +108,15 @@ export const Btn = styled.button<IStyledBtnProps>`
     return (
       $isDisabled
       && css`
-      pointer-events: none;
-      border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].disabled.borderColor};
-      color: ${theme.btn.variants[$variant].disabled.color};
-      background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].disabled.bg};
+        pointer-events: none;
+        border-color: ${$isInline ? palette.transparent : theme.btn.variants[$variant].disabled.borderColor};
+        color: ${theme.btn.variants[$variant].disabled.color};
+        background: ${$isInline ? palette.transparent : theme.btn.variants[$variant].disabled.bg};
 
-      svg {
-        color: ${theme.btn.variants[$variant].disabled.iconColor};
-      }
-    `
+        svg {
+          color: ${theme.btn.variants[$variant].disabled.iconColor};
+        }
+      `
     );
   }}
 
@@ -124,10 +124,10 @@ export const Btn = styled.button<IStyledBtnProps>`
     return (
       $isRound
       && css`
-      aspect-ratio: 1;
-      padding-inline: 0;
-      border-radius: 50%;
-    `
+        aspect-ratio: 1;
+        padding-inline: 0;
+        border-radius: 50%;
+      `
     );
   }}
 
@@ -135,9 +135,9 @@ export const Btn = styled.button<IStyledBtnProps>`
     return (
       $isSquare
       && css`
-      aspect-ratio: 1 / 1;
-      padding-inline: 0;
-    `
+        aspect-ratio: 1 / 1;
+        padding-inline: 0;
+      `
     );
   }}
 

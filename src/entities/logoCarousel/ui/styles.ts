@@ -70,7 +70,7 @@ export const Img = styled(ComponentImg)`
   width: 21.25rem;
   height: 6rem;
   background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["25"] : theme.palette.washDark["100"])};
-  filter: blur(.3rem);
+  filter: blur(0.3rem);
   transition: filter ${({ theme }) => theme.default.transitionDuration} ease-in-out;
 
   ${({ theme }) => theme.bp.down("mobile")} {

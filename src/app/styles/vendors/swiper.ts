@@ -64,7 +64,7 @@ export const swiperStyles = css`
     --swiper-pagination-bullet-horizontal-gap: 0;
     --swiper-pagination-bullet-inactive-opacity: 1;
     --swiper-pagination-bullet-outline: ${({ theme }) => theme.default.outline};
-    --swiper-pagination-bullet-outline-offset: .25rem;
+    --swiper-pagination-bullet-outline-offset: 0.25rem;
 
     position: var(--swiper-pagination-bullet-position);
     overflow: var(--swiper-pagination-bullet-overflow);

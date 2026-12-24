@@ -39,10 +39,10 @@ export const PlayBtn = styled(ComponentBtn)<IStyledPlayBtn>`
     return (
       $isPlaying
       && css`
-      transform: translate(-50%, -50%) scale(.8);
-      visibility: hidden;
-      opacity: 0;
-    `
+        transform: translate(-50%, -50%) scale(0.8);
+        visibility: hidden;
+        opacity: 0;
+      `
     );
   }}
 `;

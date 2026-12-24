@@ -49,10 +49,6 @@ export const Input = styled.input<IStyledInputProps>`
     }
   }
 
-  &:-webkit-autofill {
-    box-shadow: none;
-  }
-
   &::-webkit-auto-fill-button,
   &::-webkit-caps-lock-indicator,
   &::-webkit-credentials-auto-fill-button {
@@ -63,14 +59,9 @@ export const Input = styled.input<IStyledInputProps>`
     pointer-events: none;
     position: absolute;
     right: 0;
+    /* biome-ignore lint/complexity/noImportantStyles: WebKit sets the contacts autofill button's display inline with !important. */
     display: none !important;
     visibility: hidden;
-  }
-
-  &:-webkit-autofill,
-  &:-webkit-autofill:focus {
-    box-shadow: none;
-    transition: background-color 0s 600000s !important;
   }
 
   &:focus {
@@ -118,15 +109,15 @@ export const Input = styled.input<IStyledInputProps>`
     return (
       $isHover
       && css`
-      pointer-events: none;
-      border-color: ${theme.input.variants[$variant].hover.borderColor};
-      color: ${theme.input.variants[$variant].hover.color};
-      background: ${theme.input.variants[$variant].hover.bg};
+        pointer-events: none;
+        border-color: ${theme.input.variants[$variant].hover.borderColor};
+        color: ${theme.input.variants[$variant].hover.color};
+        background: ${theme.input.variants[$variant].hover.bg};
 
-      &::placeholder {
-        color: ${theme.input.variants[$variant].hover.placeholderColor};
-      }
-    `
+        &::placeholder {
+          color: ${theme.input.variants[$variant].hover.placeholderColor};
+        }
+      `
     );
   }}
 
@@ -134,15 +125,15 @@ export const Input = styled.input<IStyledInputProps>`
     return (
       $isFocus
       && css`
-      pointer-events: none;
-      border-color: ${theme.input.variants[$variant].focus.borderColor};
-      color: ${theme.input.variants[$variant].focus.color};
-      background: ${theme.input.variants[$variant].focus.bg};
+        pointer-events: none;
+        border-color: ${theme.input.variants[$variant].focus.borderColor};
+        color: ${theme.input.variants[$variant].focus.color};
+        background: ${theme.input.variants[$variant].focus.bg};
 
-      &::placeholder {
-        color: ${theme.input.variants[$variant].focus.placeholderColor};
-      }
-    `
+        &::placeholder {
+          color: ${theme.input.variants[$variant].focus.placeholderColor};
+        }
+      `
     );
   }}
 
@@ -150,14 +141,21 @@ export const Input = styled.input<IStyledInputProps>`
     return (
       $isInvalid
       && css`
-      border-color: ${theme.input.variants[$variant].invalid.borderColor};
-      color: ${theme.input.variants[$variant].invalid.color};
-      background: ${theme.input.variants[$variant].invalid.bg};
+        border-color: ${theme.input.variants[$variant].invalid.borderColor};
+        color: ${theme.input.variants[$variant].invalid.color};
+        background: ${theme.input.variants[$variant].invalid.bg};
 
-      &::placeholder {
-        color: ${theme.input.variants[$variant].invalid.placeholderColor};
-      }
-    `
+        &::placeholder {
+          color: ${theme.input.variants[$variant].invalid.placeholderColor};
+        }
+      `
     );
   }}
+
+  /* Defer the browser's autofill background-color transition to preserve the theme. */
+  &:-webkit-autofill,
+  &:-webkit-autofill:focus {
+    box-shadow: none;
+    transition: background-color 0s 600000s;
+  }
 `;

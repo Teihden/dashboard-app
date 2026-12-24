@@ -28,7 +28,7 @@ export const MediaCard = styled(ComponentMediaCard)`
   ${ComponentMediaCard.Wrapper} {
     position: static;
     min-height: auto;
-    padding: 2rem .75rem;
+    padding: 2rem 0.75rem;
     background: ${({ theme }) => theme.palette.transparent};
   }
 `;
@@ -52,7 +52,7 @@ export const Wrapper = styled.div`
 
 export const Btn = styled(ComponentBtn)`
   display: flex;
-  gap: .75rem;
+  gap: 0.75rem;
   aspect-ratio: auto;
   color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["100"] : theme.palette.white["75"])};
 

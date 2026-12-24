@@ -6,8 +6,8 @@ export const Bar = styled.div`
   display: block;
   flex-shrink: 0;
   width: 2.25rem;
-  height: .375rem;
-  border-radius: .5rem;
+  height: 0.375rem;
+  border-radius: 0.5rem;
   background: ${({ theme }) => theme.palette.dark["100"]};
   transition: ${({ theme }) => theme.default.transitionDuration} ease-in-out;
 `;
@@ -15,7 +15,7 @@ export const Bar = styled.div`
 export const Btn = styled(ComponentBtn)<IStyledBurgerBtnProps>`
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: 0.5rem;
 
   @media (hover: hover) {
     &:hover {
@@ -23,15 +23,15 @@ export const Btn = styled(ComponentBtn)<IStyledBurgerBtnProps>`
         background: currentcolor;
 
         &:nth-of-type(1) {
-          transform: translateY(.25rem) rotate(-4.5deg);
+          transform: translateY(0.25rem) rotate(-4.5deg);
         }
 
         &:nth-of-type(2) {
-          opacity: .9;
+          opacity: 0.9;
         }
 
         &:nth-of-type(3) {
-          transform: translateY(-.25rem) rotate(4.5deg);
+          transform: translateY(-0.25rem) rotate(4.5deg);
         }
       }
     }
@@ -41,38 +41,38 @@ export const Btn = styled(ComponentBtn)<IStyledBurgerBtnProps>`
     return (
       $isBurgerBtnActive
       && css`
-      ${Bar} {
-        &:nth-of-type(1) {
-          transform: translateY(.875rem) rotate(-45deg);
+        ${Bar} {
+          &:nth-of-type(1) {
+            transform: translateY(0.875rem) rotate(-45deg);
+          }
+
+          &:nth-of-type(2) {
+            opacity: 0;
+          }
+
+          &:nth-of-type(3) {
+            transform: translateY(-0.875rem) rotate(45deg);
+          }
         }
 
-        &:nth-of-type(2) {
-          opacity: 0;
-        }
+        @media (hover: hover) {
+          &:hover {
+            ${Bar} {
+              &:nth-of-type(1) {
+                transform: translateY(0.75rem) rotate(-35deg);
+              }
 
-        &:nth-of-type(3) {
-          transform: translateY(-.875rem) rotate(45deg);
-        }
-      }
+              &:nth-of-type(2) {
+                opacity: 0.1;
+              }
 
-      @media (hover: hover) {
-        &:hover {
-          ${Bar} {
-            &:nth-of-type(1) {
-              transform: translateY(.75rem) rotate(-35deg);
-            }
-
-            &:nth-of-type(2) {
-              opacity: .1;
-            }
-
-            &:nth-of-type(3) {
-              transform: translateY(-.75rem) rotate(35deg);
+              &:nth-of-type(3) {
+                transform: translateY(-0.75rem) rotate(35deg);
+              }
             }
           }
         }
-      }
-    `
+      `
     );
   }}
 
