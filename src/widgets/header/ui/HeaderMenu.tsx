@@ -1,16 +1,16 @@
-import { useRef, useState } from "react";
+import { Stack } from "@bedrock-layout/primitives";
+import { WithIndicator } from "@entities/withIndicator";
+import type { IBurgerBtnRef } from "@features/burgerBtn";
+import { BurgerBtn } from "@features/burgerBtn";
+import type { TAppRouteMatch } from "@shared/types";
+import { Btn } from "@shared/ui/btn";
+import { Title } from "@shared/ui/title";
 import type { FC, MouseEvent } from "react";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useMatches } from "react-router";
 import type { IHeaderMenuProps } from "../config";
 import * as S from "./styles";
-import { Title } from "@shared/ui/title";
-import { Btn } from "@shared/ui/btn";
-import { Stack } from "@bedrock-layout/primitives";
-import { BurgerBtn } from "@features/burgerBtn";
-import type { IBurgerBtnRef } from "@features/burgerBtn";
-import { useMatches } from "react-router";
-import { WithIndicator } from "@entities/withIndicator";
-import { useTranslation } from "react-i18next";
-import type { TAppRouteMatch } from "@shared/types";
 
 /**
  * Renders the mobile header menu with navigation links and overlay handling.

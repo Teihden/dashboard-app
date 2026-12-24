@@ -1,9 +1,9 @@
-import type { FC } from "react";
 import { Section } from "@shared/ui/section";
-import { Title } from "@shared/ui/title";
 import { Text } from "@shared/ui/text";
-import styled from "styled-components";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
+import styled from "styled-components";
 
 const StyledSection = styled(Section)`
   padding-block: 20rem;

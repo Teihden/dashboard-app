@@ -1,6 +1,6 @@
-import styled from "styled-components";
 import { Btn } from "@shared/ui/btn";
 import { Form as FormikForm } from "formik";
+import styled from "styled-components";
 
 export const Form = styled(FormikForm)`
   position: relative;

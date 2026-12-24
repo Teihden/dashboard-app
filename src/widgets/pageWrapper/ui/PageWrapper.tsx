@@ -1,15 +1,15 @@
-import { Suspense } from "react";
-import type { FC } from "react";
-import { Outlet, useLocation, useMatches, useNavigation } from "react-router";
-import { PAGE_WRAPPER_DEFAULT_DESCRIPTION, PAGE_WRAPPER_SITE_NAME, PAGE_WRAPPER_SITE_URL, PAGE_WRAPPER_SOCIAL_IMAGE_URL } from "../config";
-import type { IPageWrapperProps } from "../config";
+import { useAppStore } from "@app/store/useAppStore";
 import type { TAppRouteMatch } from "@shared/types";
-import * as S from "./styles";
 import { Container } from "@shared/ui/container";
 import { Loader } from "@shared/ui/loader";
-import { useTranslation } from "react-i18next";
+import type { FC } from "react";
+import { Suspense } from "react";
 import { Helmet } from "react-helmet-async";
-import { useAppStore } from "@app/store/useAppStore";
+import { useTranslation } from "react-i18next";
+import { Outlet, useLocation, useMatches, useNavigation } from "react-router";
+import type { IPageWrapperProps } from "../config";
+import { PAGE_WRAPPER_DEFAULT_DESCRIPTION, PAGE_WRAPPER_SITE_NAME, PAGE_WRAPPER_SITE_URL, PAGE_WRAPPER_SOCIAL_IMAGE_URL } from "../config";
+import * as S from "./styles";
 
 /**
  * Provides the shared page layout with optional header, footer, and routed content.

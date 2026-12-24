@@ -1,5 +1,5 @@
-import type { IAppInitErrorProps } from "../config";
 import type { FC } from "react";
+import type { IAppInitErrorProps } from "../config";
 
 /**
  * Displays the fallback error screen for app initialization failures.

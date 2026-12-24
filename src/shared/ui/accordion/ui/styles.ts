@@ -1,5 +1,5 @@
-import styled from "styled-components";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
+import styled from "styled-components";
 import type { IStyledBtn, IStyledContentWrapper, IStyledHeader } from "../config";
 
 export const Accordion = styled.div`

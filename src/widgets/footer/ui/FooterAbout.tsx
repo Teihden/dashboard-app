@@ -1,11 +1,11 @@
-import type { FC } from "react";
-import { Text } from "@shared/ui/text";
 import { WithIndicator } from "@entities/withIndicator";
-import { Title } from "@shared/ui/title";
-import { useTheme } from "styled-components";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
 import { Accordion } from "@shared/ui/accordion";
+import { Text } from "@shared/ui/text";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import { useTheme } from "styled-components";
 
 /**
  * Displays the short about section in the footer.

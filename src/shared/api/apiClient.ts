@@ -1,9 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
-import { API_URL, API_ENDPOINTS } from "@shared/config/constants";
 import type { IUpdatePostReq, IUpdatePostResp } from "@entities/postCard";
-import type { ICommentsReq, ICommentsResp } from "@widgets/footer";
 import type { IPostsReq, IPostsResp } from "@entities/postCardContainer";
+import type { INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { API_ENDPOINTS, API_URL } from "@shared/config/constants";
+import type { ICommentsReq, ICommentsResp } from "@widgets/footer";
 
 export const apiClient = createApi({
   reducerPath: "apiClient",

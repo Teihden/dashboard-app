@@ -1,7 +1,7 @@
-import type { FC, PropsWithChildren, ReactNode } from "react";
-import type { Header, Content, Footer, Section } from "../ui/styles";
 import type { Container } from "@shared/ui/container";
+import type { FC, PropsWithChildren, ReactNode } from "react";
 import type { CSSProp } from "styled-components";
+import type { Content, Footer, Header, Section } from "../ui/styles";
 
 export interface ISectionProps extends PropsWithChildren {
   className?: string;

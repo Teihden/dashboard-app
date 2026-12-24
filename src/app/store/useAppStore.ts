@@ -1,8 +1,8 @@
-import { create } from "zustand";
-import { devtools, combine } from "zustand/middleware";
+import { i18n } from "@shared/i18n";
 import type { TLanguage, TThemeMode } from "@shared/types";
 import { getThemeMode } from "@shared/utils";
-import { i18n } from "@shared/i18n";
+import { create } from "zustand";
+import { combine, devtools } from "zustand/middleware";
 
 interface IAppState {
   themeMode: TThemeMode;

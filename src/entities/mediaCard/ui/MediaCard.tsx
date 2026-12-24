@@ -1,7 +1,7 @@
+import { Link } from "react-router";
+import { isEmpty, isPlainObject } from "remeda";
 import type { IMediaCard } from "../config";
 import * as S from "./styles";
-import { isEmpty, isPlainObject } from "remeda";
-import { Link } from "react-router";
 
 /**
  * Displays media content with optional title and description text.

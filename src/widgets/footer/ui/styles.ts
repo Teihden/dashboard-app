@@ -1,8 +1,8 @@
-import styled from "styled-components";
 import { Stack } from "@bedrock-layout/primitives";
 import { WithIndicator } from "@entities/withIndicator";
 import { Btn } from "@shared/ui/btn";
 import { Text } from "@shared/ui/text";
+import styled from "styled-components";
 
 export const Footer = styled.div`
   display: grid;

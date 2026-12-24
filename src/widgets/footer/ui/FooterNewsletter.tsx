@@ -1,9 +1,9 @@
-import type { FC } from "react";
-import * as S from "./styles";
 import { WithIndicator } from "@entities/withIndicator";
-import { Title } from "@shared/ui/title";
 import { NewsletterSignUpForm } from "@features/newsletterSignUpForm";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
+import * as S from "./styles";
 
 /**
  * Displays the newsletter subscription block in the footer.

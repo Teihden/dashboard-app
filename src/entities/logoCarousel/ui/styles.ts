@@ -1,6 +1,6 @@
-import styled, { keyframes } from "styled-components";
-import { Img as ComponentImg } from "@shared/ui/img";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
+import { Img as ComponentImg } from "@shared/ui/img";
+import styled, { keyframes } from "styled-components";
 
 const slideIn = keyframes`
   from {

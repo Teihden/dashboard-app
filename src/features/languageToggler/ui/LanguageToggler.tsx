@@ -1,16 +1,16 @@
-import { useId, useState } from "react";
-import type { FC } from "react";
-import { LANGUAGE_LABELS } from "../config";
-import type { ILanguageTogglerProps } from "../config";
-import * as S from "./styles";
-import { LANGUAGES } from "@shared/config/constants";
-import type { TLanguage } from "@shared/types";
-import { Tooltip } from "react-tooltip";
+import { useAppStore } from "@app/store/useAppStore";
 import { Stack } from "@bedrock-layout/primitives";
 import IconChevronDown from "@shared/assets/images/icons/icon-chevron-down.svg?react";
-import { useAppStore } from "@app/store/useAppStore";
+import { LANGUAGES } from "@shared/config/constants";
+import type { TLanguage } from "@shared/types";
 import { Title } from "@shared/ui/title";
+import type { FC } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Tooltip } from "react-tooltip";
+import type { ILanguageTogglerProps } from "../config";
+import { LANGUAGE_LABELS } from "../config";
+import * as S from "./styles";
 
 /**
  * Renders the current language button and a tooltip with available languages.

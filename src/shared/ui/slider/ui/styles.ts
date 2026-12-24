@@ -1,7 +1,7 @@
-import styled, { css } from "styled-components";
 import { MediaCard } from "@entities/mediaCard";
 import { STATE_CLASSES } from "@shared/config/constants";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
+import styled, { css } from "styled-components";
 
 export const Container = styled.div`
   display: block;

@@ -1,7 +1,7 @@
-import styled, { css } from "styled-components";
-import type { IStyledBtnProps, IStyledIconProps } from "../config";
 import { palette } from "@app/styles";
 import { Title } from "@shared/ui/title";
+import styled, { css } from "styled-components";
+import type { IStyledBtnProps, IStyledIconProps } from "../config";
 
 export const Btn = styled.button<IStyledBtnProps>`
   cursor: pointer;

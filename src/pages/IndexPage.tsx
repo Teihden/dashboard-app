@@ -1,21 +1,21 @@
-import { Suspense, lazy } from "react";
-import type { FC } from "react";
-import { Title } from "@shared/ui/title";
-import { Section } from "@shared/ui/section";
+import { Inline, InlineCluster, Stack } from "@bedrock-layout/primitives";
 import { LogoCarousel, logoCarouselMock } from "@entities/logoCarousel";
-import { cfgs, mainSliderStyles, latestVideosSliderStyles } from "@shared/ui/slider";
-import { MediaCard, mediaCardMock, latestVideosMediaCardStyles } from "@entities/mediaCard";
-import styled, { useTheme } from "styled-components";
+import { latestVideosMediaCardStyles, MediaCard, mediaCardMock } from "@entities/mediaCard";
+import { PostCardContainer } from "@entities/postCardContainer";
+import { WithIndicator } from "@entities/withIndicator";
+import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
+import { Btn } from "@shared/ui/btn";
+import { Section } from "@shared/ui/section";
+import { cfgs, latestVideosSliderStyles, mainSliderStyles } from "@shared/ui/slider";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
+import { lazy, Suspense } from "react";
 import ContentLoader from "react-content-loader";
 import { ErrorBoundary } from "react-error-boundary";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { WithIndicator } from "@entities/withIndicator";
-import { InlineCluster, Inline, Stack } from "@bedrock-layout/primitives";
-import { Link } from "react-router";
-import { Btn } from "@shared/ui/btn";
-import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
-import { PostCardContainer } from "@entities/postCardContainer";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import styled, { useTheme } from "styled-components";
 
 const LazyMainSlider = lazy(() => import("@shared/ui/slider").then((module) => ({ default: styled(module.Slider)`${mainSliderStyles}` })));
 

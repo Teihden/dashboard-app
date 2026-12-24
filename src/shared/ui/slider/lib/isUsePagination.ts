@@ -1,5 +1,5 @@
-import type { SwiperOptions } from "swiper/types";
 import { isEmpty, isPlainObject } from "remeda";
+import type { SwiperOptions } from "swiper/types";
 
 /**
  * Checks whether `pagination` is a Swiper pagination configuration object.

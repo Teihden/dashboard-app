@@ -44,11 +44,13 @@ Set `VITE_API_URL` in the local `.env` to configure the API base URL (defaults t
 | `npm run lint:diagnostics`    | Show all Biome diagnostics without truncation.       |
 | `npm run build`               | Typecheck and build for production in `build/`.      |
 | `npm run preview`             | Preview the production build on port 4173.           |
-| `npm run build:compressed`    | Build and create gzip/Brotli assets.                 |
+| `npm run build:compressed`    | Build and create Brotli/gzip/Zstd assets.            |
 | `npm run build:analyze`       | Build and generate a bundle analysis report.         |
 | `npm run i18next-cli-extract` | Extract and check localization resources with Biome. |
 | `npm run msw:init`            | Regenerate the browser mock service worker.          |
 | `npm run check-deps-updates`  | Check available dependency updates.                  |
+
+Vite plugin inspection is disabled by default. To enable it locally, run `npx cross-env INSPECT=true npm start` for development or `npx cross-env INSPECT=true npm run build` for a diagnostic build. Diagnostic reports are kept in `.cache/`, separate from the application build. The diagnostic build starts a local DevTools server; stop it with Ctrl+C when finished.
 
 Installation sets up Git hooks and synchronizes the MSW worker. The pre-commit hook runs Biome through lint-staged on staged files, applies safe fixes and preserves unstaged changes. Commit messages follow Conventional Commits. Run `npm run lint` and `npm run typecheck` for full-project checks.
 

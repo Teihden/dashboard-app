@@ -1,13 +1,13 @@
-import type { FC } from "react";
-import { Section } from "@shared/ui/section";
-import { Title } from "@shared/ui/title";
-import { Text } from "@shared/ui/text";
-import { Btn } from "@shared/ui/btn";
-import IconUser from "@shared/assets/images/icons/icon-user.svg?react";
-import { InlineCluster, Stack, Grid } from "@bedrock-layout/primitives";
-import { WithIndicator } from "@entities/withIndicator";
-import { Input } from "@shared/ui/input";
 import { useAppStore } from "@app/store/useAppStore";
+import { Grid, InlineCluster, Stack } from "@bedrock-layout/primitives";
+import { WithIndicator } from "@entities/withIndicator";
+import IconUser from "@shared/assets/images/icons/icon-user.svg?react";
+import { Btn } from "@shared/ui/btn";
+import { Input } from "@shared/ui/input";
+import { Section } from "@shared/ui/section";
+import { Text } from "@shared/ui/text";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "styled-components";
 

@@ -1,18 +1,18 @@
-import { LIMIT, MAX_LIMIT, SKELETON_IDS } from "../config";
-import type { IPostCardContainer } from "../config";
-import * as S from "./styles";
+import { useAppStore } from "@app/store/useAppStore";
+import { Stack } from "@bedrock-layout/primitives";
 import { PostCard } from "@entities/postCard";
 import { useGetCommentsQuery, useGetPostsQuery } from "@shared/api";
-import { useStableRandomFromList } from "@shared/utils";
-import { randomInteger } from "remeda";
-import ContentLoader from "react-content-loader";
-import { useTheme } from "styled-components";
-import { Title } from "@shared/ui/title";
-import { useEffect, useRef, useState } from "react";
 import { Btn } from "@shared/ui/btn";
-import { Stack } from "@bedrock-layout/primitives";
-import { useAppStore } from "@app/store/useAppStore";
+import { Title } from "@shared/ui/title";
+import { useStableRandomFromList } from "@shared/utils";
+import { useEffect, useRef, useState } from "react";
+import ContentLoader from "react-content-loader";
 import { useTranslation } from "react-i18next";
+import { randomInteger } from "remeda";
+import { useTheme } from "styled-components";
+import type { IPostCardContainer } from "../config";
+import { LIMIT, MAX_LIMIT, SKELETON_IDS } from "../config";
+import * as S from "./styles";
 
 const mediaImgs = Object.values(
   import.meta.glob<string>("@shared/assets/images/{technology,music,cars,food}/*.jpg", {

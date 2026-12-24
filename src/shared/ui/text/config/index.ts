@@ -1,5 +1,5 @@
-import type { CSSProperties, FC, PropsWithChildren } from "react";
 import type { defaultTheme } from "@app/styles";
+import type { CSSProperties, FC, PropsWithChildren } from "react";
 import type { Text } from "../ui/styles";
 
 type TTextVariant = keyof typeof defaultTheme.text;

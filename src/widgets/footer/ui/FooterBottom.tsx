@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from "react";
-import type { FC } from "react";
-import * as S from "./styles";
-import { Text } from "@shared/ui/text";
 import { InlineCluster } from "@bedrock-layout/primitives";
 import { Btn } from "@shared/ui/btn";
+import { Text } from "@shared/ui/text";
+import type { FC } from "react";
+import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
+import * as S from "./styles";
 
 const getYear = () => new Date().getFullYear();
 const subscribeToYear = (notify: () => void) => {

@@ -1,7 +1,7 @@
+import { useState } from "react";
+import { Link } from "react-router";
 import type { ILogoCarousel } from "../config";
 import * as S from "./styles";
-import { Link } from "react-router";
-import { useState } from "react";
 
 /**
  * Renders an animated carousel of linked logos.

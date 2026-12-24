@@ -1,5 +1,5 @@
-import type { IndexRouteObject, NonIndexRouteObject, UIMatch } from "react-router";
 import type { TTranslationResources } from "@shared/i18n/resources";
+import type { IndexRouteObject, NonIndexRouteObject, UIMatch } from "react-router";
 
 export type TThemeMode = "light" | "dark";
 

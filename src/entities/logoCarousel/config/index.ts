@@ -1,6 +1,6 @@
-import type { FC } from "react";
-import type { LogoCarousel, Img, Btn, HashTag, LogoCarouselInner } from "../ui/styles";
 import type { IImgProps } from "@shared/ui/img";
+import type { FC } from "react";
+import type { Btn, HashTag, Img, LogoCarousel, LogoCarouselInner } from "../ui/styles";
 
 export interface ILogoCarouselProps {
   items?: IImgProps[];

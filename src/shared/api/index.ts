@@ -1,7 +1,7 @@
 export {
   apiClient,
-  useSubscribeNewsletterMutation,
   useGetCommentsQuery,
   useGetPostsQuery,
+  useSubscribeNewsletterMutation,
   useUpdatePostMutation,
 } from "./apiClient";

@@ -1,8 +1,8 @@
+import type { FC } from "react";
+import { useImperativeHandle, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { IBurgerBtnProps } from "../config";
 import * as S from "./styles";
-import { useImperativeHandle, useRef, useState } from "react";
-import type { FC } from "react";
-import { useTranslation } from "react-i18next";
 
 /**
  * Renders the burger button used to open and close navigation menus.

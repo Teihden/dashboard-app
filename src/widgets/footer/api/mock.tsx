@@ -1,5 +1,5 @@
-import type { ICommentsResp, IFooterProps } from "../config";
 import { randomInteger } from "remeda";
+import type { ICommentsResp, IFooterProps } from "../config";
 
 const imgs = import.meta.glob<string>("@shared/assets/images/instagram/*.jpg", {
   query: "?url",

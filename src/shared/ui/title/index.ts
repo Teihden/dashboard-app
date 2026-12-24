@@ -1,2 +1,2 @@
+export type { IStyledTitleProps, ITitle, ITitleProps } from "./config";
 export { Title } from "./ui/Title";
-export type { ITitle, ITitleProps, IStyledTitleProps } from "./config";

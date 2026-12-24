@@ -1,5 +1,5 @@
-import { palette } from "../palette";
 import { defaultStyles } from "../defaultStyles";
+import { palette } from "../palette";
 
 export const btn = {
   fontSize: "1.75rem",

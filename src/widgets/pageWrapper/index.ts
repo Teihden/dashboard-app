@@ -1,2 +1,2 @@
-export { PageWrapper } from "./ui/PageWrapper";
 export type { IPageWrapperProps } from "./config";
+export { PageWrapper } from "./ui/PageWrapper";

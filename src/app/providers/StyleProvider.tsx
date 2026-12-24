@@ -1,7 +1,7 @@
-import { ThemeProvider } from "styled-components";
-import type { FC, PropsWithChildren } from "react";
 import { useAppStore } from "@app/store/useAppStore";
 import { darkTheme, lightTheme } from "@app/styles";
+import type { FC, PropsWithChildren } from "react";
+import { ThemeProvider } from "styled-components";
 
 const themes = {
   light: lightTheme,

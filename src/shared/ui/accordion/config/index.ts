@@ -1,8 +1,8 @@
-import type { FC, PropsWithChildren, ReactNode } from "react";
-import type { Accordion, Header, Content, Btn, ContentWrapper } from "../ui/styles";
 import type { TBtnProps } from "@shared/ui/btn";
 import type { ITitleProps } from "@shared/ui/title";
+import type { FC, PropsWithChildren, ReactNode } from "react";
 import type { CSSProp } from "styled-components";
+import type { Accordion, Btn, Content, ContentWrapper, Header } from "../ui/styles";
 
 export interface IAccordionProps extends PropsWithChildren {
   btnProps?: TBtnProps;

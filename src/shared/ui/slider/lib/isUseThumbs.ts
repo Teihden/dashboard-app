@@ -1,4 +1,4 @@
-import { isEmpty, isArray } from "remeda";
+import { isArray, isEmpty } from "remeda";
 import type { ISliderSlide } from "../config";
 
 /**

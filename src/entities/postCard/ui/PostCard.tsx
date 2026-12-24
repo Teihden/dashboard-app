@@ -1,8 +1,8 @@
+import { useUpdatePostMutation } from "@shared/api";
+import IconHeart from "@shared/assets/images/icons/icon-heart.svg?react";
+import { useTranslation } from "react-i18next";
 import type { IPostCard } from "../config";
 import * as S from "./styles";
-import IconHeart from "@shared/assets/images/icons/icon-heart.svg?react";
-import { useUpdatePostMutation } from "@shared/api";
-import { useTranslation } from "react-i18next";
 
 /**
  * Renders a post card with media, author metadata, and reactions.

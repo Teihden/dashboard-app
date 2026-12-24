@@ -1,14 +1,16 @@
 import { fileURLToPath, URL } from "node:url";
 import babel from "@rolldown/plugin-babel";
-import { browserslistToTargets } from "lightningcss";
+import react from "@vitejs/plugin-react";
 import browserslist from "browserslist";
 import browserslistToEsbuild from "browserslist-to-esbuild";
-import react from "@vitejs/plugin-react";
+import { browserslistToTargets } from "lightningcss";
 import { defineConfig } from "vite";
 import { analyzer as ViteBundleAnalyzer } from "vite-bundle-analyzer";
-import { compression as ViteCompression } from "vite-plugin-compression2";
 import ViteChecker from "vite-plugin-checker";
+import { compression as ViteCompression } from "vite-plugin-compression2";
+import { createHtmlPlugin as ViteHtml } from "vite-plugin-html";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import ViteInspect from "vite-plugin-inspect";
 import { VitePWA } from "vite-plugin-pwa";
 import ViteSvgr from "vite-plugin-svgr";
 
@@ -27,10 +29,11 @@ export default defineConfig(({ mode }) => {
   const isProd = mode === "production";
   const enablePrecompression = process.env.BUILD_PRECOMPRESS === "true";
   const enableAnalyzer = process.env.ANALYZE === "true";
+  const enableInspect = process.env.INSPECT === "true";
   const precompressionPlugins = enablePrecompression
     ? [
         ViteCompression({
-          algorithms: ["br", "gzip"],
+          algorithms: ["br", "gzip", "zstd"],
           deleteOriginalAssets: false,
           skipIfLargerOrEqual: true,
           threshold: 10_240,
@@ -54,6 +57,14 @@ export default defineConfig(({ mode }) => {
     envDir: resolvePath("."),
     publicDir: resolvePath("public"),
     dev: { sourcemap: { css: isDev } },
+    devtools: enableInspect
+      ? {
+          build: {
+            withApp: true,
+            outDir: resolvePath(".cache/vite-devtools"),
+          },
+        }
+      : false,
     css: {
       transformer: "lightningcss",
       lightningcss: {
@@ -95,6 +106,7 @@ export default defineConfig(({ mode }) => {
           ],
         ],
       }),
+      ViteHtml({ minify: true }),
       VitePWA({
         devOptions: {
           enabled: false,
@@ -175,6 +187,11 @@ export default defineConfig(({ mode }) => {
         },
         webp: { quality: 75 },
       }),
+      ViteInspect({
+        dev: enableInspect,
+        build: enableInspect,
+        outputDir: resolvePath(".cache/vite-inspect"),
+      }),
       ViteChecker({ typescript: true }),
       ...precompressionPlugins,
       ...analyzerPlugins,
@@ -190,7 +207,16 @@ export default defineConfig(({ mode }) => {
         "@widgets": resolvePath("src/widgets"),
       },
     },
-    server: { host: true, port: 5173, strictPort: true },
-    preview: { host: true, port: 4173, strictPort: true },
+    server: {
+      host: true,
+      port: 5173,
+      strictPort: true,
+      open: "/",
+    },
+    preview: {
+      host: true,
+      port: 4173,
+      strictPort: true,
+    },
   };
 });

@@ -1,10 +1,10 @@
+import { defaultTheme } from "@app/styles";
+import ProgressBarModule from "@ramonak/react-progress-bar";
+import { Overlay } from "@shared/ui/overlay";
 import { useEffect, useState } from "react";
 import type { IPreloader } from "../config";
-import * as S from "./styles";
-import { Overlay } from "@shared/ui/overlay";
-import ProgressBarModule from "@ramonak/react-progress-bar";
-import { defaultTheme } from "@app/styles";
 import { isPreloaderShown, usePageLoadProgress } from "../lib";
+import * as S from "./styles";
 
 // Normalize the CommonJS default export in Vite development and production.
 const ProgressBar = (ProgressBarModule as unknown as { default?: typeof ProgressBarModule }).default ?? ProgressBarModule;

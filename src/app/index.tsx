@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
 import { ErrorBoundary } from "react-error-boundary";
+import { App } from "./App";
 import "@app/styles/vendors";
-import { initI18n } from "@shared/i18n";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppInitError } from "@shared/ui/appInitError";
-import { startMocking } from "./msw/startMocking";
 import { registerSW } from "virtual:pwa-register";
+import { initI18n } from "@shared/i18n";
+import { AppInitError } from "@shared/ui/appInitError";
+import { renderToStaticMarkup } from "react-dom/server";
+import { startMocking } from "./msw/startMocking";
 
 /**
  * Initializes and renders the application.

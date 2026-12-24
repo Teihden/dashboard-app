@@ -1,6 +1,6 @@
+import avatar6 from "@shared/assets/images/avatar/avatar-6.jpg";
 import imgCity1 from "@shared/assets/images/city/city-1.jpg";
 import type { IPostCardProps, IUpdatePostResp } from "../config";
-import avatar6 from "@shared/assets/images/avatar/avatar-6.jpg";
 
 export const componentPage: IPostCardProps = {
   mediaCardProps: {

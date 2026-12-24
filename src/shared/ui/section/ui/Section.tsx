@@ -1,5 +1,5 @@
-import type { ISection } from "../config";
 import { Container } from "@shared/ui/container";
+import type { ISection } from "../config";
 import * as S from "./styles";
 
 /**

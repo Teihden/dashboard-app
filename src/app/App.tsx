@@ -1,11 +1,11 @@
-import { useEffect } from "react";
-import type { FC } from "react";
-import { GlobalStyle } from "@app/styles";
 import { BrowserRouterProvider, ReduxProvider, StyleProvider } from "@app/providers";
 import { useAppStore } from "@app/store/useAppStore";
-import { setThemeChangeListener } from "@shared/utils";
+import { GlobalStyle } from "@app/styles";
 import { i18n } from "@shared/i18n/init";
 import type { TLanguage } from "@shared/types";
+import { setThemeChangeListener } from "@shared/utils";
+import type { FC } from "react";
+import { useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 
 /**

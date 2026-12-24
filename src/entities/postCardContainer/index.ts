@@ -1,8 +1,8 @@
-export { PostCardContainer } from "./ui/PostCardContainer";
+export * as postCardContainerMock from "./api/mock";
 export type {
   IPostCardContainer,
   IPostCardContainerProps,
-  IPostsResp,
   IPostsReq,
+  IPostsResp,
 } from "./config";
-export * as postCardContainerMock from "./api/mock";
+export { PostCardContainer } from "./ui/PostCardContainer";

@@ -1,8 +1,8 @@
-export { PostCard } from "./ui/PostCard";
+export * as postCardMock from "./api/mock";
 export type {
   IPostCard,
   IPostCardProps,
-  IUpdatePostResp,
   IUpdatePostReq,
+  IUpdatePostResp,
 } from "./config";
-export * as postCardMock from "./api/mock";
+export { PostCard } from "./ui/PostCard";

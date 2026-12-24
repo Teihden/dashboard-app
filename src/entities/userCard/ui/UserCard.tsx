@@ -1,7 +1,7 @@
-import type { IUserCard } from "../config";
-import * as S from "./styles";
 import { isEmpty, isPlainObject } from "remeda";
+import type { IUserCard } from "../config";
 import { formatDate } from "../lib";
+import * as S from "./styles";
 
 /**
  * Displays compact user information with optional avatar and timestamp.

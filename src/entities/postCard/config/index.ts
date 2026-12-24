@@ -1,8 +1,8 @@
-import type { FC } from "react";
-import type { PostCard, MediaCard, Wrapper, UserCard, Btn } from "../ui/styles";
-import type { CSSProp } from "styled-components";
 import type { IMediaCardProps } from "@entities/mediaCard";
 import type { IUserCardProps } from "@entities/userCard";
+import type { FC } from "react";
+import type { CSSProp } from "styled-components";
+import type { Btn, MediaCard, PostCard, UserCard, Wrapper } from "../ui/styles";
 
 export interface IPostCardProps {
   className?: string;

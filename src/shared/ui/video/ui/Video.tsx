@@ -1,9 +1,9 @@
-import * as S from "./styles";
-import type { IVideo } from "../config";
 import PlayIcon from "@shared/assets/images/icons/icon-play.svg?react";
 import { useRef, useState } from "react";
-import { useTheme } from "styled-components";
 import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import { useTheme } from "styled-components";
+import type { IVideo } from "../config";
+import * as S from "./styles";
 
 /**
  * Renders a custom video player with a play overlay button.

@@ -1,6 +1,6 @@
-import styled, { css } from "styled-components";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
 import type { IStyledPlayBtn } from "@shared/ui/video/config";
+import styled, { css } from "styled-components";
 
 export const Video = styled.video`
   user-select: none;

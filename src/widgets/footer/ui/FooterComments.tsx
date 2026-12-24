@@ -1,16 +1,16 @@
-import type { FC } from "react";
-import { COMMENT_SKELETON_Y_OFFSETS } from "../config";
-import type { IFooterCommentsProps } from "../config";
-import * as S from "./styles";
-import { Title } from "@shared/ui/title";
-import { WithIndicator } from "@entities/withIndicator";
-import { Text } from "@shared/ui/text";
-import { useTheme } from "styled-components";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { useGetCommentsQuery } from "@shared/api";
-import ContentLoader from "react-content-loader";
 import { defaultTheme } from "@app/styles";
+import { WithIndicator } from "@entities/withIndicator";
+import { useGetCommentsQuery } from "@shared/api";
+import { Text } from "@shared/ui/text";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
+import ContentLoader from "react-content-loader";
 import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import { useTheme } from "styled-components";
+import type { IFooterCommentsProps } from "../config";
+import { COMMENT_SKELETON_Y_OFFSETS } from "../config";
+import * as S from "./styles";
 
 /**
  * Displays recent comments in the footer.

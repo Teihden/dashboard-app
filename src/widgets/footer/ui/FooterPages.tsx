@@ -1,12 +1,12 @@
-import type { FC } from "react";
-import * as S from "./styles";
-import { Btn } from "@shared/ui/btn";
 import { WithIndicator } from "@entities/withIndicator";
+import type { TAppRouteMatch } from "@shared/types";
+import { Btn } from "@shared/ui/btn";
 import { Title } from "@shared/ui/title";
 import type { IFooterPagesProps } from "@widgets/footer/config";
-import { Link, useMatches } from "react-router";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
-import type { TAppRouteMatch } from "@shared/types";
+import { Link, useMatches } from "react-router";
+import * as S from "./styles";
 
 /**
  * Displays the list of footer navigation pages.

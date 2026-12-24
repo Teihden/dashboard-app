@@ -1,12 +1,12 @@
-import { http, delay, HttpResponse } from "msw";
-import { PUBLIC_URLS } from "@shared/config/constants";
-import type { INewsletterSignUpFormReq, INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
-import { footerMock } from "@widgets/footer";
-import type { ICommentsResp } from "@widgets/footer";
-import { postCardMock } from "@entities/postCard";
 import type { IUpdatePostResp } from "@entities/postCard";
-import { postCardContainerMock } from "@entities/postCardContainer";
+import { postCardMock } from "@entities/postCard";
 import type { IPostsResp } from "@entities/postCardContainer";
+import { postCardContainerMock } from "@entities/postCardContainer";
+import type { INewsletterSignUpFormReq, INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
+import { PUBLIC_URLS } from "@shared/config/constants";
+import type { ICommentsResp } from "@widgets/footer";
+import { footerMock } from "@widgets/footer";
+import { delay, HttpResponse, http } from "msw";
 
 export const handlers = [
   http.post<never, INewsletterSignUpFormReq, INewsletterSignUpFormResp>(PUBLIC_URLS.forms.newsletter, async ({ request }) => {

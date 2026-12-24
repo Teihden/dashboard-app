@@ -1,12 +1,12 @@
-import { SESSION_STORAGE_KEY } from "../config";
-import type { INewsletterSignUpFormFormik } from "../config";
-import { NewsletterFields } from "./NewsletterFields";
-import type { FC } from "react";
-import { getSessionStorageInitialValues, getValidationSchema } from "../lib";
-import { Formik } from "formik";
-import toast from "react-hot-toast";
 import { useSubscribeNewsletterMutation } from "@shared/api";
+import { Formik } from "formik";
+import type { FC } from "react";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import type { INewsletterSignUpFormFormik } from "../config";
+import { SESSION_STORAGE_KEY } from "../config";
+import { getSessionStorageInitialValues, getValidationSchema } from "../lib";
+import { NewsletterFields } from "./NewsletterFields";
 
 /**
  * Renders the newsletter subscription form.

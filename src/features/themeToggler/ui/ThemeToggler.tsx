@@ -1,11 +1,11 @@
-import { THEME_TOGGLER_MODES, ICONS } from "../config";
-import type { IThemeTogglerProps } from "../config";
-import * as S from "./styles";
-import { createElement, useState } from "react";
-import type { FC } from "react";
 import { useAppStore } from "@app/store/useAppStore";
-import { getThemeTogglerMode } from "../lib";
+import type { FC } from "react";
+import { createElement, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { IThemeTogglerProps } from "../config";
+import { ICONS, THEME_TOGGLER_MODES } from "../config";
+import { getThemeTogglerMode } from "../lib";
+import * as S from "./styles";
 
 /**
  * Cycles through the available application theme modes.

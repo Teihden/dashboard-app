@@ -1,5 +1,5 @@
-import type { IPostsResp } from "../config";
 import { randomInteger } from "remeda";
+import type { IPostsResp } from "../config";
 
 export const getPostResp = (): IPostsResp => ({
   posts: [

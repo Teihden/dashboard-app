@@ -1,11 +1,11 @@
-import type { FC } from "react";
-import * as S from "./styles";
 import { InlineCluster } from "@bedrock-layout/primitives";
 import { WithIndicator } from "@entities/withIndicator";
-import { Title } from "@shared/ui/title";
-import IconTwitter from "@shared/assets/images/icons/icon-twitter.svg?react";
 import IconInstagram from "@shared/assets/images/icons/icon-instagram.svg?react";
+import IconTwitter from "@shared/assets/images/icons/icon-twitter.svg?react";
+import { Title } from "@shared/ui/title";
+import type { FC } from "react";
 import { useTranslation } from "react-i18next";
+import * as S from "./styles";
 
 /**
  * Displays the social network links in the footer.

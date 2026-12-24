@@ -1,14 +1,14 @@
+import { Columns } from "@bedrock-layout/primitives";
+import { WithIndicator } from "@entities/withIndicator";
+import { Btn } from "@shared/ui/btn";
+import { Img } from "@shared/ui/img";
+import { Title } from "@shared/ui/title";
 import type { FC } from "react";
+import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import { useTheme } from "styled-components";
 import type { IFooterInstagramProps } from "../config";
 import * as S from "./styles";
-import { Title } from "@shared/ui/title";
-import { WithIndicator } from "@entities/withIndicator";
-import { Columns } from "@bedrock-layout/primitives";
-import { Img } from "@shared/ui/img";
-import { Btn } from "@shared/ui/btn";
-import { useTheme } from "styled-components";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { useTranslation } from "react-i18next";
 
 /**
  * Displays the footer Instagram links grid.

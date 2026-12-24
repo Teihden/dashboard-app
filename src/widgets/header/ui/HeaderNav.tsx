@@ -1,15 +1,15 @@
-import { useId, useState } from "react";
+import { Stack } from "@bedrock-layout/primitives";
+import IconChevronDown from "@shared/assets/images/icons/icon-chevron-down.svg?react";
+import type { TAppRouteMatch } from "@shared/types";
+import { Btn } from "@shared/ui/btn";
+import { Title } from "@shared/ui/title";
 import type { FC } from "react";
+import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useMatches } from "react-router";
+import { Tooltip } from "react-tooltip";
 import type { IHeaderNavProps } from "../config";
 import * as S from "./styles";
-import IconChevronDown from "@shared/assets/images/icons/icon-chevron-down.svg?react";
-import { Title } from "@shared/ui/title";
-import { Tooltip } from "react-tooltip";
-import { Btn } from "@shared/ui/btn";
-import { Stack } from "@bedrock-layout/primitives";
-import { Link, useMatches } from "react-router";
-import { useTranslation } from "react-i18next";
-import type { TAppRouteMatch } from "@shared/types";
 
 /**
  * Renders the header navigation with a page list inside a tooltip.

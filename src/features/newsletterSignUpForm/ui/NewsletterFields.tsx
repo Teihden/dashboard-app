@@ -1,12 +1,12 @@
-import { useEffect } from "react";
-import type { FC } from "react";
-import { ErrorMessage, Field, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-import { Input } from "@shared/ui/input";
-import { Btn } from "@shared/ui/btn";
 import IconMail from "@shared/assets/images/icons/icon-mail.svg?react";
-import { SESSION_STORAGE_KEY } from "../config";
+import { Btn } from "@shared/ui/btn";
+import { Input } from "@shared/ui/input";
+import { ErrorMessage, Field, useFormikContext } from "formik";
+import type { FC } from "react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { INewsletterSignUpFormFormik } from "../config";
+import { SESSION_STORAGE_KEY } from "../config";
 import * as S from "./styles";
 
 /**

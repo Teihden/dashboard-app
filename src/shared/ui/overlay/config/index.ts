@@ -1,4 +1,4 @@
-import type { CSSProperties, FC, PropsWithChildren, MouseEvent } from "react";
+import type { CSSProperties, FC, MouseEvent, PropsWithChildren } from "react";
 import type { Overlay } from "../ui/styles";
 
 export interface IOverlayProps extends PropsWithChildren {

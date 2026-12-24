@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import Cookies from "js-cookie";
 import { PRELOADER_COOKIE_CFG } from "@shared/ui/preloader/config";
+import Cookies from "js-cookie";
+import { useEffect, useState } from "react";
 import { isPreloaderShown } from "./isPreloaderShown.ts";
 
 /**

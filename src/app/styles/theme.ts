@@ -1,7 +1,7 @@
-import { palette } from "./palette";
 import type { CSSProp } from "styled-components";
-import { breakpoints as bp } from "./media";
 import { defaultStyles, defaultStylesDark } from "./defaultStyles";
+import { breakpoints as bp } from "./media";
+import { palette } from "./palette";
 import {
   body,
   btn,
@@ -12,25 +12,25 @@ import {
   header,
   headerDark,
   html,
+  input,
+  inputDark,
   main,
+  overlay,
+  overlayDark,
+  placeholder,
+  placeholderDark,
   scrollbar,
   scrollbarDark,
   section,
   selection,
   selectionDark,
   subTitle,
-  title,
   text,
-  overlay,
-  overlayDark,
-  input,
-  inputDark,
+  title,
   toast,
   toastDark,
   tooltip,
   tooltipDark,
-  placeholder,
-  placeholderDark,
 } from "./ui";
 
 type TThemeTokens = typeof themeTokens;

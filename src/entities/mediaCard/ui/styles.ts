@@ -1,10 +1,10 @@
-import styled, { css } from "styled-components";
-import { Img as ComponentImg } from "@shared/ui/img";
-import { Video as ComponentVideo } from "@shared/ui/video";
-import { Title as ComponentTitle } from "@shared/ui/title";
-import { Text as ComponentText } from "@shared/ui/text";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
-import type { IStyledTextProps, IStyledBtnProps } from "../config";
+import { Img as ComponentImg } from "@shared/ui/img";
+import { Text as ComponentText } from "@shared/ui/text";
+import { Title as ComponentTitle } from "@shared/ui/title";
+import { Video as ComponentVideo } from "@shared/ui/video";
+import styled, { css } from "styled-components";
+import type { IStyledBtnProps, IStyledTextProps } from "../config";
 
 export const MediaCard = styled.article`
   position: relative;

@@ -1,13 +1,13 @@
+import LogoIcon from "@shared/assets/images/logo/logo.svg?react";
+import type { IMenuRoute, TAppRouteObject } from "@shared/types";
+import { AppInitError } from "@shared/ui/appInitError";
+import { Loader } from "@shared/ui/loader";
+import { isPreloaderShown, Preloader } from "@shared/ui/preloader";
+import { Toast } from "@shared/ui/toast";
+import { Footer, footerMock } from "@widgets/footer";
+import { Header, headerMock } from "@widgets/header";
 import { PageWrapper } from "@widgets/pageWrapper";
 import { ScrollRestoration } from "react-router";
-import { isPreloaderShown, Preloader } from "@shared/ui/preloader";
-import LogoIcon from "@shared/assets/images/logo/logo.svg?react";
-import { Header, headerMock } from "@widgets/header";
-import { Footer, footerMock } from "@widgets/footer";
-import { AppInitError } from "@shared/ui/appInitError";
-import { Toast } from "@shared/ui/toast";
-import type { IMenuRoute, TAppRouteObject } from "@shared/types";
-import { Loader } from "@shared/ui/loader";
 
 export const innerRoutes: TAppRouteObject[] = [
   {

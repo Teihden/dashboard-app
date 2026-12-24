@@ -1,5 +1,5 @@
-import { SESSION_STORAGE_KEY } from "../config";
 import type { INewsletterSignUpFormFormik } from "../config";
+import { SESSION_STORAGE_KEY } from "../config";
 
 const isStoredForm = (value: unknown): value is INewsletterSignUpFormFormik =>
   typeof value === "object" && value !== null && "email" in value && typeof value.email === "string";

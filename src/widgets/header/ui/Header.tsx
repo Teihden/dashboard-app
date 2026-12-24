@@ -1,16 +1,16 @@
-import type { FC } from "react";
-import type { IHeaderProps } from "../config";
-import * as S from "./styles";
-import { ThemeToggler } from "@features/themeToggler";
-import { useTheme } from "styled-components";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { HeaderNav } from "./HeaderNav";
-import { HeaderMenu } from "./HeaderMenu";
-import { Link, useMatches } from "react-router";
-import { Btn } from "@shared/ui/btn";
 import { LanguageToggler } from "@features/languageToggler";
-import { useTranslation } from "react-i18next";
+import { ThemeToggler } from "@features/themeToggler";
 import type { TAppRouteMatch } from "@shared/types";
+import { Btn } from "@shared/ui/btn";
+import type { FC } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useMatches } from "react-router";
+import { useMediaQuery } from "styled-breakpoints/use-media-query";
+import { useTheme } from "styled-components";
+import type { IHeaderProps } from "../config";
+import { HeaderMenu } from "./HeaderMenu";
+import { HeaderNav } from "./HeaderNav";
+import * as S from "./styles";
 
 /**
  * Renders the application header with logo, navigation, and feature toggles.

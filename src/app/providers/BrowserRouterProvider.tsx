@@ -1,6 +1,6 @@
+import { routes } from "@app/routes";
 import type { FC } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { routes } from "@app/routes";
 
 const router = createBrowserRouter(routes);
 

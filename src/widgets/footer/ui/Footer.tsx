@@ -1,13 +1,13 @@
 import type { FC } from "react";
 import type { IFooterProps } from "../config";
-import * as S from "./styles";
-import { FooterInstagram } from "./FooterInstagram";
-import { FooterComments } from "./FooterComments";
-import { FooterBottom } from "./FooterBottom";
-import { FooterPages } from "./FooterPages";
 import { FooterAbout } from "./FooterAbout";
-import { FooterSocials } from "./FooterSocials";
+import { FooterBottom } from "./FooterBottom";
+import { FooterComments } from "./FooterComments";
+import { FooterInstagram } from "./FooterInstagram";
 import { FooterNewsletter } from "./FooterNewsletter";
+import { FooterPages } from "./FooterPages";
+import { FooterSocials } from "./FooterSocials";
+import * as S from "./styles";
 
 /**
  * Renders the application footer and its content blocks.

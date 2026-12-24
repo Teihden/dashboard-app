@@ -1,7 +1,7 @@
-import styled from "styled-components";
 import { MediaCard as ComponentMediaCard } from "@entities/mediaCard";
 import { UserCard as ComponentUserCard } from "@entities/userCard";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
+import styled from "styled-components";
 
 export const PostCard = styled.article`
   position: relative;

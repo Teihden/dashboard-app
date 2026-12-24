@@ -39,7 +39,16 @@
     }
   },
   "assist": {
-    "enabled": false
+    "enabled": true,
+    "actions": {
+      "preset": "none",
+      "source": {
+        "noDuplicateClasses": "on",
+        "organizeImports": "on",
+        "useSortedPackageJson": "on",
+        "useSortedProperties": "on"
+      }
+    }
   },
   "linter": {
     "rules": {
@@ -317,6 +326,18 @@
     }
   },
   "overrides": [
+    // TODO: Re-enable CSS-in-JS property sorting when embedded templates with interpolations support auto-fixes.
+    // Biome 2.6.12 reports sortable declarations but cannot apply their fixes; keep sorting standalone CSS.
+    {
+      "includes": ["**/*.{js,mjs,cjs,jsx,mjsx,ts,mts,cts,tsx,mtsx}"],
+      "assist": {
+        "actions": {
+          "source": {
+            "useSortedProperties": "off"
+          }
+        }
+      }
+    },
     // React rules cover hooks in plain .ts files under src; Fast Refresh itself only checks .jsx and .tsx.
     {
       "includes": ["src/**/*.{js,mjs,cjs,jsx,mjsx,ts,mts,cts,tsx,mtsx}"],

@@ -1,8 +1,8 @@
-import type { FC, ReactNode } from "react";
-import type { UserCard, Img, Name, Timestamp } from "../ui/styles";
-import type { IImgProps } from "@shared/ui/img";
-import type { CSSProp } from "styled-components";
 import type { TLanguage } from "@shared/types";
+import type { IImgProps } from "@shared/ui/img";
+import type { FC, ReactNode } from "react";
+import type { CSSProp } from "styled-components";
+import type { Img, Name, Timestamp, UserCard } from "../ui/styles";
 
 export interface IUserCardProps {
   className?: string;

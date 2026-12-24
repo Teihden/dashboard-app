@@ -1,10 +1,10 @@
-import type { FC } from "react";
-import type { MediaCard, Img, Text, Wrapper, Title, Btn } from "../ui/styles";
 import type { IImgProps } from "@shared/ui/img";
-import type { CSSProp } from "styled-components";
-import type { IVideoProps } from "@shared/ui/video";
 import type { ITextProps } from "@shared/ui/text";
 import type { ITitleProps } from "@shared/ui/title";
+import type { IVideoProps } from "@shared/ui/video";
+import type { FC } from "react";
+import type { CSSProp } from "styled-components";
+import type { Btn, Img, MediaCard, Text, Title, Wrapper } from "../ui/styles";
 
 export interface IMediaCardProps {
   className?: string;

@@ -1,19 +1,19 @@
-import { cfgs } from "../config";
-import type { ISlider } from "../config";
-import * as S from "./styles";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Swiper as TSwiper } from "swiper";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { SwiperRef } from "swiper/react";
-import { Autoplay, EffectFade, Mousewheel, Keyboard, Navigation, Pagination, Thumbs, EffectCoverflow } from "swiper/modules";
-import { isUseNavigation, isUsePagination, isUseThumbs, updatePaginationButtonState } from "../lib";
-import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
 import IconChevronLeft from "@shared/assets/images/icons/icon-chevron-left.svg?react";
-import { funnel, isEmpty, isPlainObject } from "remeda";
-import clsx from "clsx";
+import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
 import { STATE_CLASSES } from "@shared/config/constants";
+import clsx from "clsx";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { funnel, isEmpty, isPlainObject } from "remeda";
+import type { Swiper as TSwiper } from "swiper";
+import { Autoplay, EffectCoverflow, EffectFade, Keyboard, Mousewheel, Navigation, Pagination, Thumbs } from "swiper/modules";
+import type { SwiperRef } from "swiper/react";
+import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperOptions } from "swiper/types";
+import type { ISlider } from "../config";
+import { cfgs } from "../config";
+import { isUseNavigation, isUsePagination, isUseThumbs, updatePaginationButtonState } from "../lib";
+import * as S from "./styles";
 
 // Swiper exposes these properties as required in its types, but only installs
 // optional modules when selected and deletes instance properties on destroy.

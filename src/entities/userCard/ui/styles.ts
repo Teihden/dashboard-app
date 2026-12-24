@@ -1,6 +1,6 @@
-import styled from "styled-components";
 import { Img as ComponentImg } from "@shared/ui/img";
 import { Text as ComponentText } from "@shared/ui/text";
+import styled from "styled-components";
 
 export const UserCard = styled.div`
   display: grid;

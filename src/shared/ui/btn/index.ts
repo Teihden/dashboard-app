@@ -1,10 +1,10 @@
-export { Btn } from "./ui/Btn";
 export type {
   IBtn,
   ICommonBtnProps,
-  TBtnProps,
   IStyledBtnProps,
-  TAnchorProps,
-  TButtonProps,
   IStyledIconProps,
+  TAnchorProps,
+  TBtnProps,
+  TButtonProps,
 } from "./config";
+export { Btn } from "./ui/Btn";

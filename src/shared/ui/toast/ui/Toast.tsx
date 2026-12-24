@@ -1,7 +1,7 @@
-import type { IToastProps } from "../config";
 import type { FC } from "react";
 import { Toaster } from "react-hot-toast";
 import { useTheme } from "styled-components";
+import type { IToastProps } from "../config";
 
 /**
  * Renders the global toast notification container.

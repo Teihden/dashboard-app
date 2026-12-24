@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import * as S from "./styles";
-import { EMPTY_SOURCES } from "../config";
-import type { IImg } from "../config";
 import imgStub2 from "@shared/assets/images/stubs/placeholder-2.png";
 import { loadImage } from "@shared/utils";
+import { useEffect, useState } from "react";
+import type { IImg } from "../config";
+import { EMPTY_SOURCES } from "../config";
+import * as S from "./styles";
 
 /**
  * Renders an image with optional <picture> sources and a fallback placeholder.

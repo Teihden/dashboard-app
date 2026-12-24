@@ -1,21 +1,21 @@
 import imgCars1 from "@shared/assets/images/cars/cars-1.jpg";
+import imgCity1 from "@shared/assets/images/city/city-1.jpg";
 import imgDance1 from "@shared/assets/images/dance/dance-1.jpg";
 import imgDance8 from "@shared/assets/images/dance/dance-8.jpg";
+import imgFood6 from "@shared/assets/images/food/food-6.jpg";
+import imgMusic7 from "@shared/assets/images/music/music-7.jpg";
+import imgMusic8 from "@shared/assets/images/music/music-8.jpg";
+import imgPoster2 from "@shared/assets/images/posters/343-thumb-1080-0.jpg";
+import imgPoster3 from "@shared/assets/images/posters/44147-thumb-1080-0.jpg";
+import imgPoster1 from "@shared/assets/images/posters/46893-thumb-1080-0.jpg";
+import imgSport1 from "@shared/assets/images/sport/sport-1.jpg";
+import imgSport2 from "@shared/assets/images/sport/sport-2.jpg";
 import imgTechnology1 from "@shared/assets/images/technology/technology-1.jpg";
 import imgTechnology2 from "@shared/assets/images/technology/technology-2.jpg";
 import imgTechnology3 from "@shared/assets/images/technology/technology-3.jpg";
-import imgMusic7 from "@shared/assets/images/music/music-7.jpg";
-import imgMusic8 from "@shared/assets/images/music/music-8.jpg";
-import imgCity1 from "@shared/assets/images/city/city-1.jpg";
-import imgSport1 from "@shared/assets/images/sport/sport-1.jpg";
-import imgSport2 from "@shared/assets/images/sport/sport-2.jpg";
-import imgFood6 from "@shared/assets/images/food/food-6.jpg";
-import video1 from "@shared/assets/videos/dance/mixkit-party-between-friends-dancing-and-having-fun-46893-full-hd.mp4";
 import video2 from "@shared/assets/videos/dance/mixkit-night-club-dancing-343-full-hd.mp4";
+import video1 from "@shared/assets/videos/dance/mixkit-party-between-friends-dancing-and-having-fun-46893-full-hd.mp4";
 import video3 from "@shared/assets/videos/music/mixkit-hands-of-a-talented-pianist-playing-on-a-blue-background-44147-full-hd.mp4";
-import imgPoster1 from "@shared/assets/images/posters/46893-thumb-1080-0.jpg";
-import imgPoster2 from "@shared/assets/images/posters/343-thumb-1080-0.jpg";
-import imgPoster3 from "@shared/assets/images/posters/44147-thumb-1080-0.jpg";
 import type { IMediaCardProps } from "../config";
 
 interface IMediaCardSlide {

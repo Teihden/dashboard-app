@@ -1,5 +1,5 @@
-import styled, { css } from "styled-components";
 import { Btn as ComponentBtn } from "@shared/ui/btn";
+import styled, { css } from "styled-components";
 import type { IStyledBurgerBtnProps } from "../config";
 
 export const Bar = styled.div`

@@ -1,9 +1,9 @@
-import type { IAccordion } from "../config";
-import type { TransitionEvent } from "react";
-import * as S from "./styles";
-import { useEffect, useRef, useState } from "react";
 import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
 import { Title } from "@shared/ui/title";
+import type { TransitionEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { IAccordion } from "../config";
+import * as S from "./styles";
 
 /**
  * Renders a collapsible accordion section.

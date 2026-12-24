@@ -1,5 +1,5 @@
-import type { ICommonBtnProps } from "@shared/ui/btn";
 import type { TLanguage } from "@shared/types";
+import type { ICommonBtnProps } from "@shared/ui/btn";
 
 export interface ILanguageTogglerProps {
   variant?: ICommonBtnProps["variant"];

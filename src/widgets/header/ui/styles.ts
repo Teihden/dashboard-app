@@ -1,8 +1,8 @@
-import styled from "styled-components";
-import { Btn as ComponentBtn } from "@shared/ui/btn";
-import type { IHeaderInnerMenuProps, IStyledBtn } from "../config";
-import { Overlay as ComponentOverlay } from "@shared/ui/overlay";
 import { Accordion as ComponentAccordion } from "@shared/ui/accordion";
+import { Btn as ComponentBtn } from "@shared/ui/btn";
+import { Overlay as ComponentOverlay } from "@shared/ui/overlay";
+import styled from "styled-components";
+import type { IHeaderInnerMenuProps, IStyledBtn } from "../config";
 
 export const Header = styled.div`
   display: flex;
