@@ -26,7 +26,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
   const { t } = useTranslation([ "widgets" ]);
   const [ isMenuOpen, setIsMenuOpen ] = useState(false);
   const headerInnerMenuRef = useRef<HTMLDivElement | null>(null);
-  const burgerBtnRef = useRef<IBurgerBtnRef>(null);
+  const burgerBtnRef = useRef<IBurgerBtnRef | null>(null);
   const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 

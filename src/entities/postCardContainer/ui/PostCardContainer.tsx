@@ -1,4 +1,4 @@
-import { LIMIT, MAX_LIMIT } from "../config";
+import { LIMIT, MAX_LIMIT, SKELETON_IDS } from "../config";
 import type { IPostCardContainer } from "../config";
 import * as S from "./styles";
 import { PostCard } from "@entities/postCard";
@@ -181,9 +181,9 @@ export const PostCardContainer: IPostCardContainer = (props) => {
       )}
 
       {((isLoading || isFetching) && !(isError)) && (
-        Array.from({ length: LIMIT }, (_, i) => (
+        SKELETON_IDS.map((id) => (
           <ContentLoader
-            key={i}
+            key={id}
             viewBox={"0 0 360 389"}
             height={389}
             width={360}

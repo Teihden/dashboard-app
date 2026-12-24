@@ -28,3 +28,5 @@ export interface IPostsReq {
 export const LIMIT = 8;
 
 export const MAX_LIMIT = 32;
+
+export const SKELETON_IDS = Array.from({ length: LIMIT }, (_, index) => `post-skeleton-${String(index + 1)}`);

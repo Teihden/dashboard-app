@@ -1,12 +1,12 @@
 import { cfgs } from "../config";
 import type { ISlider } from "../config";
 import * as S from "./styles";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Swiper as TSwiper } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperRef } from "swiper/react";
 import { Autoplay, EffectFade, Mousewheel, Keyboard, Navigation, Pagination, Thumbs, EffectCoverflow } from "swiper/modules";
-import { isUseNavigation, isUsePagination, isUseThumbs } from "../lib";
+import { isUseNavigation, isUsePagination, isUseThumbs, updatePaginationButtonState } from "../lib";
 import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
 import IconChevronLeft from "@shared/assets/images/icons/icon-chevron-left.svg?react";
 import { funnel, isEmpty, isPlainObject } from "remeda";
@@ -49,7 +49,19 @@ export const Slider: ISlider = (props) => {
   const paginationRef = useRef<HTMLDivElement>(null);
   const navigationPrevRef = useRef<HTMLButtonElement>(null);
   const navigationNextRef = useRef<HTMLButtonElement>(null);
-  const autoplayListenerAddedRef = useRef(false);
+  const autoplayListenerAddedRef = useRef<boolean>(false);
+
+  /**
+   * Builds pagination button markup for a specific slide.
+   *
+   * @param index - Slide index used for the bullet.
+   * @param className - CSS class assigned by Swiper.
+   * @returns HTML string for the localized pagination button.
+   */
+  const renderBullet = useCallback((index: number, className: string) => {
+    const label = t(($) => $.slider.goToSlide, { slide: index + 1 });
+    return `<button class="${className}" type="button" title="${label}" aria-label="${label}"></button>`;
+  }, [ t ]);
 
   const swiperConfig = {
     ...cfgs.defaultCfg,
@@ -68,17 +80,7 @@ export const Slider: ISlider = (props) => {
         clickable: true,
         bulletElement: "button",
         type: "bullets",
-        /**
-         * Builds pagination button markup for a specific slide.
-         *
-         * @param index - Slide index used for the bullet.
-         * @param className - CSS class assigned by Swiper.
-         * @returns HTML string for the localized pagination button.
-         */
-        renderBullet: (index, className) => {
-          const label = t(($) => $.slider.goToSlide, { slide: index + 1 });
-          return `<button class="${className}" type="button" title="${label}" aria-label="${label}"></button>`;
-        },
+        renderBullet,
       } satisfies SwiperOptions["pagination"]
     : false;
 
@@ -113,19 +115,6 @@ export const Slider: ISlider = (props) => {
     Mousewheel,
     ...(isUseThumbs(thumbsSlides) ? [ Thumbs ] : []),
   ];
-
-  /**
-   * Updates pagination button ARIA state for the active slide.
-   *
-   * @param swiper - Swiper instance with rendered pagination bullets.
-   */
-  const updatePaginationButtonState = (swiper: TSwiperRuntime) => {
-    const bullets = swiper.pagination?.bullets ?? [];
-
-    bullets.forEach((bullet) => {
-      bullet.setAttribute("aria-current", bullet.classList.contains("swiper-pagination-bullet-active") ? "true" : "false");
-    });
-  };
 
   const handleAutoplay = funnel((data: [ TSwiper, number, number ]) => {
     const [ ,, progress ] = data;
@@ -180,6 +169,7 @@ export const Slider: ISlider = (props) => {
 
     if (isUsePagination(swiper.params.pagination) && paginationRef.current) {
       swiper.params.pagination.el = paginationRef.current;
+      swiper.params.pagination.renderBullet = renderBullet;
       swiper.pagination?.init();
       swiper.pagination?.render();
       swiper.pagination?.update();
@@ -191,7 +181,7 @@ export const Slider: ISlider = (props) => {
       swiper.params.navigation.nextEl = navigationNextRef.current;
       swiper.navigation?.init();
     }
-  }, [ t ]);
+  }, [ renderBullet ]);
 
   return (
     <S.Slider

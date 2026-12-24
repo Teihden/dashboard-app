@@ -6,7 +6,7 @@ import "@app/styles/vendors";
 import { initI18n } from "@shared/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppInitError } from "@shared/ui/appInitError";
-import { startMocking } from "@shared/api";
+import { startMocking } from "./msw/startMocking";
 import { registerSW } from "virtual:pwa-register";
 
 /**

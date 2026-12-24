@@ -1,4 +1,3 @@
-export { startMocking } from "./msw/startMocking";
 export {
   apiClient,
   useSubscribeNewsletterMutation,

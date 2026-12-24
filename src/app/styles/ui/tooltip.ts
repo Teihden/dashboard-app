@@ -1,4 +1,5 @@
-import { defaultStyles, palette } from "@app/styles";
+import { defaultStyles } from "../defaultStyles";
+import { palette } from "../palette";
 
 export const tooltip = {
   bg: palette.white["100"],

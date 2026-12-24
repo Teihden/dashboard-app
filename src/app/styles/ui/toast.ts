@@ -1,4 +1,5 @@
-import { defaultStyles, defaultStylesDark, palette } from "@app/styles";
+import { defaultStyles, defaultStylesDark } from "../defaultStyles";
+import { palette } from "../palette";
 
 export const toast = {
   minWidth: "25rem",
