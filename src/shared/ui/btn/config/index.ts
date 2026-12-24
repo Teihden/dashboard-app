@@ -21,23 +21,22 @@ export interface ICommonBtnProps extends PropsWithChildren {
   isInline?: boolean;
 }
 
-export type TButtonProps = ICommonBtnProps & ButtonHTMLAttributes<HTMLButtonElement> & {
-  as?: null;
-  hrefLang?: never;
-  download?: never;
-  target?: never;
-  rel?: never;
-  ref?: Ref<HTMLButtonElement>;
-};
+export type TButtonProps = ICommonBtnProps &
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    as?: null;
+    hrefLang?: never;
+    download?: never;
+    target?: never;
+    rel?: never;
+    ref?: Ref<HTMLButtonElement>;
+  };
 
-export type TAnchorProps = ICommonBtnProps & AnchorHTMLAttributes<HTMLAnchorElement> & {
-  disabled?: never;
-  type?: never;
-  ref?: Ref<HTMLAnchorElement>;
-} & (
-  | { as?: null; href: string; to?: string }
-  | { as?: typeof Link | null; to: string }
-  );
+export type TAnchorProps = ICommonBtnProps &
+  AnchorHTMLAttributes<HTMLAnchorElement> & {
+    disabled?: never;
+    type?: never;
+    ref?: Ref<HTMLAnchorElement>;
+  } & ({ as?: null; href: string; to?: string } | { as?: typeof Link | null; to: string });
 
 export type TBtnProps = TButtonProps | TAnchorProps;
 

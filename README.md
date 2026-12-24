@@ -1,5 +1,7 @@
 # Dashboard App
 
+[![Checked with Biome](https://img.shields.io/badge/Checked_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
+
 A personal frontend project for building a modern administrative dashboard and practicing scalable React architecture. The initial application provides a working component, routing and data-fetching baseline that will be adapted to dashboard-specific features.
 
 ## Tech Stack
@@ -12,7 +14,7 @@ A personal frontend project for building a modern administrative dashboard and p
 - Formik and Yup for forms and validation.
 - i18next for English and Russian localization.
 - MSW for development API mocking.
-- ESLint, Stylelint, Husky, lint-staged and Commitlint for code quality.
+- Biome, Husky, lint-staged and Commitlint for code quality.
 
 ## Getting Started
 
@@ -33,21 +35,22 @@ Set `VITE_API_URL` in the local `.env` to configure the API base URL (defaults t
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the development server. |
-| `npm run typecheck` | Run TypeScript checks without emitting files. |
-| `npm run lint` | Check code and styles without applying fixes. |
-| `npm run lint:fix` | Apply available lint fixes. |
-| `npm run build` | Typecheck and build for production in `build/`. |
-| `npm run preview` | Preview the production build on port 4173. |
-| `npm run build:compressed` | Build and create gzip/Brotli assets. |
-| `npm run build:analyze` | Build and generate a bundle analysis report. |
-| `npm run i18next-cli-extract` | Extract localization resources. |
-| `npm run msw:init` | Regenerate the browser mock service worker. |
-| `npm run check-deps-updates` | Check available dependency updates. |
+| Command                       | Description                                          |
+| ----------------------------- | ---------------------------------------------------- |
+| `npm start`                   | Start the development server.                        |
+| `npm run typecheck`           | Run TypeScript checks without emitting files.        |
+| `npm run lint`                | Run Biome lint and formatting checks without writes. |
+| `npm run lint:fix`            | Apply Biome's safe lint fixes and formatting.        |
+| `npm run lint:diagnostics`    | Show all Biome diagnostics without truncation.       |
+| `npm run build`               | Typecheck and build for production in `build/`.      |
+| `npm run preview`             | Preview the production build on port 4173.           |
+| `npm run build:compressed`    | Build and create gzip/Brotli assets.                 |
+| `npm run build:analyze`       | Build and generate a bundle analysis report.         |
+| `npm run i18next-cli-extract` | Extract and check localization resources with Biome. |
+| `npm run msw:init`            | Regenerate the browser mock service worker.          |
+| `npm run check-deps-updates`  | Check available dependency updates.                  |
 
-Installation sets up Git hooks and synchronizes the MSW worker. The pre-commit hook runs lint-staged; commit messages follow Conventional Commits. Run `npm run lint` and `npm run typecheck` for full-project checks.
+Installation sets up Git hooks and synchronizes the MSW worker. The pre-commit hook runs Biome through lint-staged on staged files, applies safe fixes and preserves unstaged changes. Commit messages follow Conventional Commits. Run `npm run lint` and `npm run typecheck` for full-project checks.
 
 ## Project Structure
 

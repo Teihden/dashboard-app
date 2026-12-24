@@ -20,13 +20,11 @@ import { useTranslation } from "react-i18next";
  * @returns Language toggler component.
  */
 export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
-  const {
-    variant = "blank",
-  } = props;
-  const { t } = useTranslation([ "features" ]);
+  const { variant = "blank" } = props;
+  const { t } = useTranslation(["features"]);
   const language = useAppStore(({ language }) => language);
   const updateLanguage = useAppStore(({ updateLanguage }) => updateLanguage);
-  const [ isTooltipOpen, setIsTooltipOpen ] = useState(false);
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   const tooltipId = useId();
 
   /**
@@ -46,7 +44,7 @@ export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
     <>
       <S.LanguageToggler
         variant={variant}
-        text={(
+        text={
           <Title
             as={"p"}
             variantLevel={5}
@@ -54,7 +52,7 @@ export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
           >
             {LANGUAGE_LABELS[language]}
           </Title>
-        )}
+        }
         isInline={true}
         icon={<IconChevronDown />}
         iconSize={16}

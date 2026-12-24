@@ -11,7 +11,7 @@ export const Video = styled.video`
   border: 0;
   border-radius: ${({ theme }) => theme.default.borderRadius};
   object-fit: cover;
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"])};
   box-shadow: none;
   transition: ${({ theme }) => theme.default.transitionDuration} ease;
 `;
@@ -36,11 +36,14 @@ export const PlayBtn = styled(ComponentBtn)<IStyledPlayBtn>`
   }
 
   ${({ $isPlaying }) => {
-    return $isPlaying && css`
+    return (
+      $isPlaying
+      && css`
       transform: translate(-50%, -50%) scale(.8);
       visibility: hidden;
       opacity: 0;
-    `;
+    `
+    );
   }}
 `;
 

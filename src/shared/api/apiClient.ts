@@ -23,7 +23,7 @@ export const apiClient = createApi({
       }),
       serializeQueryArgs: ({ endpointName }) => endpointName,
       merge: (currentCache, newData) => {
-        currentCache.comments?.push(...newData.comments ?? []);
+        currentCache.comments?.push(...(newData.comments ?? []));
         currentCache.total = newData.total ?? 0;
         currentCache.skip = newData.skip ?? 0;
         currentCache.limit = newData.limit ?? 0;
@@ -37,7 +37,7 @@ export const apiClient = createApi({
       }),
       serializeQueryArgs: ({ endpointName }) => endpointName,
       merge: (currentCache, newData) => {
-        currentCache.posts?.push(...newData.posts ?? []);
+        currentCache.posts?.push(...(newData.posts ?? []));
         currentCache.total = newData.total ?? 0;
         currentCache.skip = newData.skip ?? 0;
         currentCache.limit = newData.limit ?? 0;
@@ -75,9 +75,4 @@ export const apiClient = createApi({
   }),
 });
 
-export const {
-  useSubscribeNewsletterMutation,
-  useGetCommentsQuery,
-  useGetPostsQuery,
-  useUpdatePostMutation,
-} = apiClient;
+export const { useSubscribeNewsletterMutation, useGetCommentsQuery, useGetPostsQuery, useUpdatePostMutation } = apiClient;

@@ -9,15 +9,9 @@ import * as S from "./styles";
  * @returns Container component.
  */
 export const Container: IContainer = (props) => {
-  const {
-    children = null,
-  } = props;
+  const { children = null } = props;
 
-  return (
-    <S.Container>
-      {children}
-    </S.Container>
-  );
+  return <S.Container>{children}</S.Container>;
 };
 
 Container.Container = S.Container;

@@ -19,19 +19,11 @@ import { Title } from "@shared/ui/title";
  * @returns Accordion component markup.
  */
 export const Accordion: IAccordion = (props) => {
-  const {
-    btnProps = {},
-    titleProps = {},
-    isControlledOpen = false,
-    isActive = true,
-    title = "AccordionHeader",
-    children = null,
-    ...rest
-  } = props;
-  const [ previousControlledOpen, setPreviousControlledOpen ] = useState(isControlledOpen);
-  const [ isOpen, setIsOpen ] = useState(isControlledOpen);
-  const [ isVisible, setIsVisible ] = useState(isControlledOpen);
-  const [ height, setHeight ] = useState<string | number>(isControlledOpen ? "auto" : 0);
+  const { btnProps = {}, titleProps = {}, isControlledOpen = false, isActive = true, title = "AccordionHeader", children = null, ...rest } = props;
+  const [previousControlledOpen, setPreviousControlledOpen] = useState(isControlledOpen);
+  const [isOpen, setIsOpen] = useState(isControlledOpen);
+  const [isVisible, setIsVisible] = useState(isControlledOpen);
+  const [height, setHeight] = useState<string | number>(isControlledOpen ? "auto" : 0);
   const contentWrapperRef = useRef<HTMLDivElement>(null);
 
   if (previousControlledOpen !== isControlledOpen) {
@@ -82,7 +74,7 @@ export const Accordion: IAccordion = (props) => {
     return () => {
       clearTimeout(timeout);
     };
-  }, [ height, isOpen ]);
+  }, [height, isOpen]);
 
   return (
     <S.Accordion {...rest}>
@@ -93,7 +85,7 @@ export const Accordion: IAccordion = (props) => {
           $isBtnActive={isActive}
           icon={<IconChevronRight />}
           iconPosition={"right"}
-          text={(
+          text={
             <Title
               as={"p"}
               variantLevel={5}
@@ -102,7 +94,7 @@ export const Accordion: IAccordion = (props) => {
             >
               {title}
             </Title>
-          )}
+          }
           onClick={handleHeaderClick}
           isInline={true}
           {...btnProps}
@@ -114,9 +106,7 @@ export const Accordion: IAccordion = (props) => {
         onTransitionEnd={handleTransitionEnd}
         $isVisible={isVisible}
       >
-        <S.Content>
-          {children}
-        </S.Content>
+        <S.Content>{children}</S.Content>
       </S.ContentWrapper>
     </S.Accordion>
   );

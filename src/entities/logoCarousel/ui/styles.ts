@@ -27,7 +27,7 @@ export const LogoCarousel = styled.div`
     transform: rotate(180deg);
     width: 18rem;
     height: 8.5rem;
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"])};
 
     ${({ theme }) => theme.bp.down("mobile")} {
       width: 9rem;
@@ -42,7 +42,7 @@ export const LogoCarousel = styled.div`
     inset: 0 0 0 auto;
     width: 18rem;
     height: 8.5rem;
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"])};
 
     ${({ theme }) => theme.bp.down("mobile")} {
       width: 9rem;
@@ -69,7 +69,7 @@ export const Img = styled(ComponentImg)`
   flex-shrink: 0;
   width: 21.25rem;
   height: 6rem;
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["25"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["25"] : theme.palette.washDark["100"])};
   filter: blur(.3rem);
   transition: filter ${({ theme }) => theme.default.transitionDuration} ease-in-out;
 

@@ -9,7 +9,7 @@ import { isPreloaderShown } from "./isPreloaderShown.ts";
  * @returns Current progress value.
  */
 export const usePageLoadProgress = () => {
-  const [ progress, setProgress ] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (isPreloaderShown()) {

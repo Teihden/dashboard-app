@@ -6,7 +6,7 @@ if (!version) {
 }
 
 const source = await readFile("CHANGELOG.md", "utf8");
-const unreleasedMatch = (/^## \[Unreleased] -> (\d+\.\d+\.\d+) \((patch|minor|major)\)$/m).exec(source);
+const unreleasedMatch = /^## \[Unreleased] -> (\d+\.\d+\.\d+) \((patch|minor|major)\)$/m.exec(source);
 if (unreleasedMatch?.index === undefined) {
   throw new Error("[release-changelog]: CHANGELOG.md must declare the planned version in its [Unreleased] heading.");
 }
@@ -42,13 +42,13 @@ const date = new Intl.DateTimeFormat("ru-RU", {
 }).format(new Date());
 const beforeUnreleased = source.slice(0, unreleasedStart);
 const existingReleases = source.slice(nextReleaseStart + 1);
-const [ major, minor, patch ] = version.split(".").map(Number);
+const [major, minor, patch] = version.split(".").map(Number);
 
 if (major === undefined || minor === undefined || patch === undefined) {
   throw new Error("[release-changelog]: npm_new_version must be a stable SemVer version.");
 }
 
-const nextPlannedVersion = [ major, minor, patch + 1 ].join(".");
+const nextPlannedVersion = [major, minor, patch + 1].join(".");
 const nextSource = `${beforeUnreleased}## [Unreleased] -> ${nextPlannedVersion} (patch)\n\n## [${version}] - ${date}\n\n${unreleasedContent}\n\n${existingReleases}`;
 
 await writeFile("CHANGELOG.md", nextSource, "utf8");

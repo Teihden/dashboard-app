@@ -39,5 +39,4 @@ export const handlers = [
     await delay(1000);
     return HttpResponse.json(postCardContainerMock.getPostResp(), { status: 200 });
   }),
-
 ];

@@ -115,7 +115,9 @@ export const Input = styled.input<IStyledInputProps>`
   }
 
   ${({ theme, $variant, $isHover }) => {
-    return $isHover && css`
+    return (
+      $isHover
+      && css`
       pointer-events: none;
       border-color: ${theme.input.variants[$variant].hover.borderColor};
       color: ${theme.input.variants[$variant].hover.color};
@@ -124,11 +126,14 @@ export const Input = styled.input<IStyledInputProps>`
       &::placeholder {
         color: ${theme.input.variants[$variant].hover.placeholderColor};
       }
-    `;
+    `
+    );
   }}
 
   ${({ theme, $variant, $isFocus }) => {
-    return $isFocus && css`
+    return (
+      $isFocus
+      && css`
       pointer-events: none;
       border-color: ${theme.input.variants[$variant].focus.borderColor};
       color: ${theme.input.variants[$variant].focus.color};
@@ -137,11 +142,14 @@ export const Input = styled.input<IStyledInputProps>`
       &::placeholder {
         color: ${theme.input.variants[$variant].focus.placeholderColor};
       }
-    `;
+    `
+    );
   }}
 
   ${({ theme, $variant, $isInvalid }) => {
-    return $isInvalid && css`
+    return (
+      $isInvalid
+      && css`
       border-color: ${theme.input.variants[$variant].invalid.borderColor};
       color: ${theme.input.variants[$variant].invalid.color};
       background: ${theme.input.variants[$variant].invalid.bg};
@@ -149,6 +157,7 @@ export const Input = styled.input<IStyledInputProps>`
       &::placeholder {
         color: ${theme.input.variants[$variant].invalid.placeholderColor};
       }
-    `;
+    `
+    );
   }}
 `;

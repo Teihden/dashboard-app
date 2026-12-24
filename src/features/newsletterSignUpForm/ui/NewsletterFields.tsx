@@ -19,7 +19,7 @@ export const NewsletterFields: FC = () => {
   const { t: tFeatures } = useTranslation("features");
   useEffect(() => {
     sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(values));
-  }, [ values ]);
+  }, [values]);
 
   return (
     <S.Form>

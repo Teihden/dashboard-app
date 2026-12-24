@@ -21,23 +21,18 @@ import type { TAppRouteMatch } from "@shared/types";
  * @returns Header component.
  */
 export const Header: FC<IHeaderProps> = (props) => {
-  const {
-    logo = null,
-    pages = [],
-  } = props;
+  const { logo = null, pages = [] } = props;
   const theme = useTheme();
-  const { t } = useTranslation([ "widgets" ]);
+  const { t } = useTranslation(["widgets"]);
   const isTabletUp = useMediaQuery(theme.bp.up("tablet"));
   const isTabletDown = useMediaQuery(theme.bp.down("tablet"));
   const matches = useMatches() as TAppRouteMatch[];
-  const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
+  const currentNavRouteId = [...matches].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 
   return (
     <S.Header>
       <S.HeaderLeftInner>
-        {isTabletDown && (
-          <HeaderMenu pages={pages} />
-        )}
+        {isTabletDown && <HeaderMenu pages={pages} />}
         {logo && (
           <Btn
             as={Link}
@@ -47,14 +42,10 @@ export const Header: FC<IHeaderProps> = (props) => {
             title={t(($) => $.header.returnToMainPage)}
             isDisabled={currentNavRouteId === "MAIN"}
           >
-            <S.Logo>
-              {logo}
-            </S.Logo>
+            <S.Logo>{logo}</S.Logo>
           </Btn>
         )}
-        {isTabletUp && (
-          <HeaderNav pages={pages} />
-        )}
+        {isTabletUp && <HeaderNav pages={pages} />}
       </S.HeaderLeftInner>
       <S.HeaderRightInner>
         <LanguageToggler />

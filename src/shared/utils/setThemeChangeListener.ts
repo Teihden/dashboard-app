@@ -7,7 +7,7 @@ import type { TThemeMode } from "@shared/types";
  * Receives a `themeMode` argument with either `"dark"` or `"light"`.
  * @returns Cleanup function that removes the `MediaQueryListEvent` listener.
  */
-export const setThemeChangeListener = (updateThemeCb?: (themeMode: TThemeMode) => void): () => void => {
+export const setThemeChangeListener = (updateThemeCb?: (themeMode: TThemeMode) => void): (() => void) => {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
 
   const mediaChangeHandler = (e: MediaQueryListEvent) => {

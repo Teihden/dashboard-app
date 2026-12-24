@@ -12,18 +12,13 @@ import { useTranslation } from "react-i18next";
  * @returns Burger button component.
  */
 export const BurgerBtn: FC<IBurgerBtnProps> = (props) => {
-  const {
-    onClickCb = null,
-    ref,
-  } = props;
-  const { t } = useTranslation([ "features" ]);
-  const [ isBurgerBtnActive, setIsBurgerBtnActive ] = useState(false);
+  const { onClickCb = null, ref } = props;
+  const { t } = useTranslation(["features"]);
+  const [isBurgerBtnActive, setIsBurgerBtnActive] = useState(false);
   const refObject = useRef<HTMLButtonElement | null>(null);
-  const label = isBurgerBtnActive
-    ? t(($) => $.burgerBtn.closeMenu)
-    : t(($) => $.burgerBtn.openMenu);
+  const label = isBurgerBtnActive ? t(($) => $.burgerBtn.closeMenu) : t(($) => $.burgerBtn.openMenu);
 
-  useImperativeHandle((ref), () => ({
+  useImperativeHandle(ref, () => ({
     ref: refObject,
     setIsBurgerBtnActive,
     isBurgerBtnActive,

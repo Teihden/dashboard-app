@@ -18,51 +18,51 @@ import { useTranslation } from "react-i18next";
  * @returns Footer Instagram component.
  */
 export const FooterInstagram: FC<IFooterInstagramProps> = (props) => {
-  const {
-    links = [],
-  } = props;
-  const { t } = useTranslation([ "widgets" ]);
+  const { links = [] } = props;
+  const { t } = useTranslation(["widgets"]);
   const { up } = useTheme().bp;
   const isTabletUp = useMediaQuery(up("tablet"));
 
-  return isTabletUp && (
-    <S.Wrapper>
-      <WithIndicator variant={"primary"}>
-        <Title
-          level={2}
-          variantLevel={4}
-        >
-          {t(($) => $.footer.followOnInstagram)}
-        </Title>
-      </WithIndicator>
-
-      <Columns
-        colCount={3}
-        gap={"size8"}
-      >
-        {links.map(({ src }) => (
-          <Btn
-            key={src}
-            variant={"blank"}
-            text={""}
-            href={"./"}
-            target={"_blank"}
-            rel={"noopener noreferrer"}
-            isInline={true}
+  return (
+    isTabletUp && (
+      <S.Wrapper>
+        <WithIndicator variant={"primary"}>
+          <Title
+            level={2}
+            variantLevel={4}
           >
-            <Img
-              src={src}
-              width={104}
-              height={104}
-              css={`
+            {t(($) => $.footer.followOnInstagram)}
+          </Title>
+        </WithIndicator>
+
+        <Columns
+          colCount={3}
+          gap={"size8"}
+        >
+          {links.map(({ src }) => (
+            <Btn
+              key={src}
+              variant={"blank"}
+              text={""}
+              href={"./"}
+              target={"_blank"}
+              rel={"noopener noreferrer"}
+              isInline={true}
+            >
+              <Img
+                src={src}
+                width={104}
+                height={104}
+                css={`
                 height: auto;
                 width: auto;
                 aspect-ratio: 1;
               `}
-            />
-          </Btn>
-        ))}
-      </Columns>
-    </S.Wrapper>
+              />
+            </Btn>
+          ))}
+        </Columns>
+      </S.Wrapper>
+    )
   );
 };

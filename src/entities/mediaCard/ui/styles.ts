@@ -32,16 +32,19 @@ export const Video = styled(ComponentVideo)`
 `;
 
 export const Btn = styled(ComponentBtn)<IStyledBtnProps>`
-  color: ${({ theme }) => theme.mode === "light" ? theme.palette.black["100"] : theme.palette.white["100"]};
+  color: ${({ theme }) => (theme.mode === "light" ? theme.palette.black["100"] : theme.palette.white["100"])};
 
   ${({ $isOverlay }) => {
-    return $isOverlay && css`
+    return (
+      $isOverlay
+      && css`
       &::after {
         content: "";
         position: fixed;
         inset: 0;
       }
-    `;
+    `
+    );
   }}
 `;
 
@@ -69,7 +72,7 @@ export const Wrapper = styled.div`
   min-height: 16.25rem;
   padding: 2rem 2rem 3rem;
   border-radius: ${({ theme }) => theme.default.borderRadius};
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.white["75"] : theme.palette.washDark["75"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.white["75"] : theme.palette.washDark["75"])};
 `;
 
 export const latestVideosMediaCardStyles = css`
@@ -77,7 +80,7 @@ export const latestVideosMediaCardStyles = css`
   gap: 2rem;
   width: 61rem;
   padding: 1.5rem;
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.white["100"] : theme.palette.black["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.white["100"] : theme.palette.black["100"])};
 
   ${Img} {
     flex-shrink: 0;

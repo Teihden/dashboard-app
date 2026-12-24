@@ -8,7 +8,7 @@ export const UserCard = styled.div`
   gap: .5rem 1rem;
   padding: 1.5rem;
   border-radius: ${({ theme }) => theme.default.borderRadius};
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"])};
 `;
 
 export const Img = styled(ComponentImg)`
@@ -28,5 +28,5 @@ export const Name = styled(ComponentText)`
 `;
 
 export const Timestamp = styled(ComponentText)`
-  color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["75"] : theme.palette.white["75"]};
+  color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["75"] : theme.palette.white["75"])};
 `;

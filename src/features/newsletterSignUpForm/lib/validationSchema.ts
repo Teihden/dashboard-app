@@ -8,11 +8,7 @@ import { object, string } from "yup";
  * @param messages.requiredEmail - Message used when the email field is empty.
  * @returns Yup schema for newsletter form validation.
  */
-export const getValidationSchema = (messages: {
-  invalidEmail: string;
-  requiredEmail: string;
-}) => object({
-  email: string()
-    .email(messages.invalidEmail)
-    .required(messages.requiredEmail),
-});
+export const getValidationSchema = (messages: { invalidEmail: string; requiredEmail: string }) =>
+  object({
+    email: string().email(messages.invalidEmail).required(messages.requiredEmail),
+  });

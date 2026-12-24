@@ -17,17 +17,10 @@ import { useTranslation } from "react-i18next";
  * @returns Post card component.
  */
 export const PostCard: IPostCard = (props) => {
-  const {
-    className,
-    mediaCardProps = {},
-    userCardProps = {},
-    reactions,
-    id = 0,
-    ...rest
-  } = props;
+  const { className, mediaCardProps = {}, userCardProps = {}, reactions, id = 0, ...rest } = props;
   const { likes = 0 } = reactions ?? {};
-  const { t } = useTranslation([ "common" ]);
-  const [ updatePost, { isSuccess, isLoading } ] = useUpdatePostMutation();
+  const { t } = useTranslation(["common"]);
+  const [updatePost, { isSuccess, isLoading }] = useUpdatePostMutation();
 
   /**
    * Increments the post like counter.
@@ -54,9 +47,7 @@ export const PostCard: IPostCard = (props) => {
         {...mediaCardProps}
       />
       <S.Wrapper>
-        <S.UserCard
-          {...userCardProps}
-        />
+        <S.UserCard {...userCardProps} />
         <S.Btn
           variant={"blank"}
           size={"md"}

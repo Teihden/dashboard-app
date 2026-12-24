@@ -16,7 +16,7 @@ export type TTranslationResources = (typeof bundledResources)["en"] & {
 
 export const defaultNS = "common";
 
-export const bundledNS = [ "common", "widgets", "meta", "features" ] as const;
+export const bundledNS = ["common", "widgets", "meta", "features"] as const;
 
 export const bundledResources = {
   en: {

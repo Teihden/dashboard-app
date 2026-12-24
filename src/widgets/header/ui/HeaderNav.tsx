@@ -19,20 +19,18 @@ import type { TAppRouteMatch } from "@shared/types";
  * @returns Header navigation component.
  */
 export const HeaderNav: FC<IHeaderNavProps> = (props) => {
-  const {
-    pages = [],
-  } = props;
-  const { t } = useTranslation([ "widgets" ]);
+  const { pages = [] } = props;
+  const { t } = useTranslation(["widgets"]);
   const matches = useMatches() as TAppRouteMatch[];
-  const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
-  const [ isTooltipOpen, setIsTooltipOpen ] = useState(false);
+  const currentNavRouteId = [...matches].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false);
   const tooltipId = useId();
 
   return (
     <S.HeaderNav>
       <S.NavBtn
         variant={"blank"}
-        text={(
+        text={
           <Title
             as={"p"}
             variantLevel={5}
@@ -40,7 +38,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
           >
             {t(($) => $.header.pages)}
           </Title>
-        )}
+        }
         isInline={true}
         icon={<IconChevronDown />}
         iconSize={16}
@@ -63,16 +61,14 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
           setIsTooltipOpen(false);
         }}
       >
-        <Stack
-          gap={"size7"}
-        >
+        <Stack gap={"size7"}>
           {pages.map(({ id, href, navLabelKey }) => (
             <Btn
               key={id}
               as={Link}
               to={href}
               variant={"blank"}
-              text={(
+              text={
                 <Title
                   as={"p"}
                   variantLevel={6}
@@ -80,7 +76,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
                 >
                   {t(navLabelKey)}
                 </Title>
-              )}
+              }
               isInline={true}
               isDisabled={id === currentNavRouteId}
             />
@@ -90,7 +86,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
 
       <Btn
         variant={"blank"}
-        text={(
+        text={
           <Title
             as={"p"}
             variantLevel={5}
@@ -98,13 +94,13 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
           >
             {t(($) => $.header.contactUs)}
           </Title>
-        )}
+        }
         isInline={true}
       />
 
       <Btn
         variant={"blank"}
-        text={(
+        text={
           <Title
             as={"p"}
             variantLevel={5}
@@ -112,7 +108,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
           >
             {t(($) => $.header.aboutUs)}
           </Title>
-        )}
+        }
         isInline={true}
       />
     </S.HeaderNav>

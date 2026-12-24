@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
   const precompressionPlugins = enablePrecompression
     ? [
         ViteCompression({
-          algorithms: [ "br", "gzip" ],
+          algorithms: ["br", "gzip"],
           deleteOriginalAssets: false,
           skipIfLargerOrEqual: true,
           threshold: 10_240,
@@ -80,13 +80,13 @@ export default defineConfig(({ mode }) => {
       react(),
       babel({
         plugins: [
-          [ "babel-plugin-react-compiler", { target: "19" } ],
+          ["babel-plugin-react-compiler", { target: "19" }],
           [
             "babel-plugin-styled-components",
             {
               displayName: isDev,
               fileName: isDev,
-              meaninglessFileNames: [ "index", "styles" ],
+              meaninglessFileNames: ["index", "styles"],
               minify: isProd,
               pure: isProd,
               ssr: false,
@@ -99,7 +99,7 @@ export default defineConfig(({ mode }) => {
         devOptions: {
           enabled: false,
         },
-        includeAssets: [ "favicon.ico", "favicons/favicon.svg", "favicons/apple-touch-icon.png", "fonts/*.woff2" ],
+        includeAssets: ["favicon.ico", "favicons/favicon.svg", "favicons/apple-touch-icon.png", "fonts/*.woff2"],
         manifest: {
           background_color: "#fff",
           description: "Dashboard application",
@@ -145,7 +145,7 @@ export default defineConfig(({ mode }) => {
         include: "**/*.svg?react",
         svgrOptions: {
           icon: true,
-          plugins: [ "@svgr/plugin-svgo", "@svgr/plugin-jsx" ],
+          plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"],
           svgo: true,
           titleProp: true,
         },

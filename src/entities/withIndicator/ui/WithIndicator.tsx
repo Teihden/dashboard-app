@@ -11,11 +11,7 @@ import * as S from "./styles";
  * @returns Indicator wrapper component.
  */
 export const WithIndicator: IWithIndicator = (props) => {
-  const {
-    variant = "primary",
-    children = null,
-    ...rest
-  } = props;
+  const { variant = "primary", children = null, ...rest } = props;
 
   return (
     <S.WithIndicator

@@ -19,11 +19,7 @@ import { FooterNewsletter } from "./FooterNewsletter";
  * @returns Footer component.
  */
 export const Footer: FC<IFooterProps> = (props) => {
-  const {
-    comments = null,
-    instagramLinks = [],
-    pages = [],
-  } = props;
+  const { comments = null, instagramLinks = [], pages = [] } = props;
 
   return (
     <S.Footer>

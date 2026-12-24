@@ -1,6 +1,6 @@
 import type { IMenuRoute } from "@shared/types";
 
-export const COMMENT_SKELETON_Y_OFFSETS = [ 0, 94, 188, 282 ] as const;
+export const COMMENT_SKELETON_Y_OFFSETS = [0, 94, 188, 282] as const;
 
 export interface IFooterProps {
   comments?: IComment[] | null;

@@ -12,11 +12,8 @@ import { useState } from "react";
  * @returns Logo carousel component.
  */
 export const LogoCarousel: ILogoCarousel = (props) => {
-  const {
-    items,
-    ...rest
-  } = props;
-  const [ animationState, setAnimationState ] = useState("running");
+  const { items, ...rest } = props;
+  const [animationState, setAnimationState] = useState("running");
 
   /**
    * Pauses the logo animation while the carousel is hovered.
@@ -57,9 +54,7 @@ export const LogoCarousel: ILogoCarousel = (props) => {
               height={height}
               alt={alt}
             />
-            <S.HashTag>
-              {alt}
-            </S.HashTag>
+            <S.HashTag>{alt}</S.HashTag>
           </S.Btn>
         ))}
       </S.LogoCarouselInner>

@@ -10,7 +10,5 @@ const router = createBrowserRouter(routes);
  * @returns Browser router provider component.
  */
 export const BrowserRouterProvider: FC = () => {
-  return (
-    <RouterProvider router={router} />
-  );
+  return <RouterProvider router={router} />;
 };

@@ -58,5 +58,5 @@ const items = [
 }));
 
 export const main: ILogoCarouselProps = {
-  items: [ ...items, ...items ],
+  items: [...items, ...items],
 };

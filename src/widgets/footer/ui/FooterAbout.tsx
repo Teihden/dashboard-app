@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
  */
 export const FooterAbout: FC = () => {
   const { up } = useTheme().bp;
-  const { t } = useTranslation([ "widgets" ]);
+  const { t } = useTranslation(["widgets"]);
   const isMobileUp = useMediaQuery(up("mobile"));
 
   return (
@@ -24,10 +24,13 @@ export const FooterAbout: FC = () => {
         isActive={!isMobileUp}
         btnProps={{
           text: (
-            <WithIndicator
-              variant={"primary"}
-            >
-              <Title level={2} variantLevel={4}>{t(($) => $.footer.aboutTitle)}</Title>
+            <WithIndicator variant={"primary"}>
+              <Title
+                level={2}
+                variantLevel={4}
+              >
+                {t(($) => $.footer.aboutTitle)}
+              </Title>
             </WithIndicator>
           ),
         }}
@@ -35,9 +38,7 @@ export const FooterAbout: FC = () => {
           padding: 0;
         `}
       >
-        <Text variant={"md"}>
-          {t(($) => $.footer.aboutText)}
-        </Text>
+        <Text variant={"md"}>{t(($) => $.footer.aboutText)}</Text>
       </Accordion>
     </div>
   );

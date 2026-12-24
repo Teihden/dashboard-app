@@ -17,12 +17,10 @@ const ProgressBar = (ProgressBarModule as unknown as { default?: typeof Progress
  * @returns Preloader component.
  */
 export const Preloader: IPreloader = (props) => {
-  const {
-    logo = null,
-  } = props;
+  const { logo = null } = props;
 
   const progress = usePageLoadProgress();
-  const [ isVisible, setIsVisible ] = useState(() => !isPreloaderShown());
+  const [isVisible, setIsVisible] = useState(() => !isPreloaderShown());
 
   useEffect(() => {
     if (progress === 100) {
@@ -35,18 +33,12 @@ export const Preloader: IPreloader = (props) => {
     }
 
     return;
-  }, [ progress ]);
+  }, [progress]);
 
   return (
-    <Overlay
-      isVisible={isVisible}
-    >
+    <Overlay isVisible={isVisible}>
       <S.Preloader>
-        {logo && (
-          <S.Logo>
-            {logo}
-          </S.Logo>
-        )}
+        {logo && <S.Logo>{logo}</S.Logo>}
         <ProgressBar
           className={"progress-bar"}
           completed={progress}

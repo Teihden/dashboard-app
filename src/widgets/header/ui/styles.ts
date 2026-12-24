@@ -58,14 +58,14 @@ export const HeaderMenu = styled.div`
 
 export const HeaderInnerMenu = styled.div<IHeaderInnerMenuProps>`
   cursor: default;
-  transform: ${({ $isMenuOpen }) => $isMenuOpen ? "translate3d(0, 0, 0)" : "translate3d(-100%, 0, 0)"};
+  transform: ${({ $isMenuOpen }) => ($isMenuOpen ? "translate3d(0, 0, 0)" : "translate3d(-100%, 0, 0)")};
   display: flex;
   width: 100%;
   max-width: 55rem;
   height: 100%;
   padding: 2.5rem 3rem 3rem ${({ theme }) => theme.container.paddingInline.tablet};
   background: ${({ theme }) => theme.palette.white["100"]};
-  transition: transform ${({ theme }) => theme.default.transitionDuration} ${({ $isMenuOpen }) => $isMenuOpen ? ".2s" : "0s"} ease-in-out;
+  transition: transform ${({ theme }) => theme.default.transitionDuration} ${({ $isMenuOpen }) => ($isMenuOpen ? ".2s" : "0s")} ease-in-out;
 
   ${({ theme }) => theme.bp.down("mobile")} {
     padding: 2rem ${({ theme }) => theme.container.paddingInline.mobile} 2rem;
@@ -79,7 +79,7 @@ export const Logo = styled.div`
 
 export const NavBtn = styled(ComponentBtn)<IStyledBtn>`
   svg {
-    transform: ${({ $isTooltipOpen }) => $isTooltipOpen ? "rotateX(180deg)" : "rotateX(0deg)"};
+    transform: ${({ $isTooltipOpen }) => ($isTooltipOpen ? "rotateX(180deg)" : "rotateX(0deg)")};
   }
 `;
 
@@ -94,7 +94,7 @@ export const Overlay = styled(ComponentOverlay)`
   justify-content: flex-start;
   background: transparent;
   backdrop-filter: blur(1rem);
-  transition: opacity ${({ theme }) => theme.default.transitionDuration} ${({ isVisible }) => isVisible ? "0s" : ".2s"} ease-in-out;
+  transition: opacity ${({ theme }) => theme.default.transitionDuration} ${({ isVisible }) => (isVisible ? "0s" : ".2s")} ease-in-out;
 `;
 
 export const Accordion = styled(ComponentAccordion)`

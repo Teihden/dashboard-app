@@ -15,12 +15,10 @@ import { useTranslation } from "react-i18next";
  * @returns Theme toggler component.
  */
 export const ThemeToggler: FC<IThemeTogglerProps> = (props) => {
-  const {
-    variant = "secondary",
-  } = props;
+  const { variant = "secondary" } = props;
 
-  const { t } = useTranslation([ "features" ]);
-  const [ togglerThemeMode, setTogglerThemeMode ] = useState<typeof THEME_TOGGLER_MODES[number]>(() => getThemeTogglerMode());
+  const { t } = useTranslation(["features"]);
+  const [togglerThemeMode, setTogglerThemeMode] = useState<(typeof THEME_TOGGLER_MODES)[number]>(() => getThemeTogglerMode());
   const updateTheme = useAppStore(({ updateTheme }) => updateTheme);
   const currentModeLabel = {
     dark: t(($) => $.themeToggler.modes.dark),

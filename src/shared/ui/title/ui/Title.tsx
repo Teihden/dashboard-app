@@ -18,17 +18,7 @@ import * as S from "./styles";
  * @returns Title component.
  */
 export const Title: ITitle = (props) => {
-  const {
-    as = null,
-    level = 1,
-    variant = "title",
-    variantLevel = 1,
-    marginBlock = null,
-    children,
-    className,
-    style,
-    ...rest
-  } = props;
+  const { as = null, level = 1, variant = "title", variantLevel = 1, marginBlock = null, children, className, style, ...rest } = props;
   const tag = `h${String(level)}` as keyof JSX.IntrinsicElements;
 
   return (

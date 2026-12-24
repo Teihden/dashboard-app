@@ -13,29 +13,37 @@ export const WithIndicator = styled.div<IStyledWithIndicatorProps>`
   }
 
   ${({ theme, $variant }) => {
-    return $variant === "primary" && css`
+    return (
+      $variant === "primary"
+      && css`
       &::before {
         width: .5rem;
         height: 1.25rem;
         border-radius: ${theme.default.borderRadius};
         background: ${theme.palette.primary["100"]};
       }
-    `;
+    `
+    );
   }}
 
   ${({ theme, $variant }) => {
-    return $variant === "secondary" && css`
+    return (
+      $variant === "secondary"
+      && css`
       &::before {
         width: .5rem;
         height: .5rem;
         border-radius: 50%;
         background: ${theme.palette.primary["100"]};
       }
-    `;
+    `
+    );
   }}
 
   ${({ theme, $variant }) => {
-    return $variant === "tertiary" && css`
+    return (
+      $variant === "tertiary"
+      && css`
       position: relative;
       width: fit-content;
 
@@ -51,6 +59,7 @@ export const WithIndicator = styled.div<IStyledWithIndicatorProps>`
         border-radius: ${theme.default.borderRadius};
         background: ${theme.palette.primary["25"]};
       }
-    `;
+    `
+    );
   }}
 `;

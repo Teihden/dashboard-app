@@ -6,6 +6,6 @@ export const LanguageToggler = styled(Btn)<IStyledBtn>`
   display: flex;
 
   svg {
-    transform: ${({ $isTooltipOpen }) => $isTooltipOpen ? "rotateX(180deg)" : "rotateX(0deg)"};
+    transform: ${({ $isTooltipOpen }) => ($isTooltipOpen ? "rotateX(180deg)" : "rotateX(0deg)")};
   }
 `;

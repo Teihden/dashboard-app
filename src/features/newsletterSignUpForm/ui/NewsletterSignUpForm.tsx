@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
  * @returns Newsletter sign-up form component.
  */
 export const NewsletterSignUpForm: FC = () => {
-  const [ subscribeNewsletter ] = useSubscribeNewsletterMutation();
+  const [subscribeNewsletter] = useSubscribeNewsletterMutation();
   const { t: tCommon } = useTranslation("common");
   const { t: tFeatures } = useTranslation("features");
   const validationSchema = getValidationSchema({
@@ -32,7 +32,8 @@ export const NewsletterSignUpForm: FC = () => {
         formData.append("email", values.email);
 
         return await toast.promise(
-          subscribeNewsletter(formData).unwrap()
+          subscribeNewsletter(formData)
+            .unwrap()
             .then((data) => {
               if (data.status === 200) {
                 sessionStorage.removeItem(SESSION_STORAGE_KEY);
@@ -61,7 +62,6 @@ export const NewsletterSignUpForm: FC = () => {
             error: (err: unknown) => {
               return err instanceof Error && err.message.length > 0 ? err.message : tCommon(($) => $.errorOccurred);
             },
-
           },
         );
       }}

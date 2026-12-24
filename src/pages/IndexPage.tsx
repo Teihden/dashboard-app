@@ -17,11 +17,11 @@ import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg
 import { PostCardContainer } from "@entities/postCardContainer";
 import { useTranslation } from "react-i18next";
 
-const LazyMainSlider = lazy(() => import("@shared/ui/slider")
-  .then((module) => ({ default: styled(module.Slider)`${mainSliderStyles}` })));
+const LazyMainSlider = lazy(() => import("@shared/ui/slider").then((module) => ({ default: styled(module.Slider)`${mainSliderStyles}` })));
 
-const LazyLatestVideosSlider = lazy(() => import("@shared/ui/slider")
-  .then((module) => ({ default: styled(module.Slider)`${latestVideosSliderStyles}` })));
+const LazyLatestVideosSlider = lazy(() =>
+  import("@shared/ui/slider").then((module) => ({ default: styled(module.Slider)`${latestVideosSliderStyles}` })),
+);
 
 const LatestVideosMediaCard = styled(MediaCard)`${latestVideosMediaCardStyles}`;
 
@@ -43,11 +43,7 @@ export const IndexPage: FC = () => {
    *
    * @returns Loader height for the current viewport.
    */
-  const getSliderContentLoaderHeight = () => isMobileDown
-    ? 320
-    : isTabletDown
-      ? 368
-      : 448;
+  const getSliderContentLoaderHeight = () => (isMobileDown ? 320 : isTabletDown ? 368 : 448);
 
   return (
     <>
@@ -55,15 +51,13 @@ export const IndexPage: FC = () => {
         <Title level={1}>{tPages(($) => $.index.title)}</Title>
       </Section>
 
-      <Section
-        withContainer={false}
-      >
+      <Section withContainer={false}>
         <LogoCarousel {...logoCarouselMock.main} />
       </Section>
 
       <Section>
         <Suspense
-          fallback={(
+          fallback={
             <ContentLoader
               viewBox={`0 0 1652 ${String(getSliderContentLoaderHeight())}`}
               height={getSliderContentLoaderHeight()}
@@ -82,10 +76,10 @@ export const IndexPage: FC = () => {
                 height={getSliderContentLoaderHeight()}
               />
             </ContentLoader>
-          )}
+          }
         >
           <ErrorBoundary
-            fallback={(
+            fallback={
               <Title
                 level={2}
                 variantLevel={4}
@@ -95,7 +89,7 @@ export const IndexPage: FC = () => {
               >
                 {tCommon(($) => $.componentLoadingError)}
               </Title>
-            )}
+            }
           >
             <LazyMainSlider
               swiperCfg={cfgs.mainCfg}
@@ -109,14 +103,19 @@ export const IndexPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={(
+        headerSlot={
           <InlineCluster
             gap={"size7"}
             align={"center"}
             justify={"space-between"}
           >
             <WithIndicator variant={"primary"}>
-              <Title level={2} variantLevel={4}>{tPages(($) => $.index.latestVideos)}</Title>
+              <Title
+                level={2}
+                variantLevel={4}
+              >
+                {tPages(($) => $.index.latestVideos)}
+              </Title>
             </WithIndicator>
             {isTabletDown && (
               <Btn
@@ -130,7 +129,7 @@ export const IndexPage: FC = () => {
               />
             )}
           </InlineCluster>
-        )}
+        }
         css={`
           padding: 8rem 0;
           background: ${theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"]};
@@ -141,7 +140,7 @@ export const IndexPage: FC = () => {
         `}
       >
         <Suspense
-          fallback={(
+          fallback={
             <ContentLoader
               viewBox={`0 0 1652 ${String(getSliderContentLoaderHeight())}`}
               height={getSliderContentLoaderHeight()}
@@ -160,10 +159,10 @@ export const IndexPage: FC = () => {
                 height={getSliderContentLoaderHeight()}
               />
             </ContentLoader>
-          )}
+          }
         >
           <ErrorBoundary
-            fallback={(
+            fallback={
               <Title
                 level={2}
                 variantLevel={4}
@@ -173,7 +172,7 @@ export const IndexPage: FC = () => {
               >
                 {tCommon(($) => $.componentLoadingError)}
               </Title>
-            )}
+            }
           >
             <LazyLatestVideosSlider
               isLazyLoadingSlide={false}
@@ -188,23 +187,11 @@ export const IndexPage: FC = () => {
                       gap: 3rem;
                     `}
                   >
-                    <MediaCard
-                      {...props}
-                    />
+                    <MediaCard {...props} />
                     {isTabletAbove && (
-                      <Stack
-                        gap={"size8"}
-                      >
-                        {mediaCardMock.latestVideosDesktop[i * 2] && (
-                          <LatestVideosMediaCard
-                            {...mediaCardMock.latestVideosDesktop[i * 2]}
-                          />
-                        )}
-                        {mediaCardMock.latestVideosDesktop[i * 2 + 1] && (
-                          <LatestVideosMediaCard
-                            {...mediaCardMock.latestVideosDesktop[i * 2 + 1]}
-                          />
-                        )}
+                      <Stack gap={"size8"}>
+                        {mediaCardMock.latestVideosDesktop[i * 2] && <LatestVideosMediaCard {...mediaCardMock.latestVideosDesktop[i * 2]} />}
+                        {mediaCardMock.latestVideosDesktop[i * 2 + 1] && <LatestVideosMediaCard {...mediaCardMock.latestVideosDesktop[i * 2 + 1]} />}
                       </Stack>
                     )}
                   </Inline>
@@ -216,11 +203,16 @@ export const IndexPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={(
+        headerSlot={
           <WithIndicator variant={"primary"}>
-            <Title level={2} variantLevel={4}>{tPages(($) => $.index.popularPosts)}</Title>
+            <Title
+              level={2}
+              variantLevel={4}
+            >
+              {tPages(($) => $.index.popularPosts)}
+            </Title>
           </WithIndicator>
-        )}
+        }
       >
         <PostCardContainer />
       </Section>

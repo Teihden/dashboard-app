@@ -1,60 +1,23 @@
 {
-  "include": [
-    "src/**/*",
-    "*.config.ts",
-    "scripts/**/*.ts"
-  ],
-  "exclude": [
-    "build",
-    "dist",
-    "public",
-    "assets",
-    "node_modules",
-    ".temp",
-    ".cache",
-    ".eslintcache",
-    ".vercel"
-  ],
+  "include": ["src/**/*", "*.config.ts", "scripts/**/*.ts"],
+  "exclude": ["build", "dist", "public", "assets", "node_modules", ".temp", ".cache", ".vercel"],
   "compilerOptions": {
     "incremental": true,
     "target": "ESNext",
-    "lib": [
-      "ESNext",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "moduleDetection": "force",
     "module": "ESNext",
     "paths": {
-      "@public/*": [
-        "./public/*"
-      ],
-      "@app/*": [
-        "./src/app/*"
-      ],
-      "@entities/*": [
-        "./src/entities/*"
-      ],
-      "@features/*": [
-        "./src/features/*"
-      ],
-      "@pages/*": [
-        "./src/pages/*"
-      ],
-      "@shared/*": [
-        "./src/shared/*"
-      ],
-      "@widgets/*": [
-        "./src/widgets/*"
-      ]
+      "@public/*": ["./public/*"],
+      "@app/*": ["./src/app/*"],
+      "@entities/*": ["./src/entities/*"],
+      "@features/*": ["./src/features/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@widgets/*": ["./src/widgets/*"]
     },
-    "types": [
-      "node",
-      "vite/client",
-      "vite-plugin-pwa/client",
-      "vite-plugin-svgr/client"
-    ],
+    "types": ["node", "vite/client", "vite-plugin-pwa/client", "vite-plugin-svgr/client"],
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "allowArbitraryExtensions": true,

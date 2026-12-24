@@ -13,15 +13,7 @@ import * as S from "./styles";
  * @returns Overlay component.
  */
 export const Overlay: IOverlay = (props) => {
-  const {
-    isVisible = true,
-    background = null,
-    opacity = null,
-    backdropFilter = null,
-    onClick,
-    children = null,
-    ...rest
-  } = props;
+  const { isVisible = true, background = null, opacity = null, backdropFilter = null, onClick, children = null, ...rest } = props;
 
   return (
     <S.Overlay

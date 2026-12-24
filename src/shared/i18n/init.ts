@@ -9,9 +9,9 @@ import { bundledNS, bundledResources, defaultNS } from "./resources";
 const isDev = import.meta.env.DEV;
 
 const detection = {
-  order: [ "localStorage", "navigator", "htmlTag" ],
+  order: ["localStorage", "navigator", "htmlTag"],
   lookupLocalStorage: "i18nextLng",
-  caches: [ "localStorage" ],
+  caches: ["localStorage"],
 };
 
 const lazyLocaleModules = import.meta.glob<{ default: object }>("./locales/*/{pages,shared}.ts");
@@ -43,10 +43,10 @@ const initI18n = async () => {
     .init({
       debug: isDev,
       fallbackLng: "en",
-      supportedLngs: [ "en", "ru" ],
+      supportedLngs: ["en", "ru"],
       detection,
       backend: {
-        backends: [ LocalStorageBackend, lazyResourcesBackend ],
+        backends: [LocalStorageBackend, lazyResourcesBackend],
         backendOptions: [
           {
             prefix: "i18next_res_",
@@ -69,7 +69,4 @@ const initI18n = async () => {
     });
 };
 
-export {
-  i18n,
-  initI18n,
-};
+export { i18n, initI18n };

@@ -18,9 +18,5 @@ export const StyleProvider: FC<PropsWithChildren> = (props) => {
   const { children } = props;
   const themeMode = useAppStore(({ themeMode }) => themeMode);
 
-  return (
-    <ThemeProvider theme={themes[themeMode]}>
-      {children}
-    </ThemeProvider>
-  );
+  return <ThemeProvider theme={themes[themeMode]}>{children}</ThemeProvider>;
 };

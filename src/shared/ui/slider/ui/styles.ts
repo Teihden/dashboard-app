@@ -77,7 +77,7 @@ export const Slider = styled.div`
     max-width: 100%;
     height: 100%;
     border-radius: ${({ theme }) => theme.default.borderRadius};
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["75"] : theme.palette.washDark["100"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["75"] : theme.palette.washDark["100"])};
 
     &:has(.swiper-lazy-preloader) {
       ${SlideWrapper} {
@@ -113,8 +113,8 @@ export const mainSliderStyles = css`
       inset: auto 1.5rem 1.5rem auto;
 
       .swiper-pagination-bullet {
-        --swiper-pagination-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["25"] : theme.palette.white["75"]};
-        --swiper-pagination-bullet-inactive-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["10"] : theme.palette.white["50"]};
+        --swiper-pagination-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["25"] : theme.palette.white["75"])};
+        --swiper-pagination-bullet-inactive-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["10"] : theme.palette.white["50"])};
       }
     }
   }
@@ -183,7 +183,7 @@ export const mainSliderStyles = css`
     ${({ theme }) => theme.bp.down("mobile")} {
       position: static;
       border-radius: 0;
-      background: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.washDark["100"]};
+      background: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.washDark["100"])};
     }
   }
 `;
@@ -196,7 +196,7 @@ export const latestVideosSliderStyles = css`
     inset: 0 0 0 auto;
     width: 21.25rem;
     height: 100%;
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gradient["4"] : theme.palette.gradient["5"])};
 
     ${({ theme }) => theme.bp.down("tablet")} {
       content: none;
@@ -215,8 +215,8 @@ export const latestVideosSliderStyles = css`
       inset: auto 1.5rem 1.5rem auto;
 
       .swiper-pagination-bullet {
-        --swiper-pagination-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["25"] : theme.palette.white["75"]};
-        --swiper-pagination-bullet-inactive-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["10"] : theme.palette.white["50"]};
+        --swiper-pagination-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["25"] : theme.palette.white["75"])};
+        --swiper-pagination-bullet-inactive-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["10"] : theme.palette.white["50"])};
       }
     }
   }
@@ -283,7 +283,7 @@ export const latestVideosSliderStyles = css`
     ${({ theme }) => theme.bp.down("mobile")} {
       position: static;
       border-radius: 0;
-      background: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.washDark["100"]};
+      background: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.washDark["100"])};
     }
   }
 `;

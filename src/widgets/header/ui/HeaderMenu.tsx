@@ -20,15 +20,13 @@ import type { TAppRouteMatch } from "@shared/types";
  * @returns Header menu component.
  */
 export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
-  const {
-    pages = [],
-  } = props;
-  const { t } = useTranslation([ "widgets" ]);
-  const [ isMenuOpen, setIsMenuOpen ] = useState(false);
+  const { pages = [] } = props;
+  const { t } = useTranslation(["widgets"]);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerInnerMenuRef = useRef<HTMLDivElement | null>(null);
   const burgerBtnRef = useRef<IBurgerBtnRef | null>(null);
   const matches = useMatches() as TAppRouteMatch[];
-  const currentNavRouteId = [ ...matches ].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
+  const currentNavRouteId = [...matches].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 
   /**
    * Toggles the menu state and updates page scroll locking.
@@ -79,22 +77,23 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
             <S.Accordion
               btnProps={{
                 text: (
-                  <WithIndicator
-                    variant={"primary"}
-                  >
-                    <Title level={2} variantLevel={4}>{t(($) => $.header.pages)}</Title>
+                  <WithIndicator variant={"primary"}>
+                    <Title
+                      level={2}
+                      variantLevel={4}
+                    >
+                      {t(($) => $.header.pages)}
+                    </Title>
                   </WithIndicator>
                 ),
               }}
             >
-              <Stack
-                gap={"size7"}
-              >
+              <Stack gap={"size7"}>
                 {pages.map(({ id, href, navLabelKey }) => (
                   <Btn
                     key={id}
                     variant={"blank"}
-                    text={(
+                    text={
                       <Title
                         as={"p"}
                         variantLevel={6}
@@ -102,7 +101,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
                       >
                         {t(navLabelKey)}
                       </Title>
-                    )}
+                    }
                     href={href}
                     isInline={true}
                     isDisabled={id === currentNavRouteId}
@@ -113,7 +112,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
 
             <S.MenuBtn
               variant={"blank"}
-              text={(
+              text={
                 <Title
                   as={"p"}
                   variantLevel={5}
@@ -121,13 +120,13 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
                 >
                   {t(($) => $.header.contactUs)}
                 </Title>
-              )}
+              }
               isInline={true}
             />
 
             <S.MenuBtn
               variant={"blank"}
-              text={(
+              text={
                 <Title
                   as={"p"}
                   variantLevel={5}
@@ -135,7 +134,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
                 >
                   {t(($) => $.header.aboutUs)}
                 </Title>
-              )}
+              }
               isInline={true}
             />
           </Stack>

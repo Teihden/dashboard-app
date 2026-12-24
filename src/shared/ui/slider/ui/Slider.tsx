@@ -17,8 +17,8 @@ import type { SwiperOptions } from "swiper/types";
 
 // Swiper exposes these properties as required in its types, but only installs
 // optional modules when selected and deletes instance properties on destroy.
-type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "el">
-  & Partial<Pick<TSwiper, "autoplay" | "navigation" | "pagination" | "el">>;
+type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "el"> &
+  Partial<Pick<TSwiper, "autoplay" | "navigation" | "pagination" | "el">>;
 
 /**
  * Renders a Swiper-based slider with optional navigation, pagination, and thumbs.
@@ -41,11 +41,11 @@ export const Slider: ISlider = (props) => {
     isLazyLoadingSlide = true,
     isLazyLoadingThumbSlide = true,
   } = props;
-  const { t } = useTranslation([ "shared" ]);
+  const { t } = useTranslation(["shared"]);
   const componentRef = useRef<HTMLDivElement | null>(null);
   const swiperRef = useRef<SwiperRef | null>(null);
   const thumbsSwiperRef = useRef<SwiperRef | null>(null);
-  const [ thumbsSwiper, setThumbsSwiper ] = useState<TSwiper | null>(null);
+  const [thumbsSwiper, setThumbsSwiper] = useState<TSwiper | null>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
   const navigationPrevRef = useRef<HTMLButtonElement>(null);
   const navigationNextRef = useRef<HTMLButtonElement>(null);
@@ -58,10 +58,13 @@ export const Slider: ISlider = (props) => {
    * @param className - CSS class assigned by Swiper.
    * @returns HTML string for the localized pagination button.
    */
-  const renderBullet = useCallback((index: number, className: string) => {
-    const label = t(($) => $.slider.goToSlide, { slide: index + 1 });
-    return `<button class="${className}" type="button" title="${label}" aria-label="${label}"></button>`;
-  }, [ t ]);
+  const renderBullet = useCallback(
+    (index: number, className: string) => {
+      const label = t(($) => $.slider.goToSlide, { slide: index + 1 });
+      return `<button class="${className}" type="button" title="${label}" aria-label="${label}"></button>`;
+    },
+    [t],
+  );
 
   const swiperConfig = {
     ...cfgs.defaultCfg,
@@ -74,14 +77,14 @@ export const Slider: ISlider = (props) => {
   };
 
   const paginationCfg = isUsePagination(swiperConfig.pagination)
-    ? {
+    ? ({
         ...swiperConfig.pagination,
         el: paginationRef.current,
         clickable: true,
         bulletElement: "button",
         type: "bullets",
         renderBullet,
-      } satisfies SwiperOptions["pagination"]
+      } satisfies SwiperOptions["pagination"])
     : false;
 
   const navigationCfg = isUseNavigation(swiperConfig.navigation)
@@ -103,63 +106,64 @@ export const Slider: ISlider = (props) => {
   const swiperModules = [
     Mousewheel,
     Keyboard,
-    ...(paginationCfg ? [ Pagination ] : []),
-    ...(navigationCfg ? [ Navigation ] : []),
-    ...(isUseThumbs(thumbsSlides) ? [ Thumbs ] : []),
-    ...(swiperConfig.effect === "fade" ? [ EffectFade ] : []),
-    ...(swiperConfig.effect === "coverflow" ? [ EffectCoverflow ] : []),
-    ...(swiperConfig.autoplay && isPlainObject(swiperConfig.autoplay) && !isEmpty(swiperConfig.autoplay) ? [ Autoplay ] : []),
+    ...(paginationCfg ? [Pagination] : []),
+    ...(navigationCfg ? [Navigation] : []),
+    ...(isUseThumbs(thumbsSlides) ? [Thumbs] : []),
+    ...(swiperConfig.effect === "fade" ? [EffectFade] : []),
+    ...(swiperConfig.effect === "coverflow" ? [EffectCoverflow] : []),
+    ...(swiperConfig.autoplay && isPlainObject(swiperConfig.autoplay) && !isEmpty(swiperConfig.autoplay) ? [Autoplay] : []),
   ];
 
-  const thumbsSwiperModules = [
-    Mousewheel,
-    ...(isUseThumbs(thumbsSlides) ? [ Thumbs ] : []),
-  ];
+  const thumbsSwiperModules = [Mousewheel, ...(isUseThumbs(thumbsSlides) ? [Thumbs] : [])];
 
-  const handleAutoplay = funnel((data: [ TSwiper, number, number ]) => {
-    const [ ,, progress ] = data;
-    const el = componentRef.current ?? null;
+  const handleAutoplay = funnel(
+    (data: [TSwiper, number, number]) => {
+      const [, , progress] = data;
+      const el = componentRef.current ?? null;
 
-    if (el && el instanceof HTMLElement) {
-      el.style.setProperty("--swiper-autoplay-progress", String(progress));
-    }
-  }, {
-
-    reducer: (_, ...args: [ TSwiper, number, number ]) => args,
-    minGapMs: 150,
-    triggerAt: "start",
-  });
+      if (el && el instanceof HTMLElement) {
+        el.style.setProperty("--swiper-autoplay-progress", String(progress));
+      }
+    },
+    {
+      reducer: (_, ...args: [TSwiper, number, number]) => args,
+      minGapMs: 150,
+      triggerAt: "start",
+    },
+  );
 
   /* Restarts slider autoplay after a resize when hover has interrupted it. */
-  const handleResize = funnel((data: [ TSwiperRuntime ]) => {
-    const [ swiper ] = data;
+  const handleResize = funnel(
+    (data: [TSwiperRuntime]) => {
+      const [swiper] = data;
 
-    const { el, autoplay } = swiper;
-    if (el?.matches(":hover") && autoplay?.running) {
-      autoplay.stop();
+      const { el, autoplay } = swiper;
+      if (el?.matches(":hover") && autoplay?.running) {
+        autoplay.stop();
 
-      if (!autoplayListenerAddedRef.current) {
-        /**
-         * Restarts autoplay after the pointer leaves the slider element.
-         */
-        const onPointerLeave = () => {
-          const currentAutoplay = swiper.autoplay;
-          if (currentAutoplay && !currentAutoplay.running) {
-            currentAutoplay.start();
-            currentAutoplay.resume();
-          }
-        };
+        if (!autoplayListenerAddedRef.current) {
+          /**
+           * Restarts autoplay after the pointer leaves the slider element.
+           */
+          const onPointerLeave = () => {
+            const currentAutoplay = swiper.autoplay;
+            if (currentAutoplay && !currentAutoplay.running) {
+              currentAutoplay.start();
+              currentAutoplay.resume();
+            }
+          };
 
-        el.addEventListener("pointerleave", onPointerLeave);
-        autoplayListenerAddedRef.current = true;
+          el.addEventListener("pointerleave", onPointerLeave);
+          autoplayListenerAddedRef.current = true;
+        }
       }
-    }
-  }, {
-
-    reducer: (_, ...args: [ TSwiperRuntime ]) => args,
-    minGapMs: 300,
-    triggerAt: "start",
-  });
+    },
+    {
+      reducer: (_, ...args: [TSwiperRuntime]) => args,
+      minGapMs: 300,
+      triggerAt: "start",
+    },
+  );
 
   useEffect(() => {
     const swiper: TSwiperRuntime | undefined = swiperRef.current?.swiper;
@@ -181,7 +185,7 @@ export const Slider: ISlider = (props) => {
       swiper.params.navigation.nextEl = navigationNextRef.current;
       swiper.navigation?.init();
     }
-  }, [ renderBullet ]);
+  }, [renderBullet]);
 
   return (
     <S.Slider
@@ -221,9 +225,7 @@ export const Slider: ISlider = (props) => {
               key={id}
               className={clsx(S.Slide.styledComponentId)}
             >
-              <S.SlideWrapper>
-                {content}
-              </S.SlideWrapper>
+              <S.SlideWrapper>{content}</S.SlideWrapper>
               {isLazyLoadingSlide && <div className={"swiper-lazy-preloader"} />}
             </SwiperSlide>
           );
@@ -247,9 +249,7 @@ export const Slider: ISlider = (props) => {
                 key={id}
                 className={clsx(S.Slide.styledComponentId)}
               >
-                <S.SlideWrapper>
-                  {content}
-                </S.SlideWrapper>
+                <S.SlideWrapper>{content}</S.SlideWrapper>
                 {isLazyLoadingThumbSlide && <div className={"swiper-lazy-preloader"} />}
               </SwiperSlide>
             );

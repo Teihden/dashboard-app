@@ -30,25 +30,9 @@ export const Section: ISection = (props) => {
 
   const content = (
     <>
-      {headerSlot && (
-        <S.Header
-          as={headerTag}
-        >
-          {headerSlot}
-        </S.Header>
-      )}
-      {children && (
-        <S.Content>
-          {children}
-        </S.Content>
-      )}
-      {footerSlot && (
-        <S.Footer
-          as={footerTag}
-        >
-          {footerSlot}
-        </S.Footer>
-      )}
+      {headerSlot && <S.Header as={headerTag}>{headerSlot}</S.Header>}
+      {children && <S.Content>{children}</S.Content>}
+      {footerSlot && <S.Footer as={footerTag}>{footerSlot}</S.Footer>}
     </>
   );
 
@@ -57,9 +41,7 @@ export const Section: ISection = (props) => {
       as={as}
       className={className}
     >
-      {withContainer
-        ? <Container>{content}</Container>
-        : content}
+      {withContainer ? <Container>{content}</Container> : content}
     </S.Section>
   );
 };

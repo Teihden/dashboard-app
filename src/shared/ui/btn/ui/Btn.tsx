@@ -45,15 +45,15 @@ export const Btn: IBtn = (props) => {
     ...elementProps
   } = props;
   const hasCustomContent = Boolean(children);
-  const content = hasCustomContent
-    ? children
-    : (
-        <>
-          {icon && iconPosition === "left" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
-          {text}
-          {icon && iconPosition === "right" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
-        </>
-      );
+  const content = hasCustomContent ? (
+    children
+  ) : (
+    <>
+      {icon && iconPosition === "left" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+      {text}
+      {icon && iconPosition === "right" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+    </>
+  );
   const visualProps = {
     $variant: variant,
     $size: size,

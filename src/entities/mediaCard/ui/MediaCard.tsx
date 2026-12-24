@@ -38,12 +38,8 @@ export const MediaCard: IMediaCard = (props) => {
       className={className}
       {...rest}
     >
-      {isPlainObject(imgProps) && !isEmpty(imgProps) && (
-        <S.Img {...imgProps} />
-      )}
-      {isPlainObject(videoProps) && !isEmpty(videoProps) && (
-        <S.Video {...videoProps} />
-      )}
+      {isPlainObject(imgProps) && !isEmpty(imgProps) && <S.Img {...imgProps} />}
+      {isPlainObject(videoProps) && !isEmpty(videoProps) && <S.Video {...videoProps} />}
       <S.Wrapper>
         {title && (
           <S.Btn
@@ -53,7 +49,7 @@ export const MediaCard: IMediaCard = (props) => {
             variant={"blank"}
             title={title}
             isInline={true}
-            text={(
+            text={
               <S.Title
                 forwardedAs={"span"}
                 variantLevel={titleVariantLevel}
@@ -61,7 +57,7 @@ export const MediaCard: IMediaCard = (props) => {
               >
                 {title}
               </S.Title>
-            )}
+            }
           />
         )}
         {text && (

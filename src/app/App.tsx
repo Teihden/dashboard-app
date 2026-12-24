@@ -20,9 +20,9 @@ export const App: FC = () => {
   useEffect(() => {
     const currentLanguage = ((i18n.resolvedLanguage ?? i18n.language) || "en") as TLanguage;
     updateLanguage(currentLanguage, true);
-  }, [ updateLanguage ]);
+  }, [updateLanguage]);
 
-  useEffect(() => setThemeChangeListener(updateTheme), [ updateTheme ]);
+  useEffect(() => setThemeChangeListener(updateTheme), [updateTheme]);
 
   return (
     <ReduxProvider>

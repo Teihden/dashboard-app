@@ -20,16 +20,19 @@ export const Img = styled.img<IStyledImgProps>`
   max-height: 100%;
   border: 0;
   border-radius: ${({ theme }) => theme.default.borderRadius};
-  object-fit: ${({ $isPlaceholder }) => $isPlaceholder ? "contain" : "cover"};;
+  object-fit: ${({ $isPlaceholder }) => ($isPlaceholder ? "contain" : "cover")};;
   object-position: center;
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"])};
   box-shadow: none;
   transition: ${({ theme }) => theme.default.transitionDuration} ease;
 
   ${({ $isLoaded }) => {
-    return !$isLoaded && css`
+    return (
+      !$isLoaded
+      && css`
       opacity: .6;
       filter: blur(1.25rem);
-    `;
+    `
+    );
   }}
 `;

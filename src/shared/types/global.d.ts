@@ -1,8 +1,6 @@
 import "i18next";
 import type { defaultNS, TTranslationResources } from "../i18n/resources";
 
-/* eslint-disable @typescript-eslint/naming-convention */
-
 declare module "i18next" {
   interface CustomTypeOptions {
     defaultNS: typeof defaultNS;
@@ -20,7 +18,5 @@ declare global {
     readonly env: ImportMetaEnv;
   }
 }
-
-/* eslint-enable @typescript-eslint/naming-convention */
 
 export {};

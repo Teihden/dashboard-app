@@ -2,16 +2,7 @@ import type { FC, Key, ReactNode } from "react";
 import type { CSSProp } from "styled-components";
 import type Swiper from "swiper";
 import type { SwiperOptions } from "swiper/types";
-import type {
-  Container,
-  Navigation,
-  NavigationItem,
-  NavigationBtn,
-  Pagination,
-  Slide,
-  Slider,
-  SlideWrapper,
-} from "../ui/styles";
+import type { Container, Navigation, NavigationItem, NavigationBtn, Pagination, Slide, Slider, SlideWrapper } from "../ui/styles";
 
 export interface ISliderSlide {
   id: Key;

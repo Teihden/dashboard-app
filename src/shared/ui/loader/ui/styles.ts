@@ -51,8 +51,8 @@ export const LoaderSpinner = styled.div`
     width: 5.8rem;
     height: 5.8rem;
     margin: -2.9rem 0 0 -2.9rem;
-    border: .2rem solid ${({ theme }) => theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50]};
-    border-left-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100]};
+    border: .2rem solid ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50])};
+    border-left-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100])};
     animation: ${rotate} .95s linear infinite;
   }
 
@@ -60,8 +60,8 @@ export const LoaderSpinner = styled.div`
     width: 7.8rem;
     height: 7.8rem;
     margin: -3.9rem 0 0 -3.9rem;
-    border: .2rem solid ${({ theme }) => theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50]};
-    border-left-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100]};
+    border: .2rem solid ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50])};
+    border-left-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100])};
     animation: ${rotate} 2.1s linear infinite reverse;
   }
 `;
@@ -72,8 +72,8 @@ export const LoaderSpinnerInner = styled.div`
   width: 6.8rem;
   height: 6.8rem;
   margin: -3.4rem 0 0 -3.4rem;
-  border: .2rem solid ${({ theme }) => theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50]};
-  border-left-color: ${({ theme }) => theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100]};
+  border: .2rem solid ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[25] : theme.palette.darkGray[50])};
+  border-left-color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark[100] : theme.palette.white[100])};
   border-radius: 50%;
   animation: ${rotate} 1.2s linear infinite;
 `;

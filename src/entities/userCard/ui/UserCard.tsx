@@ -16,23 +16,14 @@ import { formatDate } from "../lib";
  * @returns User card component.
  */
 export const UserCard: IUserCard = (props) => {
-  const {
-    className,
-    imgProps = {},
-    name = "",
-    timestamp = null,
-    language = "en",
-    ...rest
-  } = props;
+  const { className, imgProps = {}, name = "", timestamp = null, language = "en", ...rest } = props;
 
   return (
     <S.UserCard
       className={className}
       {...rest}
     >
-      {isPlainObject(imgProps) && !isEmpty(imgProps) && (
-        <S.Img {...imgProps} />
-      )}
+      {isPlainObject(imgProps) && !isEmpty(imgProps) && <S.Img {...imgProps} />}
       {name && (
         <S.Name
           variant={"md"}

@@ -10,11 +10,7 @@ import * as S from "./styles";
  * @param props.minHeight - Minimum height of the loader container.
  * @returns Loader component.
  */
-export const Loader: ILoaderComponent = ({
-  className,
-  message = "",
-  minHeight,
-}) => {
+export const Loader: ILoaderComponent = ({ className, message = "", minHeight }) => {
   return (
     <S.Loader
       className={className}

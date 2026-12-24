@@ -122,9 +122,6 @@ reports/
 # React Router
 /.react-router/
 
-# ESLint
-.eslintcache
-
 # AI assistant local files
 .ai/
 .aiassistant/

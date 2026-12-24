@@ -56,7 +56,7 @@ export const ContrastWrapper = styled.div`
   justify-content: space-between;
   padding: 5rem 5rem 5rem 0;
   border-radius: ${({ theme }) => `0 ${theme.default.borderRadius} ${theme.default.borderRadius} 0`};
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"])};
 
   ${({ theme }) => theme.bp.down("mobile")} {
     grid-template-columns: auto;
@@ -71,7 +71,7 @@ export const ContrastWrapper = styled.div`
     display: block;
     width: 100dvw;
     height: 100%;
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"])};
 
     ${({ theme }) => theme.bp.down("mobile")} {
       inset: ${({ theme }) => `0 -${theme.container.paddingInline.mobile} 0 -${theme.container.paddingInline.mobile}`};;
@@ -88,7 +88,7 @@ export const BottomWrapper = styled.div`
   justify-content: space-between;
   padding: 2rem 2rem 2rem 0;
   border-radius: ${({ theme }) => `0 ${theme.default.borderRadius} ${theme.default.borderRadius} 0`};
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.black["25"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.black["25"])};
 
   ${({ theme }) => theme.bp.down("mobile")} {
     grid-column: auto;
@@ -108,7 +108,7 @@ export const BottomWrapper = styled.div`
     display: block;
     width: 100dvw;
     height: 100%;
-    background: ${({ theme }) => theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.black["25"]};
+    background: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["5"] : theme.palette.black["25"])};
 
     ${({ theme }) => theme.bp.down("mobile")} {
       content: none;
@@ -145,7 +145,7 @@ export const Comment = styled.div`
   gap: 1rem;
   padding: 2rem;
   border-radius: ${({ theme }) => theme.default.borderRadius};
-  background: ${({ theme }) => theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"]};
+  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"])};
 
   ${Text.Text} {
     overflow: hidden;

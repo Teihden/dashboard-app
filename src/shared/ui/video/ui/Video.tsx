@@ -17,14 +17,8 @@ import { useMediaQuery } from "styled-breakpoints/use-media-query";
  * @returns Video component.
  */
 export const Video: IVideo = (props) => {
-  const {
-    className,
-    poster = "",
-    sources = [],
-    css = {},
-    ...rest
-  } = props;
-  const [ isPlaying, setIsPlaying ] = useState(false);
+  const { className, poster = "", sources = [], css = {}, ...rest } = props;
+  const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { down } = useTheme().bp;
   const isMobileDown = useMediaQuery(down("mobile"));

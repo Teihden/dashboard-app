@@ -19,8 +19,4 @@ interface ILoaderComponent extends FC<ILoader> {
   LoaderMessage: typeof LoaderMessage;
 }
 
-export type {
-  ILoader,
-  ILoaderComponent,
-  IStyledLoaderProps,
-};
+export type { ILoader, ILoaderComponent, IStyledLoaderProps };

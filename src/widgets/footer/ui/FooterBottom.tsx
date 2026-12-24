@@ -20,12 +20,15 @@ const subscribeToYear = (notify: () => void) => {
  * @returns Footer bottom component.
  */
 export const FooterBottom: FC = () => {
-  const { t } = useTranslation([ "widgets" ]);
+  const { t } = useTranslation(["widgets"]);
   const year = useSyncExternalStore(subscribeToYear, getYear, getYear);
 
   return (
     <S.BottomWrapper>
-      <InlineCluster gap={"size3"} align={"center"}>
+      <InlineCluster
+        gap={"size3"}
+        align={"center"}
+      >
         <Btn
           variant={"blank"}
           href={"./"}
@@ -40,9 +43,7 @@ export const FooterBottom: FC = () => {
         />
       </InlineCluster>
 
-      <Text variant={"sm"}>
-        {t(($) => $.footer.copyright, { year })}
-      </Text>
+      <Text variant={"sm"}>{t(($) => $.footer.copyright, { year })}</Text>
     </S.BottomWrapper>
   );
 };

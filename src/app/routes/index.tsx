@@ -101,8 +101,18 @@ export const routes: TAppRouteObject[] = [
     element: (
       <>
         <PageWrapper
-          header={<Header {...headerMock.header} pages={pages} />}
-          footer={<Footer {...footerMock.footer} pages={pages} />}
+          header={
+            <Header
+              {...headerMock.header}
+              pages={pages}
+            />
+          }
+          footer={
+            <Footer
+              {...footerMock.footer}
+              pages={pages}
+            />
+          }
         />
         <ScrollRestoration />
         <Preloader logo={<LogoIcon />} />

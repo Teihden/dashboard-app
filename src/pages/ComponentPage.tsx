@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next";
  * @returns Component showcase page.
  */
 export const ComponentPage: FC = () => {
-  const { t } = useTranslation([ "pages" ]);
+  const { t } = useTranslation(["pages"]);
 
   return (
     <>
@@ -33,11 +33,24 @@ export const ComponentPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.images)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.images)}
+          </Title>
+        }
       >
         <Stack gap={"size8"}>
           <Stack gap={"size8"}>
-            <Title level={3} variantLevel={4} marginBlock={"0"}>Img</Title>
+            <Title
+              level={3}
+              variantLevel={4}
+              marginBlock={"0"}
+            >
+              Img
+            </Title>
             <Img
               src={imgAbstract7}
               width={1920}
@@ -45,7 +58,13 @@ export const ComponentPage: FC = () => {
             />
           </Stack>
           <Stack gap={"size8"}>
-            <Title level={3} variantLevel={4} marginBlock={"0"}>{t(($) => $.components.picture)}</Title>
+            <Title
+              level={3}
+              variantLevel={4}
+              marginBlock={"0"}
+            >
+              {t(($) => $.components.picture)}
+            </Title>
             <Img
               src={imgSport5Desktop}
               width={1920}
@@ -72,7 +91,14 @@ export const ComponentPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.video)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.video)}
+          </Title>
+        }
       >
         <Video
           width={1920}
@@ -91,63 +117,102 @@ export const ComponentPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.accordions)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.accordions)}
+          </Title>
+        }
       >
         <Stack gap={"size8"}>
           <Stack gap={"size8"}>
-            <Title level={3} variantLevel={4} marginBlock={"0"}>{t(($) => $.components.closed)}</Title>
+            <Title
+              level={3}
+              variantLevel={4}
+              marginBlock={"0"}
+            >
+              {t(($) => $.components.closed)}
+            </Title>
             <Accordion>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-              magna aliqua. Egestas purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In
-              egestas erat imperdiet sed euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id
-              aliquet lectus proin. Sapien faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt
-              ornare massa eget. Dictum varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor
-              pretium viverra suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam
-              quis enim lobortis scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in
-              egestas erat. Nisi vitae suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id
-              aliquet.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas
+              purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In egestas erat imperdiet sed
+              euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id aliquet lectus proin. Sapien
+              faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt ornare massa eget. Dictum
+              varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor pretium viverra
+              suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam quis enim lobortis
+              scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in egestas erat. Nisi vitae
+              suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id aliquet.
             </Accordion>
           </Stack>
           <Stack gap={"size8"}>
-            <Title level={3} variantLevel={4} marginBlock={"0"}>{t(($) => $.components.opened)}</Title>
+            <Title
+              level={3}
+              variantLevel={4}
+              marginBlock={"0"}
+            >
+              {t(($) => $.components.opened)}
+            </Title>
             <Accordion isControlledOpen={true}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-              magna aliqua. Egestas purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In
-              egestas erat imperdiet sed euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id
-              aliquet lectus proin. Sapien faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt
-              ornare massa eget. Dictum varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor
-              pretium viverra suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam
-              quis enim lobortis scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in
-              egestas erat. Nisi vitae suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id
-              aliquet.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas
+              purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In egestas erat imperdiet sed
+              euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id aliquet lectus proin. Sapien
+              faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt ornare massa eget. Dictum
+              varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor pretium viverra
+              suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam quis enim lobortis
+              scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in egestas erat. Nisi vitae
+              suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id aliquet.
             </Accordion>
           </Stack>
 
           <Stack gap={"size8"}>
-            <Title level={3} variantLevel={4} marginBlock={"0"}>{t(($) => $.components.openedAndInactive)}</Title>
-            <Accordion isControlledOpen={true} isActive={false}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-              magna aliqua. Egestas purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In
-              egestas erat imperdiet sed euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id
-              aliquet lectus proin. Sapien faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt
-              ornare massa eget. Dictum varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor
-              pretium viverra suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam
-              quis enim lobortis scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in
-              egestas erat. Nisi vitae suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id
-              aliquet.
+            <Title
+              level={3}
+              variantLevel={4}
+              marginBlock={"0"}
+            >
+              {t(($) => $.components.openedAndInactive)}
+            </Title>
+            <Accordion
+              isControlledOpen={true}
+              isActive={false}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas
+              purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In egestas erat imperdiet sed
+              euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id aliquet lectus proin. Sapien
+              faucibus et molestie ac feugiat sed lectus vestibulum. Ullamcorper velit sed ullamcorper morbi tincidunt ornare massa eget. Dictum
+              varius duis at consectetur lorem. Nisi vitae suscipit tellus mauris a diam maecenas sed enim. Velit ut tortor pretium viverra
+              suspendisse potenti nullam. Et molestie ac feugiat sed lectus. Non nisi est sit amet facilisis magna. Dignissim diam quis enim lobortis
+              scelerisque fermentum. Odio ut enim blandit volutpat maecenas volutpat. Ornare lectus sit amet est placerat in egestas erat. Nisi vitae
+              suscipit tellus mauris a diam maecenas sed. Placerat duis ultricies lacus sed turpis tincidunt id aliquet.
             </Accordion>
           </Stack>
         </Stack>
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.burgerBtn)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.burgerBtn)}
+          </Title>
+        }
       >
         <BurgerBtn />
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.mediaCard)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.mediaCard)}
+          </Title>
+        }
       >
         <MediaCard
           {...mediaCardMock.main[0]?.props}
@@ -159,7 +224,14 @@ export const ComponentPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.userCard)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.userCard)}
+          </Title>
+        }
       >
         <UserCard
           {...userCardMock.componentPage}
@@ -170,7 +242,14 @@ export const ComponentPage: FC = () => {
       </Section>
 
       <Section
-        headerSlot={<Title level={2} variantLevel={2}>{t(($) => $.components.postCard)}</Title>}
+        headerSlot={
+          <Title
+            level={2}
+            variantLevel={2}
+          >
+            {t(($) => $.components.postCard)}
+          </Title>
+        }
       >
         <PostCard
           {...postCardMock.componentPage}

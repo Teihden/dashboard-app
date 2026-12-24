@@ -20,19 +20,22 @@ import { useTranslation } from "react-i18next";
  * @returns Footer comments component.
  */
 export const FooterComments: FC<IFooterCommentsProps> = (props) => {
-  const {
-    comments = null,
-  } = props;
-  const { t } = useTranslation([ "widgets" ]);
+  const { comments = null } = props;
+  const { t } = useTranslation(["widgets"]);
   const theme = useTheme();
   const isTabletSmallUp = useMediaQuery(theme.bp.up("tabletSmall"));
   const { data, isLoading } = useGetCommentsQuery({ limit: 8 });
 
-  return isTabletSmallUp
-    && (
+  return (
+    isTabletSmallUp && (
       <S.Wrapper>
         <WithIndicator variant={"primary"}>
-          <Title level={2} variantLevel={4}>{t(($) => $.footer.newComments)}</Title>
+          <Title
+            level={2}
+            variantLevel={4}
+          >
+            {t(($) => $.footer.newComments)}
+          </Title>
         </WithIndicator>
 
         {isLoading && (
@@ -62,15 +65,18 @@ export const FooterComments: FC<IFooterCommentsProps> = (props) => {
         <S.CommentWrapper>
           {(comments ?? data?.comments?.slice(0, 4) ?? []).map(({ postId, body = "", user }) => (
             <S.Comment key={postId}>
-              <Title variantLevel={5} as={"p"} marginBlock={"0"}>
+              <Title
+                variantLevel={5}
+                as={"p"}
+                marginBlock={"0"}
+              >
                 {user?.username}
               </Title>
-              <Text variant={"sm"}>
-                {body}
-              </Text>
+              <Text variant={"sm"}>{body}</Text>
             </S.Comment>
           ))}
         </S.CommentWrapper>
       </S.Wrapper>
-    );
+    )
+  );
 };

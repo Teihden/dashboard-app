@@ -50,13 +50,14 @@ const StyledTitle = styled(Title)`
  * @returns Not found page component.
  */
 export const NotFoundPage: FC = () => {
-  const { t } = useTranslation([ "pages" ]);
+  const { t } = useTranslation(["pages"]);
 
   return (
-    <StyledSection
-      headerSlot={<StyledTitle level={1}>{t(($) => $.notFound.title)}</StyledTitle>}
-    >
-      <Text variant={"lg"} align={"center"}>
+    <StyledSection headerSlot={<StyledTitle level={1}>{t(($) => $.notFound.title)}</StyledTitle>}>
+      <Text
+        variant={"lg"}
+        align={"center"}
+      >
         {t(($) => $.notFound.description)}
       </Text>
     </StyledSection>

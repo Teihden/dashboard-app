@@ -14,17 +14,21 @@ import { Stack } from "@bedrock-layout/primitives";
 import { useAppStore } from "@app/store/useAppStore";
 import { useTranslation } from "react-i18next";
 
-const mediaImgs = Object.values(import.meta.glob<string>("@shared/assets/images/{technology,music,cars,food}/*.jpg", {
-  query: "?url",
-  import: "default",
-  eager: true,
-}));
+const mediaImgs = Object.values(
+  import.meta.glob<string>("@shared/assets/images/{technology,music,cars,food}/*.jpg", {
+    query: "?url",
+    import: "default",
+    eager: true,
+  }),
+);
 
-const avatarImgs = Object.values(import.meta.glob<string>("@shared/assets/images/avatar/*.jpg", {
-  query: "?url",
-  import: "default",
-  eager: true,
-}));
+const avatarImgs = Object.values(
+  import.meta.glob<string>("@shared/assets/images/avatar/*.jpg", {
+    query: "?url",
+    import: "default",
+    eager: true,
+  }),
+);
 
 const timestamps = Array.from({ length: MAX_LIMIT }, () => {
   const now = Date.now();
@@ -42,15 +46,12 @@ const timestamps = Array.from({ length: MAX_LIMIT }, () => {
  * @returns Post card container component.
  */
 export const PostCardContainer: IPostCardContainer = (props) => {
-  const {
-    className,
-    ...rest
-  } = props;
+  const { className, ...rest } = props;
   const { pick } = useStableRandomFromList();
   const theme = useTheme();
-  const { t } = useTranslation([ "common" ]);
+  const { t } = useTranslation(["common"]);
   const language = useAppStore(({ language }) => language);
-  const [ skip, setSkip ] = useState(0);
+  const [skip, setSkip] = useState(0);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const {
@@ -112,18 +113,22 @@ export const PostCardContainer: IPostCardContainer = (props) => {
     return () => {
       observer.disconnect();
     };
-  }, [ isCanLoadMore, isLoading, isFetching, isError ]);
+  }, [isCanLoadMore, isLoading, isFetching, isError]);
 
   return (
     <S.PostCardContainer
       className={className}
       {...rest}
     >
-      {(!(isLoading) && !(isError)) && (
-        (postsData?.posts ?? []).map(({ id, title, body, reactions }) => {
+      {!isLoading
+        && !isError
+        && (postsData?.posts ?? []).map(({ id, title, body, reactions }) => {
           const avatarSrc = pick(avatarImgs, `avatar:${String(id)}`);
           const mediaSrc = pick(mediaImgs, `media:${String(id)}`);
-          const userName = pick((commentsData?.comments ?? []).map(({ user }) => user?.fullName ?? "Amanda"), `user:${String(id)}`);
+          const userName = pick(
+            (commentsData?.comments ?? []).map(({ user }) => user?.fullName ?? "Amanda"),
+            `user:${String(id)}`,
+          );
           const timestamp = pick(timestamps, `timestamp:${String(id)}`);
 
           return (
@@ -153,12 +158,10 @@ export const PostCardContainer: IPostCardContainer = (props) => {
               }}
             />
           );
-        }))}
+        })}
 
-      {(isError) && (
-        <Stack
-          gap={"size1"}
-        >
+      {isError && (
+        <Stack gap={"size1"}>
           <Title
             level={3}
             variantLevel={5}
@@ -180,8 +183,9 @@ export const PostCardContainer: IPostCardContainer = (props) => {
         </Stack>
       )}
 
-      {((isLoading || isFetching) && !(isError)) && (
-        SKELETON_IDS.map((id) => (
+      {(isLoading || isFetching)
+        && !isError
+        && SKELETON_IDS.map((id) => (
           <ContentLoader
             key={id}
             viewBox={"0 0 360 389"}
@@ -201,8 +205,7 @@ export const PostCardContainer: IPostCardContainer = (props) => {
               height={389}
             />
           </ContentLoader>
-        ))
-      )}
+        ))}
 
       <S.Sentinel ref={sentinelRef} />
     </S.PostCardContainer>

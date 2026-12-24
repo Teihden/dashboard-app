@@ -38,7 +38,9 @@ export const Btn = styled(ComponentBtn)<IStyledBurgerBtnProps>`
   }
 
   ${({ $isBurgerBtnActive }) => {
-    return $isBurgerBtnActive && css`
+    return (
+      $isBurgerBtnActive
+      && css`
       ${Bar} {
         &:nth-of-type(1) {
           transform: translateY(.875rem) rotate(-45deg);
@@ -70,7 +72,8 @@ export const Btn = styled(ComponentBtn)<IStyledBurgerBtnProps>`
           }
         }
       }
-    `;
+    `
+    );
   }}
 
   &:active {

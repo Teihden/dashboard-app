@@ -13,15 +13,23 @@ import { useTranslation } from "react-i18next";
  * @returns Footer socials component.
  */
 export const FooterSocials: FC = () => {
-  const { t } = useTranslation([ "widgets" ]);
+  const { t } = useTranslation(["widgets"]);
 
   return (
     <S.Wrapper>
       <WithIndicator variant={"primary"}>
-        <Title level={2} variantLevel={4}>{t(($) => $.footer.socialNetwork)}</Title>
+        <Title
+          level={2}
+          variantLevel={4}
+        >
+          {t(($) => $.footer.socialNetwork)}
+        </Title>
       </WithIndicator>
 
-      <InlineCluster gap={"size7"} align={"center"}>
+      <InlineCluster
+        gap={"size7"}
+        align={"center"}
+      >
         <S.InstagramBtn
           href={"https://www.instagram.com/"}
           target={"_blank"}

@@ -17,20 +17,15 @@ import { loadImage } from "@shared/utils";
  * @returns Image component.
  */
 export const Img: IImg = (props) => {
-  const {
-    src = "",
-    sources = EMPTY_SOURCES,
-    placeholder = imgStub2,
-    alt = "Image",
-    ...rest
-  } = props;
-  const [ currentSrc, setCurrentSrc ] = useState<null | string>(null);
-  const [ isLoaded, setIsLoaded ] = useState(false);
+  const { src = "", sources = EMPTY_SOURCES, placeholder = imgStub2, alt = "Image", ...rest } = props;
+  const [currentSrc, setCurrentSrc] = useState<null | string>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const imgSrc = sources.find(({ srcset = "", media = "" }) => {
-      return Boolean(srcset && media && window.matchMedia(media).matches);
-    })?.srcset ?? src;
+    const imgSrc =
+      sources.find(({ srcset = "", media = "" }) => {
+        return Boolean(srcset && media && window.matchMedia(media).matches);
+      })?.srcset ?? src;
 
     let isCancelled = false;
 
@@ -54,7 +49,7 @@ export const Img: IImg = (props) => {
     return () => {
       isCancelled = true;
     };
-  }, [ src, sources, placeholder ]);
+  }, [src, sources, placeholder]);
 
   const imgEl = (
     <S.Img
@@ -71,21 +66,21 @@ export const Img: IImg = (props) => {
     />
   );
 
-  return ((sources.length > 0)
-    ? (
-        <S.Picture>
-          {sources.map(({ srcset, media, type }) => (
-            <source
-              key={srcset}
-              srcSet={srcset}
-              media={media}
-              type={type}
-            />
-          ))}
-          {imgEl}
-        </S.Picture>
-      )
-    : (imgEl));
+  return sources.length > 0 ? (
+    <S.Picture>
+      {sources.map(({ srcset, media, type }) => (
+        <source
+          key={srcset}
+          srcSet={srcset}
+          media={media}
+          type={type}
+        />
+      ))}
+      {imgEl}
+    </S.Picture>
+  ) : (
+    imgEl
+  );
 };
 
 Img.Img = S.Img;

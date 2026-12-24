@@ -11,12 +11,17 @@ import { useTranslation } from "react-i18next";
  * @returns Footer newsletter component.
  */
 export const FooterNewsletter: FC = () => {
-  const { t } = useTranslation([ "widgets" ]);
+  const { t } = useTranslation(["widgets"]);
 
   return (
     <S.Wrapper>
       <WithIndicator variant={"primary"}>
-        <Title level={2} variantLevel={4}>{t(($) => $.footer.newsletters)}</Title>
+        <Title
+          level={2}
+          variantLevel={4}
+        >
+          {t(($) => $.footer.newsletters)}
+        </Title>
       </WithIndicator>
 
       <NewsletterSignUpForm />

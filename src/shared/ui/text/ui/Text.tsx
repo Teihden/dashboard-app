@@ -15,15 +15,7 @@ import * as S from "./styles";
  * @returns Text component.
  */
 export const Text: IText = (props) => {
-  const {
-    className,
-    as = "p",
-    variant = "md",
-    align = "left",
-    marginBlock = null,
-    children = null,
-    ...rest
-  } = props;
+  const { className, as = "p", variant = "md", align = "left", marginBlock = null, children = null, ...rest } = props;
 
   return (
     <S.Text

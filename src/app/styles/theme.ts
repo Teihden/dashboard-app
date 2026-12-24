@@ -36,8 +36,6 @@ import {
 type TThemeTokens = typeof themeTokens;
 export type TThemeType = typeof defaultTheme;
 
-/* eslint-disable @typescript-eslint/naming-convention */
-
 declare module "styled-components" {
   export interface DefaultTheme extends TThemeTokens {
     mode: TThemeType["mode"];
@@ -49,8 +47,6 @@ declare module "react" {
     css?: CSSProp;
   }
 }
-
-/* eslint-enable @typescript-eslint/naming-convention */
 
 const themeTokens = {
   palette,
