@@ -14,7 +14,7 @@ A personal frontend project for building a modern administrative dashboard and p
 - Formik and Yup for forms and validation.
 - i18next for English and Russian localization.
 - MSW for development API mocking.
-- Biome, Husky, lint-staged and Commitlint for code quality.
+- Biome, Lefthook and Commitlint for code quality.
 
 ## Getting Started
 
@@ -52,7 +52,9 @@ Set `VITE_API_URL` in the local `.env` to configure the API base URL (defaults t
 
 Vite plugin inspection is disabled by default. To enable it locally, run `npx cross-env INSPECT=true npm start` for development or `npx cross-env INSPECT=true npm run build` for a diagnostic build. Diagnostic reports are kept in `.cache/`, separate from the application build. The diagnostic build starts a local DevTools server; stop it with Ctrl+C when finished.
 
-Installation sets up Git hooks and synchronizes the MSW worker. The pre-commit hook runs Biome through lint-staged on staged files, applies safe fixes and preserves unstaged changes. Commit messages follow Conventional Commits. Run `npm run lint` and `npm run typecheck` for full-project checks.
+Installation sets up Git hooks through Lefthook's npm postinstall and synchronizes the MSW worker. The `pre-commit` hook runs Biome on staged files, applies safe fixes and stages them again while preserving unstaged edits. If fixes overlap with unstaged edits, the hook aborts and restores the original changes. It then runs the full-project TypeScript check; unrelated unstaged TypeScript errors can block a commit. The `commit-msg` hook runs Commitlint. Installed hooks fail if the Lefthook executable is missing. Commit messages follow Conventional Commits. Run `npm run lint` and `npm run typecheck` for full-project checks.
+
+For an existing checkout migrated from Husky, if the local `core.hooksPath` still points to `.husky/_`, run `npx --no-install lefthook install --reset-hooks-path` once after installing the dependencies. Leave unrelated custom hook paths unchanged.
 
 ## Project Structure
 

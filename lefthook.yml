@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
+
+assert_lefthook_installed: true
+
+pre-commit:
+  fail_on_changes: ci
+  piped: true
+  jobs:
+    - name: lint
+      tags:
+        - lint
+        - format
+      run: npm run lint:fix -- --no-errors-on-unmatched --files-ignore-unknown=true -- {staged_files}
+      stage_fixed: true
+    - name: typecheck
+      tags:
+        - typecheck
+      run: npm run typecheck
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      tags:
+        - commit-message
+      run: npx --no-install commitlint --edit {1}
