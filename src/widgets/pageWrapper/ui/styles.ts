@@ -28,10 +28,6 @@ export const Main = styled.main`
   }
 `;
 
-export const Footer = styled.div`
-  margin: auto 0 0;
-`;
-
 export const Layout = styled.div`
   display: flex;
   flex-flow: column nowrap;

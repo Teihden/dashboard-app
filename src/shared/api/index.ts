@@ -1,7 +1,1 @@
-export {
-  apiClient,
-  useGetCommentsQuery,
-  useGetPostsQuery,
-  useSubscribeNewsletterMutation,
-  useUpdatePostMutation,
-} from "./apiClient";
+export { apiClient } from "./apiClient";

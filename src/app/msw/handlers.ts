@@ -1,42 +1,11 @@
-import type { IUpdatePostResp } from "@entities/postCard";
-import { postCardMock } from "@entities/postCard";
-import type { IPostsResp } from "@entities/postCardContainer";
-import { postCardContainerMock } from "@entities/postCardContainer";
-import type { INewsletterSignUpFormReq, INewsletterSignUpFormResp } from "@features/newsletterSignUpForm";
 import { PUBLIC_URLS } from "@shared/config/constants";
-import type { ICommentsResp } from "@widgets/footer";
-import { footerMock } from "@widgets/footer";
-import { delay, HttpResponse, http } from "msw";
+import { HttpResponse, http } from "msw";
 
 export const handlers = [
-  http.post<never, INewsletterSignUpFormReq, INewsletterSignUpFormResp>(PUBLIC_URLS.forms.newsletter, async ({ request }) => {
-    await delay(1000);
-    const formData = await request.formData();
-    const email = formData.get("email");
-
-    if (email === "test@test.com") {
-      return HttpResponse.json({ status: 200, message: "MSW. Subscribed successfully" }, { status: 200 });
-    }
-
-    if (email === "error@test.com") {
-      return HttpResponse.json({ status: 400, message: "MSW. Invalid email" }, { status: 400 });
-    }
-
-    return HttpResponse.json({ status: 500, message: "MSW. An error has occurred" }, { status: 500 });
+  http.get(PUBLIC_URLS.example, () => {
+    return HttpResponse.json({ status: 200, message: "Example GET response" }, { status: 200 });
   }),
-
-  http.get<never, never, ICommentsResp>(PUBLIC_URLS.comments, async () => {
-    await delay(1000);
-    return HttpResponse.json(footerMock.getCommentsResp(), { status: 200 });
-  }),
-
-  http.put<never, never, IUpdatePostResp>(`${PUBLIC_URLS.posts.updatePosts}:id`, async () => {
-    await delay(1000);
-    return HttpResponse.json(postCardMock.updatePostResp, { status: 200 });
-  }),
-
-  http.get<never, never, IPostsResp>(PUBLIC_URLS.posts.all, async () => {
-    await delay(1000);
-    return HttpResponse.json(postCardContainerMock.getPostResp(), { status: 200 });
+  http.post(PUBLIC_URLS.example, () => {
+    return HttpResponse.json({ status: 201, message: "Example POST response" }, { status: 201 });
   }),
 ];

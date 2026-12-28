@@ -4,7 +4,6 @@ import { AppInitError } from "@shared/ui/appInitError";
 import { Loader } from "@shared/ui/loader";
 import { isPreloaderShown, Preloader } from "@shared/ui/preloader";
 import { Toast } from "@shared/ui/toast";
-import { Footer, footerMock } from "@widgets/footer";
 import { Header, headerMock } from "@widgets/header";
 import { PageWrapper } from "@widgets/pageWrapper";
 import { ScrollRestoration } from "react-router";
@@ -104,12 +103,6 @@ export const routes: TAppRouteObject[] = [
           header={
             <Header
               {...headerMock.header}
-              pages={pages}
-            />
-          }
-          footer={
-            <Footer
-              {...footerMock.footer}
               pages={pages}
             />
           }

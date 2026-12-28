@@ -76,6 +76,6 @@ Path aliases are configured consistently in TypeScript and Vite. Public static a
 
 ## Project Status
 
-The project is under active development. The working baseline includes example pages, reusable UI, light/dark themes, localization, and mock API interactions. Dashboard-specific features and integrations will be developed incrementally.
+The project is under active development. The working baseline includes component and typography showcase pages, a minimal dashboard entry page, reusable UI, light/dark themes, localization, and an API/mocking foundation. Dashboard-specific features and integrations will be developed incrementally.
 
 Version history: [CHANGELOG.md](CHANGELOG.md).

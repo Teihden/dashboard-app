@@ -1,7 +1,6 @@
 export { body } from "./body";
 export { btn, btnDark } from "./btn";
 export { container } from "./container";
-export { footer, footerDark } from "./footer";
 export { header, headerDark } from "./header";
 export { html } from "./html";
 export { input, inputDark } from "./input";

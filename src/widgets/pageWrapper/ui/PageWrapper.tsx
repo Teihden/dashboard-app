@@ -12,16 +12,15 @@ import { PAGE_WRAPPER_DEFAULT_DESCRIPTION, PAGE_WRAPPER_SITE_NAME, PAGE_WRAPPER_
 import * as S from "./styles";
 
 /**
- * Provides the shared page layout with optional header, footer, and routed content.
+ * Provides the shared page layout with optional header and routed content.
  *
  * @param props - Component props.
  * @param props.header - Optional page header content.
- * @param props.footer - Optional page footer content.
  * @param props.children - Page content. Falls back to <Outlet /> when omitted.
  * @returns Page wrapper component.
  */
 export const PageWrapper: FC<IPageWrapperProps> = (props) => {
-  const { header = null, footer = null, children = null } = props;
+  const { header = null, children = null } = props;
 
   const navigation = useNavigation();
   const location = useLocation();
@@ -38,9 +37,9 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
   return (
     <S.Layout>
       <Helmet
-        defaultTitle={"Mega News"}
+        defaultTitle={PAGE_WRAPPER_SITE_NAME}
         htmlAttributes={{ lang: language }}
-        titleTemplate={"Mega News | %s"}
+        titleTemplate={`${PAGE_WRAPPER_SITE_NAME} | %s`}
       >
         <title>{pageTitle}</title>
         <meta
@@ -57,7 +56,7 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
         />
         <meta
           property={"og:title"}
-          content={`Mega News. ${pageTitle}`}
+          content={`${PAGE_WRAPPER_SITE_NAME}. ${pageTitle}`}
         />
         <meta
           property={"og:description"}
@@ -89,7 +88,7 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
         />
         <meta
           name={"twitter:title"}
-          content={`Mega News. ${pageTitle}`}
+          content={`${PAGE_WRAPPER_SITE_NAME}. ${pageTitle}`}
         />
         <meta
           name={"twitter:description"}
@@ -112,11 +111,6 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
           <Suspense fallback={<Loader message={tCommon(($) => $.loading)} />}>{children ?? <Outlet />}</Suspense>
         )}
       </S.Main>
-      {footer && (
-        <S.Footer>
-          <Container>{footer}</Container>
-        </S.Footer>
-      )}
     </S.Layout>
   );
 };

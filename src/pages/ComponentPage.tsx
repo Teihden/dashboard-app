@@ -1,7 +1,5 @@
 import { COMMON_MEDIA_BREAKPOINTS } from "@app/styles";
 import { Stack } from "@bedrock-layout/primitives";
-import { MediaCard, mediaCardMock } from "@entities/mediaCard";
-import { PostCard, postCardMock } from "@entities/postCard";
 import { UserCard, userCardMock } from "@entities/userCard";
 import { BurgerBtn } from "@features/burgerBtn";
 import imgAbstract7 from "@shared/assets/images/abstract/abstract-7.jpg";
@@ -210,25 +208,6 @@ export const ComponentPage: FC = () => {
             level={2}
             variantLevel={2}
           >
-            {t(($) => $.components.mediaCard)}
-          </Title>
-        }
-      >
-        <MediaCard
-          {...mediaCardMock.main[0]?.props}
-          css={`
-            width: 45rem;
-            height: 56rem;
-          `}
-        />
-      </Section>
-
-      <Section
-        headerSlot={
-          <Title
-            level={2}
-            variantLevel={2}
-          >
             {t(($) => $.components.userCard)}
           </Title>
         }
@@ -237,24 +216,6 @@ export const ComponentPage: FC = () => {
           {...userCardMock.componentPage}
           css={`
             max-width: 40rem;
-          `}
-        />
-      </Section>
-
-      <Section
-        headerSlot={
-          <Title
-            level={2}
-            variantLevel={2}
-          >
-            {t(($) => $.components.postCard)}
-          </Title>
-        }
-      >
-        <PostCard
-          {...postCardMock.componentPage}
-          css={`
-            max-width: 45rem;
           `}
         />
       </Section>

@@ -6,9 +6,9 @@ export default {
     typography: "Typography",
   },
   descriptions: {
-    components: "UI component examples, media blocks, and interaction patterns in Mega News.",
-    main: "Mega News is a modern platform with up-to-date news, analytics, and personalized recommendations.",
-    notFound: "The page you requested could not be found on Mega News.",
-    typography: "Typography scale, text styles, buttons, and form controls used in Mega News.",
+    components: "UI component examples and interaction patterns in Dashboard App.",
+    main: "Dashboard application for administration and analytics.",
+    notFound: "The page you requested could not be found on Dashboard App.",
+    typography: "Typography scale, text styles, buttons, and form controls used in Dashboard App.",
   },
 } as const;
