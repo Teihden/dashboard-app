@@ -1,47 +1,41 @@
-import styled from "styled-components";
+import type { CSSObject, Theme } from "@emotion/react";
 
-export const Section = styled.section`
-  &:not(:last-child) {
-    margin-block: ${({ theme }) => theme.section.marginBlock.desktop};
+export const getSectionStyles = (theme: Theme): CSSObject => ({
+  "&:not(:last-child)": {
+    marginBlock: theme.section.marginBlock.desktop,
+    [theme.bp.down("tablet")]: {
+      marginBlock: theme.section.marginBlock.tablet,
+    },
+    [theme.bp.down("mobile")]: {
+      marginBlock: theme.section.marginBlock.mobile,
+    },
+  },
+});
 
-    ${({ theme }) => theme.bp.down("tablet")} {
-      margin-block: ${({ theme }) => theme.section.marginBlock.tablet};
-    }
+export const getHeaderStyles = (theme: Theme): CSSObject => ({
+  "&:not(:last-child)": {
+    marginBlock: theme.section.header.marginBlock.desktop,
+    [theme.bp.down("tablet")]: {
+      marginBlock: theme.section.header.marginBlock.tablet,
+    },
+    [theme.bp.down("mobile")]: {
+      marginBlock: theme.section.header.marginBlock.mobile,
+    },
+  },
+});
 
-    ${({ theme }) => theme.bp.down("mobile")} {
-      margin-block: ${({ theme }) => theme.section.marginBlock.mobile};
-    }
-  }
-`;
+export const footerStyles: CSSObject = {
+  display: "block",
+};
 
-export const Header = styled.header`
-  &:not(:last-child) {
-    margin-block: ${({ theme }) => theme.section.header.marginBlock.desktop};
-
-    ${({ theme }) => theme.bp.down("tablet")} {
-      margin-block: ${({ theme }) => theme.section.header.marginBlock.tablet};
-    }
-
-    ${({ theme }) => theme.bp.down("mobile")} {
-      margin-block: ${({ theme }) => theme.section.header.marginBlock.mobile};
-    }
-  }
-`;
-
-export const Footer = styled.footer`
-  display: block;
-`;
-
-export const Content = styled.div`
-  &:not(:last-child) {
-    margin-block: ${({ theme }) => theme.section.content.marginBlock.desktop};
-
-    ${({ theme }) => theme.bp.down("tablet")} {
-      margin-block: ${({ theme }) => theme.section.content.marginBlock.tablet};
-    }
-
-    ${({ theme }) => theme.bp.down("mobile")} {
-      margin-block: ${({ theme }) => theme.section.content.marginBlock.mobile};
-    }
-  }
-`;
+export const getContentStyles = (theme: Theme): CSSObject => ({
+  "&:not(:last-child)": {
+    marginBlock: theme.section.content.marginBlock.desktop,
+    [theme.bp.down("tablet")]: {
+      marginBlock: theme.section.content.marginBlock.tablet,
+    },
+    [theme.bp.down("mobile")]: {
+      marginBlock: theme.section.content.marginBlock.mobile,
+    },
+  },
+});

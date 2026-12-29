@@ -1,8 +1,7 @@
 import PlayIcon from "@shared/assets/images/icons/icon-play.svg?react";
 import { useRef, useState } from "react";
-import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { useTheme } from "styled-components";
-import type { IVideo } from "../config";
+import { useTranslation } from "react-i18next";
+import type { TVideo } from "../config";
 import * as S from "./styles";
 
 /**
@@ -16,15 +15,14 @@ import * as S from "./styles";
  * @param props.rest - Additional video element props.
  * @returns Video component.
  */
-export const Video: IVideo = (props) => {
-  const { className, poster = "", sources = [], css = {}, ...rest } = props;
+export const Video: TVideo = (props) => {
+  const { className, poster = "", sources = [], onPlay, onPause, onEnded, ...rest } = props;
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const { down } = useTheme().bp;
-  const isMobileDown = useMediaQuery(down("mobile"));
+  const { t } = useTranslation(["shared"]);
 
   /**
-   * Toggles playback when the video wrapper is clicked.
+   * Toggles playback from the custom playback button.
    */
   const handleClick = () => {
     const video = videoRef.current ?? null;
@@ -45,12 +43,12 @@ export const Video: IVideo = (props) => {
   };
 
   return (
-    <S.VideoWrapper
+    <div
+      css={S.getVideoWrapperStyles}
       className={className}
-      css={css}
-      onClick={handleClick}
     >
-      <S.Video
+      <video
+        css={S.getVideoStyles}
         ref={videoRef}
         poster={poster}
         controls={false}
@@ -61,6 +59,18 @@ export const Video: IVideo = (props) => {
         controlsList={"nodownload"}
         disablePictureInPicture={true}
         preload={"metadata"}
+        onPlay={(event) => {
+          setIsPlaying(true);
+          onPlay?.(event);
+        }}
+        onPause={(event) => {
+          setIsPlaying(false);
+          onPause?.(event);
+        }}
+        onEnded={(event) => {
+          setIsPlaying(false);
+          onEnded?.(event);
+        }}
         {...rest}
       >
         {sources.map(({ src, media, type }) => (
@@ -72,17 +82,23 @@ export const Video: IVideo = (props) => {
           />
         ))}
         {"Your browser does not support video playback."}
-      </S.Video>
+      </video>
       {!rest.controls && (
-        <S.PlayBtn
-          iconSize={isMobileDown ? 40 : 72}
-          icon={<PlayIcon />}
-          $isPlaying={isPlaying}
-        />
+        <button
+          css={S.getPlaybackButtonStyles}
+          type={"button"}
+          aria-label={isPlaying ? t(($) => $.video.pause) : t(($) => $.video.play)}
+          onClick={handleClick}
+        >
+          <span
+            css={S.getPlayBtnStyles({ isPlaying })}
+            className={"video-play-btn"}
+            aria-hidden={true}
+          >
+            <PlayIcon />
+          </span>
+        </button>
       )}
-    </S.VideoWrapper>
+    </div>
   );
 };
-
-Video.VideoWrapper = S.VideoWrapper;
-Video.Video = S.Video;

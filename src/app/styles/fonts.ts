@@ -1,19 +1,22 @@
-import { css } from "styled-components";
+import type { CSSObject } from "@emotion/react";
 
-export const fonts = css`
-  @font-face {
-    font-family: Roboto;
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/Roboto-Regular.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: Roboto;
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-    src: url("/fonts/Roboto-Medium.woff2") format("woff2");
-  }
-`;
+export const fonts: CSSObject[] = [
+  {
+    "@font-face": {
+      fontFamily: "Roboto",
+      fontWeight: 400,
+      fontStyle: "normal",
+      fontDisplay: "swap",
+      src: 'url("/fonts/Roboto-Regular.woff2") format("woff2")',
+    },
+  },
+  {
+    "@font-face": {
+      fontFamily: "Roboto",
+      fontWeight: 500,
+      fontStyle: "normal",
+      fontDisplay: "swap",
+      src: 'url("/fonts/Roboto-Medium.woff2") format("woff2")',
+    },
+  },
+];

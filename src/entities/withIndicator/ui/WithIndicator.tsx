@@ -1,4 +1,4 @@
-import type { IWithIndicator } from "../config";
+import type { TWithIndicator } from "../config";
 import * as S from "./styles";
 
 /**
@@ -10,17 +10,15 @@ import * as S from "./styles";
  * @param props.rest - Additional props passed to the root element.
  * @returns Indicator wrapper component.
  */
-export const WithIndicator: IWithIndicator = (props) => {
+export const WithIndicator: TWithIndicator = (props) => {
   const { variant = "primary", children = null, ...rest } = props;
 
   return (
-    <S.WithIndicator
-      $variant={variant}
+    <div
+      css={S.getWithIndicatorStyles({ variant })}
       {...rest}
     >
       {children}
-    </S.WithIndicator>
+    </div>
   );
 };
-
-WithIndicator.WithIndicator = S.WithIndicator;

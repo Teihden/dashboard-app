@@ -7,7 +7,7 @@ export interface IHeaderProps {
 }
 
 export interface IStyledBtn {
-  $isTooltipOpen?: boolean;
+  isTooltipOpen?: boolean;
 }
 
 export interface IHeaderNavProps {
@@ -19,5 +19,5 @@ export interface IHeaderMenuProps {
 }
 
 export interface IHeaderInnerMenuProps {
-  $isMenuOpen?: boolean;
+  isMenuOpen?: boolean;
 }

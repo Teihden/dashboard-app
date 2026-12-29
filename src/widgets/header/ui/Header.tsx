@@ -1,3 +1,4 @@
+import { bp } from "@app/styles";
 import { LanguageToggler } from "@features/languageToggler";
 import { ThemeToggler } from "@features/themeToggler";
 import type { TAppRouteMatch } from "@shared/types";
@@ -6,7 +7,6 @@ import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useMatches } from "react-router";
 import { useMediaQuery } from "styled-breakpoints/use-media-query";
-import { useTheme } from "styled-components";
 import type { IHeaderProps } from "../config";
 import { HeaderMenu } from "./HeaderMenu";
 import { HeaderNav } from "./HeaderNav";
@@ -22,16 +22,15 @@ import * as S from "./styles";
  */
 export const Header: FC<IHeaderProps> = (props) => {
   const { logo = null, pages = [] } = props;
-  const theme = useTheme();
   const { t } = useTranslation(["widgets"]);
-  const isTabletUp = useMediaQuery(theme.bp.up("tablet"));
-  const isTabletDown = useMediaQuery(theme.bp.down("tablet"));
+  const isTabletUp = useMediaQuery(bp.up("tablet"));
+  const isTabletDown = useMediaQuery(bp.down("tablet"));
   const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [...matches].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
 
   return (
-    <S.Header>
-      <S.HeaderLeftInner>
+    <div css={S.getHeaderStyles}>
+      <div css={S.getHeaderLeftInnerStyles}>
         {isTabletDown && <HeaderMenu pages={pages} />}
         {logo && (
           <Btn
@@ -42,15 +41,15 @@ export const Header: FC<IHeaderProps> = (props) => {
             title={t(($) => $.header.returnToMainPage)}
             isDisabled={currentNavRouteId === "MAIN"}
           >
-            <S.Logo>{logo}</S.Logo>
+            <div css={S.logoStyles}>{logo}</div>
           </Btn>
         )}
         {isTabletUp && <HeaderNav pages={pages} />}
-      </S.HeaderLeftInner>
-      <S.HeaderRightInner>
+      </div>
+      <div css={S.getHeaderRightInnerStyles}>
         <LanguageToggler />
         <ThemeToggler />
-      </S.HeaderRightInner>
-    </S.Header>
+      </div>
+    </div>
   );
 };

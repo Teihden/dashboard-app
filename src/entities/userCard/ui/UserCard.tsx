@@ -1,5 +1,7 @@
+import { Img } from "@shared/ui/img";
+import { Text } from "@shared/ui/text";
 import { isEmpty, isPlainObject } from "remeda";
-import type { IUserCard } from "../config";
+import type { TUserCard } from "../config";
 import { formatDate } from "../lib";
 import * as S from "./styles";
 
@@ -15,38 +17,41 @@ import * as S from "./styles";
  * @param props.rest - Additional props passed to the root element.
  * @returns User card component.
  */
-export const UserCard: IUserCard = (props) => {
+export const UserCard: TUserCard = (props) => {
   const { className, imgProps = {}, name = "", timestamp = null, language = "en", ...rest } = props;
 
   return (
-    <S.UserCard
+    <div
+      css={S.getUserCardStyles}
       className={className}
       {...rest}
     >
-      {isPlainObject(imgProps) && !isEmpty(imgProps) && <S.Img {...imgProps} />}
+      {isPlainObject(imgProps) && !isEmpty(imgProps) && (
+        <Img
+          css={S.getImgStyles}
+          {...imgProps}
+        />
+      )}
       {name && (
-        <S.Name
+        <Text
+          css={S.nameStyles}
           variant={"md"}
           marginBlock={"0"}
-          forwardedAs={"span"}
+          as={"span"}
         >
           {name}
-        </S.Name>
+        </Text>
       )}
       {typeof timestamp === "number" && (
-        <S.Timestamp
+        <Text
+          css={S.getTimestampStyles}
           variant={"md"}
           marginBlock={"0"}
-          forwardedAs={"span"}
+          as={"span"}
         >
           {formatDate(timestamp, language)}
-        </S.Timestamp>
+        </Text>
       )}
-    </S.UserCard>
+    </div>
   );
 };
-
-UserCard.UserCard = S.UserCard;
-UserCard.Img = S.Img;
-UserCard.Name = S.Name;
-UserCard.Timestamp = S.Timestamp;

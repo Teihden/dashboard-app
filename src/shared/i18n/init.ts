@@ -50,7 +50,7 @@ const initI18n = async () => {
         backendOptions: [
           {
             prefix: "i18next_res_",
-            defaultVersion: "v1",
+            defaultVersion: "v2",
             expirationTime: 60 * 60 * 1000 * 24 * 7, // 7 days
           },
           {},

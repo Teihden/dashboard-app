@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react";
-import type { Preloader } from "../ui/styles";
 
 export interface IPreloaderProps {
+  className?: string;
   logo?: ReactNode;
 }
 
@@ -11,6 +11,4 @@ export const PRELOADER_COOKIE_CFG = {
   expires: 7,
 };
 
-export interface IPreloader extends FC<IPreloaderProps> {
-  Preloader: typeof Preloader;
-}
+export type TPreloader = FC<IPreloaderProps>;

@@ -3,9 +3,11 @@ import { WithIndicator } from "@entities/withIndicator";
 import type { IBurgerBtnRef } from "@features/burgerBtn";
 import { BurgerBtn } from "@features/burgerBtn";
 import type { TAppRouteMatch } from "@shared/types";
+import { Accordion } from "@shared/ui/accordion";
 import { Btn } from "@shared/ui/btn";
+import { Overlay } from "@shared/ui/overlay";
 import { Title } from "@shared/ui/title";
-import type { FC, MouseEvent } from "react";
+import type { FC } from "react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMatches } from "react-router";
@@ -22,8 +24,8 @@ import * as S from "./styles";
 export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
   const { pages = [] } = props;
   const { t } = useTranslation(["widgets"]);
+  const { t: tFeatures } = useTranslation(["features"]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const headerInnerMenuRef = useRef<HTMLDivElement | null>(null);
   const burgerBtnRef = useRef<IBurgerBtnRef | null>(null);
   const matches = useMatches() as TAppRouteMatch[];
   const currentNavRouteId = [...matches].reverse().find((match) => match.handle?.showInMenu)?.id ?? null;
@@ -38,47 +40,43 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
 
   /**
    * Closes the menu when the user clicks outside the menu panel.
-   *
-   * @param e - Mouse click event fired on the overlay.
    */
-  const handleOverlayClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (headerInnerMenuRef.current?.contains(e.target as HTMLDivElement)) {
-      return;
-    }
-
-    toggleMenu();
+  const handleOverlayClick = () => {
     if (isMenuOpen) {
+      toggleMenu();
       burgerBtnRef.current?.setIsBurgerBtnActive(false);
+      burgerBtnRef.current?.ref.current?.focus();
     }
   };
 
   return (
-    <S.HeaderMenu>
+    <div css={S.getHeaderMenuStyles}>
       <BurgerBtn
         ref={burgerBtnRef}
         onClickCb={() => {
           toggleMenu();
         }}
       />
-      <S.Overlay
+      <Overlay
+        css={S.getOverlayStyles({ isVisible: isMenuOpen })}
         isVisible={isMenuOpen}
-        onClick={handleOverlayClick}
+        closeButton={{ label: tFeatures(($) => $.burgerBtn.closeMenu), onClick: handleOverlayClick }}
       >
-        <S.HeaderInnerMenu
-          ref={headerInnerMenuRef}
-          $isMenuOpen={isMenuOpen}
+        <div
+          css={S.getHeaderInnerMenuStyles({ isMenuOpen })}
+          inert={!isMenuOpen}
         >
           <Stack
             gap={"size9"}
-            css={`
-              width: 100%;
-            `}
+            css={{ width: "100%" }}
           >
-            <S.Accordion
+            <Accordion
+              css={S.getAccordionStyles}
               btnProps={{
                 text: (
                   <WithIndicator variant={"primary"}>
                     <Title
+                      css={{ color: "inherit", transition: "inherit" }}
                       level={2}
                       variantLevel={4}
                     >
@@ -95,6 +93,7 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
                     variant={"blank"}
                     text={
                       <Title
+                        css={{ color: "inherit", transition: "inherit" }}
                         as={"p"}
                         variantLevel={6}
                         marginBlock={0}
@@ -108,12 +107,14 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
                   />
                 ))}
               </Stack>
-            </S.Accordion>
+            </Accordion>
 
-            <S.MenuBtn
+            <Btn
+              css={S.menuBtnStyles}
               variant={"blank"}
               text={
                 <Title
+                  css={{ color: "inherit", transition: "inherit" }}
                   as={"p"}
                   variantLevel={5}
                   marginBlock={0}
@@ -124,10 +125,12 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
               isInline={true}
             />
 
-            <S.MenuBtn
+            <Btn
+              css={S.menuBtnStyles}
               variant={"blank"}
               text={
                 <Title
+                  css={{ color: "inherit", transition: "inherit" }}
                   as={"p"}
                   variantLevel={5}
                   marginBlock={0}
@@ -138,8 +141,8 @@ export const HeaderMenu: FC<IHeaderMenuProps> = (props) => {
               isInline={true}
             />
           </Stack>
-        </S.HeaderInnerMenu>
-      </S.Overlay>
-    </S.HeaderMenu>
+        </div>
+      </Overlay>
+    </div>
   );
 };

@@ -1,3 +1,4 @@
+import { Btn } from "@shared/ui/btn";
 import type { FC } from "react";
 import { useImperativeHandle, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -36,19 +37,19 @@ export const BurgerBtn: FC<IBurgerBtnProps> = (props) => {
   };
 
   return (
-    <S.Btn
+    <Btn
+      css={S.getBtnStyles({ isBurgerBtnActive })}
       ref={refObject}
       variant={"secondary"}
       size={"md"}
       isSquare={true}
       title={label}
       aria-label={label}
-      $isBurgerBtnActive={isBurgerBtnActive}
       onClick={handleClick}
     >
-      <S.Bar />
-      <S.Bar />
-      <S.Bar />
-    </S.Btn>
+      <div css={S.getBarStyles} />
+      <div css={S.getBarStyles} />
+      <div css={S.getBarStyles} />
+    </Btn>
   );
 };

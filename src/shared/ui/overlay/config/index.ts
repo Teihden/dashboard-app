@@ -1,21 +1,19 @@
-import type { CSSProperties, FC, MouseEvent, PropsWithChildren } from "react";
-import type { Overlay } from "../ui/styles";
+import type { CSSProperties, FC, PropsWithChildren } from "react";
 
 export interface IOverlayProps extends PropsWithChildren {
+  className?: string;
   isVisible?: boolean;
   background?: CSSProperties["background"] | null;
   opacity?: CSSProperties["opacity"] | null;
   backdropFilter?: CSSProperties["backdropFilter"] | null;
-  onClick?: (e: MouseEvent<HTMLDivElement>) => void;
+  closeButton?: { label: string; onClick: () => void };
 }
 
 export interface IStyledOverlayProps {
-  $isVisible?: IOverlayProps["isVisible"];
-  $background?: IOverlayProps["background"];
-  $opacity?: IOverlayProps["opacity"];
-  $backdropFilter?: IOverlayProps["backdropFilter"];
+  isVisible?: IOverlayProps["isVisible"];
+  background?: IOverlayProps["background"];
+  opacity?: IOverlayProps["opacity"];
+  backdropFilter?: IOverlayProps["backdropFilter"];
 }
 
-export interface IOverlay extends FC<IOverlayProps> {
-  Overlay: typeof Overlay;
-}
+export type TOverlay = FC<IOverlayProps>;

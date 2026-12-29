@@ -3,6 +3,7 @@ import { Stack } from "@bedrock-layout/primitives";
 import IconChevronDown from "@shared/assets/images/icons/icon-chevron-down.svg?react";
 import { LANGUAGES } from "@shared/config/constants";
 import type { TLanguage } from "@shared/types";
+import { Btn } from "@shared/ui/btn";
 import { Title } from "@shared/ui/title";
 import type { FC } from "react";
 import { useId, useState } from "react";
@@ -42,10 +43,12 @@ export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
 
   return (
     <>
-      <S.LanguageToggler
+      <Btn
+        css={S.getLanguageTogglerStyles({ isTooltipOpen })}
         variant={variant}
         text={
           <Title
+            css={{ color: "inherit", transition: "inherit" }}
             as={"p"}
             variantLevel={5}
             marginBlock={0}
@@ -58,7 +61,6 @@ export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
         iconSize={16}
         iconPosition={"right"}
         data-tooltip-id={tooltipId}
-        $isTooltipOpen={isTooltipOpen}
         aria-label={t(($) => $.languageToggler.currentLanguage, { language: LANGUAGE_LABELS[language] })}
       />
       <Tooltip
@@ -83,7 +85,8 @@ export const LanguageToggler: FC<ILanguageTogglerProps> = (props) => {
       >
         <Stack gap={"size7"}>
           {LANGUAGES.map((mode) => (
-            <S.LanguageToggler
+            <Btn
+              css={S.getLanguageTogglerStyles({})}
               key={mode}
               variant={"blank"}
               isInline={true}

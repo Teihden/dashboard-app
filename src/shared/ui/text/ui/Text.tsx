@@ -1,4 +1,4 @@
-import type { IText } from "../config";
+import type { TText } from "../config";
 import * as S from "./styles";
 
 /**
@@ -14,21 +14,20 @@ import * as S from "./styles";
  * @param props.rest - Additional props forwarded to the root element.
  * @returns Text component.
  */
-export const Text: IText = (props) => {
-  const { className, as = "p", variant = "md", align = "left", marginBlock = null, children = null, ...rest } = props;
+export const Text: TText = (props) => {
+  const { className, as: Tag = "p", variant = "md", align = "left", marginBlock = null, children = null, ...rest } = props;
 
   return (
-    <S.Text
+    <Tag
+      css={S.getTextStyles({
+        variant,
+        align,
+        marginBlock,
+      })}
       className={className}
-      as={as}
-      $variant={variant}
-      $align={align}
-      $marginBlock={marginBlock}
       {...rest}
     >
       {children}
-    </S.Text>
+    </Tag>
   );
 };
-
-Text.Text = S.Text;

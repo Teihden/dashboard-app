@@ -1,38 +1,40 @@
-import { Btn as ComponentBtn } from "@shared/ui/btn";
-import styled from "styled-components";
-import type { IStyledBtn, IStyledContentWrapper, IStyledHeader } from "../config";
+import type { CSSObject, Theme } from "@emotion/react";
+import type { IStyledBtn, IStyledContentWrapper } from "../config";
 
-export const Accordion = styled.div`
-  display: flex;
-  flex-flow: column nowrap;
-  padding: 0;
-  border-radius: ${({ theme }) => theme.default.borderRadius};
-`;
+export const getAccordionStyles = (theme: Theme): CSSObject => ({
+  display: "flex",
+  flexFlow: "column nowrap",
+  padding: 0,
+  borderRadius: theme.default.borderRadius,
+});
 
-export const Btn = styled(ComponentBtn)<IStyledBtn>`
-  pointer-events: ${({ $isBtnActive }) => ($isBtnActive ? "unset" : "none")};
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["100"] : theme.palette.white["100"])};
+export const getBtnStyles =
+  ({ isOpen = false, isBtnActive = false }: IStyledBtn) =>
+  (theme: Theme): CSSObject => ({
+    pointerEvents: isBtnActive ? "unset" : "none",
+    display: "flex",
+    justifyContent: "space-between",
+    width: "100%",
+    color: theme.mode === "light" ? theme.palette.dark["100"] : theme.palette.white["100"],
+    svg: {
+      transform: isOpen ? "rotate(90deg)" : "rotate(0deg)",
+      display: isBtnActive ? "block" : "none",
+      color: theme.mode === "light" ? theme.palette.dark["50"] : theme.palette.white["50"],
+    },
+  });
 
-  svg {
-    transform: ${({ $isOpen }) => ($isOpen ? "rotate(90deg)" : "rotate(0deg)")};
-    display: ${({ $isBtnActive }) => ($isBtnActive ? "block" : "none")};
-    color: ${({ theme }) => (theme.mode === "light" ? theme.palette.dark["50"] : theme.palette.white["50"])};
-  }
-`;
+export const headerStyles: CSSObject = {
+  display: "block",
+  padding: 0,
+};
 
-export const Header = styled.div<IStyledHeader>`
-  display: block;
-  padding: 0;
-`;
+export const getContentWrapperStyles =
+  ({ isVisible = false }: IStyledContentWrapper) =>
+  (theme: Theme): CSSObject => ({
+    overflow: isVisible ? "visible" : "hidden",
+    transition: `height ${theme.default.transitionDuration} linear`,
+  });
 
-export const ContentWrapper = styled.div<IStyledContentWrapper>`
-  overflow: ${({ $isVisible }) => ($isVisible ? "visible" : "hidden")};
-  transition: height ${({ theme }) => theme.default.transitionDuration} linear;
-`;
-
-export const Content = styled.div`
-  margin-block: 2.5rem 0;
-`;
+export const contentStyles: CSSObject = {
+  marginBlock: "2.5rem 0",
+};

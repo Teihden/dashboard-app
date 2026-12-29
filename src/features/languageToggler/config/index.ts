@@ -6,7 +6,7 @@ export interface ILanguageTogglerProps {
 }
 
 export interface IStyledBtn {
-  $isTooltipOpen?: boolean;
+  isTooltipOpen?: boolean;
 }
 
 export const LANGUAGE_LABELS: Record<TLanguage, string> = {

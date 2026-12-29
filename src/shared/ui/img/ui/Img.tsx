@@ -1,7 +1,7 @@
 import imgStub2 from "@shared/assets/images/stubs/placeholder-2.png";
 import { loadImage } from "@shared/utils";
 import { useEffect, useState } from "react";
-import type { IImg } from "../config";
+import type { TImg } from "../config";
 import { EMPTY_SOURCES } from "../config";
 import * as S from "./styles";
 
@@ -16,7 +16,7 @@ import * as S from "./styles";
  * @param props.rest - Additional props forwarded to the image element.
  * @returns Image component.
  */
-export const Img: IImg = (props) => {
+export const Img: TImg = (props) => {
   const { src = "", sources = EMPTY_SOURCES, placeholder = imgStub2, alt = "Image", ...rest } = props;
   const [currentSrc, setCurrentSrc] = useState<null | string>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -52,13 +52,13 @@ export const Img: IImg = (props) => {
   }, [src, sources, placeholder]);
 
   const imgEl = (
-    <S.Img
-      src={currentSrc}
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: Image error handling loads a fallback, not an interactive control.
+    <img
+      css={S.getImgStyles({ isLoaded, isPlaceholder: currentSrc === placeholder })}
+      src={currentSrc ?? undefined}
       loading={"lazy"}
       decoding={"async"}
       alt={currentSrc ? alt : ""}
-      $isLoaded={isLoaded}
-      $isPlaceholder={currentSrc === placeholder}
       onError={() => {
         setCurrentSrc(placeholder);
       }}
@@ -67,7 +67,7 @@ export const Img: IImg = (props) => {
   );
 
   return sources.length > 0 ? (
-    <S.Picture>
+    <picture css={S.pictureStyles}>
       {sources.map(({ srcset, media, type }) => (
         <source
           key={srcset}
@@ -77,11 +77,8 @@ export const Img: IImg = (props) => {
         />
       ))}
       {imgEl}
-    </S.Picture>
+    </picture>
   ) : (
     imgEl
   );
 };
-
-Img.Img = S.Img;
-Img.Picture = S.Picture;

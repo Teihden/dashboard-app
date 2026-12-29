@@ -1,4 +1,5 @@
 import { useAppStore } from "@app/store/useAppStore";
+import { Btn } from "@shared/ui/btn";
 import type { FC } from "react";
 import { createElement, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -46,7 +47,8 @@ export const ThemeToggler: FC<IThemeTogglerProps> = (props) => {
   };
 
   return (
-    <S.ThemeToggler
+    <Btn
+      css={S.themeTogglerStyles}
       variant={variant}
       onClick={() => {
         handleClick();

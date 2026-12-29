@@ -1,8 +1,9 @@
 import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
+import { Btn } from "@shared/ui/btn";
 import { Title } from "@shared/ui/title";
 import type { TransitionEvent } from "react";
 import { useEffect, useRef, useState } from "react";
-import type { IAccordion } from "../config";
+import type { TAccordion } from "../config";
 import * as S from "./styles";
 
 /**
@@ -18,7 +19,7 @@ import * as S from "./styles";
  * @param props.rest - Additional props passed to the root element.
  * @returns Accordion component markup.
  */
-export const Accordion: IAccordion = (props) => {
+export const Accordion: TAccordion = (props) => {
   const { btnProps = {}, titleProps = {}, isControlledOpen = false, isActive = true, title = "AccordionHeader", children = null, ...rest } = props;
   const [previousControlledOpen, setPreviousControlledOpen] = useState(isControlledOpen);
   const [isOpen, setIsOpen] = useState(isControlledOpen);
@@ -77,18 +78,20 @@ export const Accordion: IAccordion = (props) => {
   }, [height, isOpen]);
 
   return (
-    <S.Accordion {...rest}>
-      <S.Header $isOpen={isOpen}>
-        <S.Btn
+    <div
+      css={S.getAccordionStyles}
+      {...rest}
+    >
+      <div css={S.headerStyles}>
+        <Btn
+          css={S.getBtnStyles({ isOpen, isBtnActive: isActive })}
           variant={"blank"}
-          $isOpen={isOpen}
-          $isBtnActive={isActive}
           icon={<IconChevronRight />}
           iconPosition={"right"}
           text={
             <Title
+              css={{ color: "inherit", transition: "inherit" }}
               as={"p"}
-              variantLevel={5}
               marginBlock={"0"}
               {...titleProps}
             >
@@ -99,21 +102,15 @@ export const Accordion: IAccordion = (props) => {
           isInline={true}
           {...btnProps}
         />
-      </S.Header>
-      <S.ContentWrapper
+      </div>
+      <div
+        css={S.getContentWrapperStyles({ isVisible })}
         ref={contentWrapperRef}
         style={{ height }}
         onTransitionEnd={handleTransitionEnd}
-        $isVisible={isVisible}
       >
-        <S.Content>{children}</S.Content>
-      </S.ContentWrapper>
-    </S.Accordion>
+        <div css={S.contentStyles}>{children}</div>
+      </div>
+    </div>
   );
 };
-
-Accordion.Accordion = S.Accordion;
-Accordion.Header = S.Header;
-Accordion.ContentWrapper = S.ContentWrapper;
-Accordion.Content = S.Content;
-Accordion.Btn = S.Btn;

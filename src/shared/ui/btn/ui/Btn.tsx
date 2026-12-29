@@ -1,4 +1,4 @@
-import type { IBtn } from "@shared/ui/btn/config";
+import type { TAnchorProps, TBtn, TButtonProps } from "@shared/ui/btn/config";
 import * as S from "./styles";
 
 /**
@@ -27,8 +27,9 @@ import * as S from "./styles";
  * @param props.style - Inline styles passed to the root element.
  * @returns Button component.
  */
-export const Btn: IBtn = (props) => {
+export const Btn: TBtn = (props) => {
   const {
+    as: Component = null,
     variant = "primary",
     size = "sm",
     icon = null,
@@ -49,57 +50,53 @@ export const Btn: IBtn = (props) => {
     children
   ) : (
     <>
-      {icon && iconPosition === "left" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+      {icon && iconPosition === "left" && <span css={S.getIconStyles({ fontSize: iconSize })}>{icon}</span>}
       {text}
-      {icon && iconPosition === "right" && <S.Icon $fontSize={iconSize}>{icon}</S.Icon>}
+      {icon && iconPosition === "right" && <span css={S.getIconStyles({ fontSize: iconSize })}>{icon}</span>}
     </>
   );
-  const visualProps = {
-    $variant: variant,
-    $size: size,
-    $isHover: isHover,
-    $isActive: isActive,
-    $isDisabled: isDisabled,
-    $isRound: isRound,
-    $isSquare: isSquare,
-    $isInline: isInline,
-  };
+  const btnStyles = S.getBtnStyles({
+    variant,
+    size,
+    isHover,
+    isActive,
+    isDisabled,
+    isRound,
+    isSquare,
+    isInline,
+  });
 
-  if ("to" in elementProps && elementProps.as) {
+  if ("to" in elementProps || "href" in elementProps) {
+    const { to, ...anchorProps } = elementProps as Omit<TAnchorProps, "as">;
+    if (Component && to !== undefined) {
+      return (
+        <Component
+          css={btnStyles}
+          {...anchorProps}
+          to={to}
+        >
+          {content}
+        </Component>
+      );
+    }
     return (
-      <S.Btn
-        {...elementProps}
-        {...visualProps}
-        as={elementProps.as}
-        to={elementProps.to}
+      <a
+        css={btnStyles}
+        {...anchorProps}
       >
         {content}
-      </S.Btn>
-    );
-  }
-  if ("href" in elementProps || "to" in elementProps) {
-    return (
-      <S.Btn
-        {...elementProps}
-        {...visualProps}
-        as={"a"}
-      >
-        {content}
-      </S.Btn>
+      </a>
     );
   }
 
+  const { disabled, ...buttonProps } = elementProps as Omit<TButtonProps, "as">;
   return (
-    <S.Btn
-      {...elementProps}
-      {...visualProps}
-      as={"button"}
-      disabled={isDisabled || (elementProps.disabled ?? false)}
+    <button
+      css={btnStyles}
+      {...buttonProps}
+      disabled={isDisabled || (disabled ?? false)}
     >
       {content}
-    </S.Btn>
+    </button>
   );
 };
-
-Btn.Btn = S.Btn;
-Btn.Icon = S.Icon;

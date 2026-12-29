@@ -27,11 +27,13 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
   const tooltipId = useId();
 
   return (
-    <S.HeaderNav>
-      <S.NavBtn
+    <div css={S.headerNavStyles}>
+      <Btn
+        css={S.getNavBtnStyles({ isTooltipOpen })}
         variant={"blank"}
         text={
           <Title
+            css={{ color: "inherit", transition: "inherit" }}
             as={"p"}
             variantLevel={5}
             marginBlock={0}
@@ -44,7 +46,6 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
         iconSize={16}
         iconPosition={"right"}
         data-tooltip-id={tooltipId}
-        $isTooltipOpen={isTooltipOpen}
       />
       <Tooltip
         id={tooltipId}
@@ -70,6 +71,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
               variant={"blank"}
               text={
                 <Title
+                  css={{ color: "inherit", transition: "inherit" }}
                   as={"p"}
                   variantLevel={6}
                   marginBlock={0}
@@ -88,6 +90,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
         variant={"blank"}
         text={
           <Title
+            css={{ color: "inherit", transition: "inherit" }}
             as={"p"}
             variantLevel={5}
             marginBlock={0}
@@ -102,6 +105,7 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
         variant={"blank"}
         text={
           <Title
+            css={{ color: "inherit", transition: "inherit" }}
             as={"p"}
             variantLevel={5}
             marginBlock={0}
@@ -111,6 +115,6 @@ export const HeaderNav: FC<IHeaderNavProps> = (props) => {
         }
         isInline={true}
       />
-    </S.HeaderNav>
+    </div>
   );
 };

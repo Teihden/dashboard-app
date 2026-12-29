@@ -1,5 +1,5 @@
 import { Container } from "@shared/ui/container";
-import type { ISection } from "../config";
+import type { TSection } from "../config";
 import * as S from "./styles";
 
 /**
@@ -9,6 +9,7 @@ import * as S from "./styles";
  * @param props.className - Optional custom class name for the root section.
  * @param props.as - HTML element used for rendering. Defaults to section.
  * @param props.headerSlot - Content rendered inside the section header.
+ * @param props.headerCss - Optional Emotion styles for the header slot wrapper.
  * @param props.headerTag - HTML tag used for the header wrapper.
  * @param props.footerSlot - Content rendered inside the section footer.
  * @param props.footerTag - HTML tag used for the footer wrapper.
@@ -16,38 +17,33 @@ import * as S from "./styles";
  * @param props.children - Main section content.
  * @returns Section component.
  */
-export const Section: ISection = (props) => {
+export const Section: TSection = (props) => {
   const {
     className,
-    as = "section",
+    as: Tag = "section",
     headerSlot = null,
-    headerTag = "header",
+    headerCss = null,
+    headerTag: HeaderTag = "header",
     footerSlot = null,
-    footerTag = "footer",
+    footerTag: FooterTag = "footer",
     children = null,
     withContainer = true,
   } = props;
 
   const content = (
     <>
-      {headerSlot && <S.Header as={headerTag}>{headerSlot}</S.Header>}
-      {children && <S.Content>{children}</S.Content>}
-      {footerSlot && <S.Footer as={footerTag}>{footerSlot}</S.Footer>}
+      {headerSlot && <HeaderTag css={[S.getHeaderStyles, headerCss]}>{headerSlot}</HeaderTag>}
+      {children && <div css={S.getContentStyles}>{children}</div>}
+      {footerSlot && <FooterTag css={S.footerStyles}>{footerSlot}</FooterTag>}
     </>
   );
 
   return (
-    <S.Section
-      as={as}
+    <Tag
+      css={S.getSectionStyles}
       className={className}
     >
       {withContainer ? <Container>{content}</Container> : content}
-    </S.Section>
+    </Tag>
   );
 };
-
-Section.Section = S.Section;
-Section.Container = Container.Container;
-Section.Header = S.Header;
-Section.Content = S.Content;
-Section.Footer = S.Footer;

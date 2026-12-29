@@ -1,6 +1,7 @@
 import IconChevronLeft from "@shared/assets/images/icons/icon-chevron-left.svg?react";
 import IconChevronRight from "@shared/assets/images/icons/icon-chevron-right.svg?react";
 import { STATE_CLASSES } from "@shared/config/constants";
+import { Btn } from "@shared/ui/btn";
 import clsx from "clsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,15 +11,10 @@ import { Autoplay, EffectCoverflow, EffectFade, Keyboard, Mousewheel, Navigation
 import type { SwiperRef } from "swiper/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperOptions } from "swiper/types";
-import type { ISlider } from "../config";
+import type { TSlider, TSwiperRuntime } from "../config";
 import { cfgs } from "../config";
 import { isUseNavigation, isUsePagination, isUseThumbs, updatePaginationButtonState } from "../lib";
 import * as S from "./styles";
-
-// Swiper exposes these properties as required in its types, but only installs
-// optional modules when selected and deletes instance properties on destroy.
-type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "el"> &
-  Partial<Pick<TSwiper, "autoplay" | "navigation" | "pagination" | "el">>;
 
 /**
  * Renders a Swiper-based slider with optional navigation, pagination, and thumbs.
@@ -31,7 +27,7 @@ type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "
  * @param props.thumbsSlides - Thumbnail slider slides.
  * @returns Slider component markup.
  */
-export const Slider: ISlider = (props) => {
+export const Slider: TSlider = (props) => {
   const {
     className,
     swiperCfg = {},
@@ -41,11 +37,11 @@ export const Slider: ISlider = (props) => {
     isLazyLoadingSlide = true,
     isLazyLoadingThumbSlide = true,
   } = props;
-  const { t } = useTranslation(["shared"]);
+  const { t } = useTranslation([ "shared" ]);
   const componentRef = useRef<HTMLDivElement | null>(null);
   const swiperRef = useRef<SwiperRef | null>(null);
   const thumbsSwiperRef = useRef<SwiperRef | null>(null);
-  const [thumbsSwiper, setThumbsSwiper] = useState<TSwiper | null>(null);
+  const [ thumbsSwiper, setThumbsSwiper ] = useState<TSwiper | null>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
   const navigationPrevRef = useRef<HTMLButtonElement>(null);
   const navigationNextRef = useRef<HTMLButtonElement>(null);
@@ -63,7 +59,7 @@ export const Slider: ISlider = (props) => {
       const label = t(($) => $.slider.goToSlide, { slide: index + 1 });
       return `<button class="${className}" type="button" title="${label}" aria-label="${label}"></button>`;
     },
-    [t],
+    [ t ],
   );
 
   const swiperConfig = {
@@ -78,47 +74,47 @@ export const Slider: ISlider = (props) => {
 
   const paginationCfg = isUsePagination(swiperConfig.pagination)
     ? ({
-        ...swiperConfig.pagination,
-        el: paginationRef.current,
-        clickable: true,
-        bulletElement: "button",
-        type: "bullets",
-        renderBullet,
-      } satisfies SwiperOptions["pagination"])
+      ...swiperConfig.pagination,
+      el: paginationRef.current,
+      clickable: true,
+      bulletElement: "button",
+      type: "bullets",
+      renderBullet,
+    } satisfies SwiperOptions["pagination"])
     : false;
 
   const navigationCfg = isUseNavigation(swiperConfig.navigation)
     ? {
-        ...swiperConfig.navigation,
-        prevEl: navigationPrevRef.current,
-        nextEl: navigationNextRef.current,
-        enabled: true,
-      }
+      ...swiperConfig.navigation,
+      prevEl: navigationPrevRef.current,
+      nextEl: navigationNextRef.current,
+      enabled: true,
+    }
     : false;
 
   const thumbsCfg = isUseThumbs(thumbsSlides)
     ? {
-        ...swiperConfig.thumbs,
-        swiper: thumbsSwiper,
-      }
+      ...swiperConfig.thumbs,
+      swiper: thumbsSwiper,
+    }
     : {};
 
   const swiperModules = [
     Mousewheel,
     Keyboard,
-    ...(paginationCfg ? [Pagination] : []),
-    ...(navigationCfg ? [Navigation] : []),
-    ...(isUseThumbs(thumbsSlides) ? [Thumbs] : []),
-    ...(swiperConfig.effect === "fade" ? [EffectFade] : []),
-    ...(swiperConfig.effect === "coverflow" ? [EffectCoverflow] : []),
-    ...(swiperConfig.autoplay && isPlainObject(swiperConfig.autoplay) && !isEmpty(swiperConfig.autoplay) ? [Autoplay] : []),
+    ...(paginationCfg ? [ Pagination ] : []),
+    ...(navigationCfg ? [ Navigation ] : []),
+    ...(isUseThumbs(thumbsSlides) ? [ Thumbs ] : []),
+    ...(swiperConfig.effect === "fade" ? [ EffectFade ] : []),
+    ...(swiperConfig.effect === "coverflow" ? [ EffectCoverflow ] : []),
+    ...(swiperConfig.autoplay && isPlainObject(swiperConfig.autoplay) && !isEmpty(swiperConfig.autoplay) ? [ Autoplay ] : []),
   ];
 
-  const thumbsSwiperModules = [Mousewheel, ...(isUseThumbs(thumbsSlides) ? [Thumbs] : [])];
+  const thumbsSwiperModules = [ Mousewheel, ...(isUseThumbs(thumbsSlides) ? [ Thumbs ] : []) ];
 
   const handleAutoplay = funnel(
-    (data: [TSwiper, number, number]) => {
-      const [, , progress] = data;
+    (data: [ TSwiper, number, number ]) => {
+      const [ , , progress ] = data;
       const el = componentRef.current ?? null;
 
       if (el && el instanceof HTMLElement) {
@@ -126,7 +122,7 @@ export const Slider: ISlider = (props) => {
       }
     },
     {
-      reducer: (_, ...args: [TSwiper, number, number]) => args,
+      reducer: (_, ...args: [ TSwiper, number, number ]) => args,
       minGapMs: 150,
       triggerAt: "start",
     },
@@ -134,10 +130,13 @@ export const Slider: ISlider = (props) => {
 
   /* Restarts slider autoplay after a resize when hover has interrupted it. */
   const handleResize = funnel(
-    (data: [TSwiperRuntime]) => {
-      const [swiper] = data;
+    (data: [ TSwiperRuntime ]) => {
+      const [ swiper ] = data;
 
-      const { el, autoplay } = swiper;
+      const {
+        el,
+        autoplay,
+      } = swiper;
       if (el?.matches(":hover") && autoplay?.running) {
         autoplay.stop();
 
@@ -159,7 +158,7 @@ export const Slider: ISlider = (props) => {
       }
     },
     {
-      reducer: (_, ...args: [TSwiperRuntime]) => args,
+      reducer: (_, ...args: [ TSwiperRuntime ]) => args,
       minGapMs: 300,
       triggerAt: "start",
     },
@@ -185,17 +184,18 @@ export const Slider: ISlider = (props) => {
       swiper.params.navigation.nextEl = navigationNextRef.current;
       swiper.navigation?.init();
     }
-  }, [renderBullet]);
+  }, [ renderBullet ]);
 
   return (
-    <S.Slider
+    <div
+      css={S.getSliderStyles}
       ref={componentRef}
       className={className}
     >
       {/* Main Swiper */}
       <Swiper
         ref={swiperRef}
-        className={clsx(S.Container.styledComponentId, { "is-main": isUseThumbs(thumbsSlides) })}
+        className={clsx({ "is-main": isUseThumbs(thumbsSlides) })}
         {...swiperConfig}
         modules={swiperModules}
         pagination={paginationCfg}
@@ -219,13 +219,19 @@ export const Slider: ISlider = (props) => {
           handleResize.call(swiper);
         }}
       >
-        {slides?.map(({ id, content }) => {
+        {/* Swiper identifies direct SwiperSlide children by React type; keep their styles on the scoped parent. */}
+        {slides?.map(({
+          id,
+          content,
+        }) => {
           return (
-            <SwiperSlide
-              key={id}
-              className={clsx(S.Slide.styledComponentId)}
-            >
-              <S.SlideWrapper>{content}</S.SlideWrapper>
+            <SwiperSlide key={id}>
+              <div
+                css={S.getSlideWrapperStyles}
+                className={"slider-slide-wrapper"}
+              >
+                {content}
+              </div>
               {isLazyLoadingSlide && <div className={"swiper-lazy-preloader"} />}
             </SwiperSlide>
           );
@@ -235,7 +241,7 @@ export const Slider: ISlider = (props) => {
       {/* Thumbs Swiper */}
       {isUseThumbs(thumbsSlides) && (
         <Swiper
-          className={clsx(S.Container.styledComponentId, { "is-thumbs": isUseThumbs(thumbsSlides) })}
+          className={clsx({ "is-thumbs": isUseThumbs(thumbsSlides) })}
           ref={thumbsSwiperRef}
           {...thumbsSwiperConfig}
           modules={thumbsSwiperModules}
@@ -243,13 +249,18 @@ export const Slider: ISlider = (props) => {
             setThumbsSwiper(swiper);
           }}
         >
-          {thumbsSlides.map(({ id, content }) => {
+          {thumbsSlides.map(({
+            id,
+            content,
+          }) => {
             return (
-              <SwiperSlide
-                key={id}
-                className={clsx(S.Slide.styledComponentId)}
-              >
-                <S.SlideWrapper>{content}</S.SlideWrapper>
+              <SwiperSlide key={id}>
+                <div
+                  css={S.getSlideWrapperStyles}
+                  className={"slider-slide-wrapper"}
+                >
+                  {content}
+                </div>
                 {isLazyLoadingThumbSlide && <div className={"swiper-lazy-preloader"} />}
               </SwiperSlide>
             );
@@ -257,12 +268,18 @@ export const Slider: ISlider = (props) => {
         </Swiper>
       )}
 
-      {paginationCfg && <S.Pagination ref={paginationRef} />}
+      {paginationCfg && (
+        <div
+          css={S.paginationStyles}
+          ref={paginationRef}
+        />
+      )}
 
       {navigationCfg && (
-        <S.Navigation>
-          <S.NavigationItem>
-            <S.NavigationBtn
+        <ul css={S.navigationStyles}>
+          <li css={S.navigationItemStyles}>
+            <Btn
+              css={S.navigationBtnStyles}
               ref={navigationPrevRef}
               variant={"secondary"}
               title={t(($) => $.slider.previousSlide)}
@@ -271,9 +288,10 @@ export const Slider: ISlider = (props) => {
               iconSize={24}
               isSquare={true}
             />
-          </S.NavigationItem>
-          <S.NavigationItem>
-            <S.NavigationBtn
+          </li>
+          <li css={S.navigationItemStyles}>
+            <Btn
+              css={S.navigationBtnStyles}
               ref={navigationNextRef}
               variant={"secondary"}
               title={t(($) => $.slider.nextSlide)}
@@ -282,18 +300,9 @@ export const Slider: ISlider = (props) => {
               iconSize={24}
               isSquare={true}
             />
-          </S.NavigationItem>
-        </S.Navigation>
+          </li>
+        </ul>
       )}
-    </S.Slider>
+    </div>
   );
 };
-
-Slider.Slider = S.Slider;
-Slider.Container = S.Container;
-Slider.Slide = S.Slide;
-Slider.SlideWrapper = S.SlideWrapper;
-Slider.Navigation = S.Navigation;
-Slider.NavigationItem = S.NavigationItem;
-Slider.NavigationBtn = S.NavigationBtn;
-Slider.Pagination = S.Pagination;

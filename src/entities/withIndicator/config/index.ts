@@ -1,14 +1,12 @@
 import type { FC, PropsWithChildren } from "react";
-import type { WithIndicator } from "../ui/styles";
 
 export interface IWithIndicatorProps extends PropsWithChildren {
+  className?: string;
   variant?: "primary" | "secondary" | "tertiary";
 }
 
 export interface IStyledWithIndicatorProps {
-  $variant?: IWithIndicatorProps["variant"];
+  variant?: IWithIndicatorProps["variant"];
 }
 
-export interface IWithIndicator extends FC<IWithIndicatorProps> {
-  WithIndicator: typeof WithIndicator;
-}
+export type TWithIndicator = FC<IWithIndicatorProps>;

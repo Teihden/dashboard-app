@@ -1,4 +1,3 @@
-import type { CSSProp } from "styled-components";
 import { defaultStyles, defaultStylesDark } from "./defaultStyles";
 import { breakpoints as bp } from "./media";
 import { palette } from "./palette";
@@ -34,15 +33,9 @@ import {
 type TThemeTokens = typeof themeTokens;
 export type TThemeType = typeof defaultTheme;
 
-declare module "styled-components" {
-  export interface DefaultTheme extends TThemeTokens {
+declare module "@emotion/react" {
+  export interface Theme extends TThemeTokens {
     mode: TThemeType["mode"];
-  }
-}
-
-declare module "react" {
-  interface Attributes {
-    css?: CSSProp;
   }
 }
 

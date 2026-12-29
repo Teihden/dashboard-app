@@ -1,4 +1,4 @@
-import type { IContainer } from "../config";
+import type { TContainer } from "../config";
 import * as S from "./styles";
 
 /**
@@ -8,10 +8,15 @@ import * as S from "./styles";
  * @param props.children - Content rendered inside the container.
  * @returns Container component.
  */
-export const Container: IContainer = (props) => {
-  const { children = null } = props;
+export const Container: TContainer = (props) => {
+  const { children = null, className } = props;
 
-  return <S.Container>{children}</S.Container>;
+  return (
+    <div
+      css={S.getContainerStyles}
+      className={className}
+    >
+      {children}
+    </div>
+  );
 };
-
-Container.Container = S.Container;

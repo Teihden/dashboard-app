@@ -1,2 +1,2 @@
-export type { IVideo, IVideoProps } from "./config";
+export type { IVideoProps, TVideo } from "./config";
 export { Video } from "./ui/Video";

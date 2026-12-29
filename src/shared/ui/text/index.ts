@@ -1,2 +1,2 @@
-export type { IStyledTextProps, IText, ITextProps } from "./config";
+export type { IStyledTextProps, ITextProps, TText } from "./config";
 export { Text } from "./ui/Text";

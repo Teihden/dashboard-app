@@ -1,4 +1,4 @@
-import type { IOverlay } from "@shared/ui/overlay/config";
+import type { TOverlay } from "@shared/ui/overlay/config";
 import * as S from "./styles";
 
 /**
@@ -9,24 +9,27 @@ import * as S from "./styles";
  * @param props.background - Optional overlay background value.
  * @param props.opacity - Optional overlay opacity.
  * @param props.backdropFilter - Optional backdrop filter value.
- * @param props.onClick - Click handler for the overlay.
+ * @param props.closeButton - Optional accessible backdrop dismissal.
  * @returns Overlay component.
  */
-export const Overlay: IOverlay = (props) => {
-  const { isVisible = true, background = null, opacity = null, backdropFilter = null, onClick, children = null, ...rest } = props;
+export const Overlay: TOverlay = (props) => {
+  const { isVisible = true, background = null, opacity = null, backdropFilter = null, closeButton = null, children = null, ...rest } = props;
 
   return (
-    <S.Overlay
-      $isVisible={isVisible}
-      $background={background}
-      $opacity={opacity}
-      $backdropFilter={backdropFilter}
-      onClick={onClick}
+    <div
+      css={S.getOverlayStyles({ isVisible, background, opacity, backdropFilter })}
       {...rest}
     >
+      {closeButton && (
+        <button
+          css={S.getCloseButtonStyles}
+          type={"button"}
+          aria-label={closeButton.label}
+          disabled={!isVisible}
+          onClick={closeButton.onClick}
+        />
+      )}
       {children}
-    </S.Overlay>
+    </div>
   );
 };
-
-Overlay.Overlay = S.Overlay;

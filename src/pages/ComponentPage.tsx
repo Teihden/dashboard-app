@@ -79,10 +79,7 @@ export const ComponentPage: FC = () => {
                   type: "image/jpeg",
                 },
               ]}
-              css={`
-                height: auto;
-                aspect-ratio: 1.9;
-              `}
+              css={{ height: "auto", aspectRatio: 1.9 }}
             />
           </Stack>
         </Stack>
@@ -108,9 +105,7 @@ export const ComponentPage: FC = () => {
               type: "video/mp4",
             },
           ]}
-          css={`
-            aspect-ratio: 1.9;
-          `}
+          css={{ aspectRatio: 1.9 }}
         />
       </Section>
 
@@ -133,7 +128,7 @@ export const ComponentPage: FC = () => {
             >
               {t(($) => $.components.closed)}
             </Title>
-            <Accordion>
+            <Accordion titleProps={{ variantLevel: 5 }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas
               purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In egestas erat imperdiet sed
               euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id aliquet lectus proin. Sapien
@@ -152,7 +147,10 @@ export const ComponentPage: FC = () => {
             >
               {t(($) => $.components.opened)}
             </Title>
-            <Accordion isControlledOpen={true}>
+            <Accordion
+              titleProps={{ variantLevel: 5 }}
+              isControlledOpen={true}
+            >
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas
               purus viverra accumsan in nisl nisi. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. In egestas erat imperdiet sed
               euismod nisi porta lorem mollis. Morbi tristique senectus et netus. Mattis pellentesque id nibh tortor id aliquet lectus proin. Sapien
@@ -173,6 +171,7 @@ export const ComponentPage: FC = () => {
               {t(($) => $.components.openedAndInactive)}
             </Title>
             <Accordion
+              titleProps={{ variantLevel: 5 }}
               isControlledOpen={true}
               isActive={false}
             >
@@ -214,9 +213,7 @@ export const ComponentPage: FC = () => {
       >
         <UserCard
           {...userCardMock.componentPage}
-          css={`
-            max-width: 40rem;
-          `}
+          css={{ maxWidth: "40rem" }}
         />
       </Section>
     </>

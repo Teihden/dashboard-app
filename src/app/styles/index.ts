@@ -1,6 +1,6 @@
 export { defaultStyles, defaultStylesDark } from "./defaultStyles";
 export { fonts } from "./fonts";
-export { GlobalStyle } from "./global";
+export { getGlobalStyles } from "./global";
 export type { TMediaBreakpoints } from "./media";
 export { breakpoints as bp, COMMON_MEDIA_BREAKPOINTS, MEDIA_BREAKPOINTS } from "./media";
 export { palette } from "./palette";

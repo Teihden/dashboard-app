@@ -35,7 +35,7 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
   const canonicalUrl = `${PAGE_WRAPPER_SITE_URL}${location.pathname}`;
 
   return (
-    <S.Layout>
+    <div css={S.layoutStyles}>
       <Helmet
         defaultTitle={PAGE_WRAPPER_SITE_NAME}
         htmlAttributes={{ lang: language }}
@@ -100,17 +100,17 @@ export const PageWrapper: FC<IPageWrapperProps> = (props) => {
         />
       </Helmet>
       {header && (
-        <S.Header>
+        <div css={S.getHeaderStyles}>
           <Container>{header}</Container>
-        </S.Header>
+        </div>
       )}
-      <S.Main>
+      <main css={S.getMainStyles}>
         {isPageLoading ? (
           <Loader message={tCommon(($) => $.loading)} />
         ) : (
           <Suspense fallback={<Loader message={tCommon(($) => $.loading)} />}>{children ?? <Outlet />}</Suspense>
         )}
-      </S.Main>
-    </S.Layout>
+      </main>
+    </div>
   );
 };

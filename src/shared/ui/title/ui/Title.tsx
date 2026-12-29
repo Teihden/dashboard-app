@@ -1,5 +1,4 @@
-import type { JSX } from "react";
-import type { ITitle } from "../config";
+import type { TTitle } from "../config";
 import * as S from "./styles";
 
 /**
@@ -17,23 +16,16 @@ import * as S from "./styles";
  * @param props.rest - Additional props forwarded to the root element.
  * @returns Title component.
  */
-export const Title: ITitle = (props) => {
-  const { as = null, level = 1, variant = "title", variantLevel = 1, marginBlock = null, children, className, style, ...rest } = props;
-  const tag = `h${String(level)}` as keyof JSX.IntrinsicElements;
+export const Title: TTitle = (props) => {
+  const { as = null, level = 1, variant = "title", variantLevel = 1, marginBlock = null, children = null, ...rest } = props;
+  const Tag = as ?? (`h${level}` as const);
 
   return (
-    <S.Title
-      as={as ?? tag}
-      $variant={variant}
-      $variantLevel={variantLevel}
-      $marginBlock={marginBlock}
-      className={className}
-      {...(style ? { style } : {})}
+    <Tag
+      css={S.getTitleStyles({ variant, variantLevel, marginBlock })}
       {...rest}
     >
       {children}
-    </S.Title>
+    </Tag>
   );
 };
-
-Title.Title = S.Title;

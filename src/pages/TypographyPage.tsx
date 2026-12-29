@@ -1,4 +1,3 @@
-import { useAppStore } from "@app/store/useAppStore";
 import { Grid, InlineCluster, Stack } from "@bedrock-layout/primitives";
 import { WithIndicator } from "@entities/withIndicator";
 import IconUser from "@shared/assets/images/icons/icon-user.svg?react";
@@ -9,7 +8,6 @@ import { Text } from "@shared/ui/text";
 import { Title } from "@shared/ui/title";
 import type { FC } from "react";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "styled-components";
 
 /**
  * Displays the typography showcase page.
@@ -17,8 +15,6 @@ import { useTheme } from "styled-components";
  * @returns Typography page component.
  */
 export const TypographyPage: FC = () => {
-  const theme = useTheme();
-  const themeMode = useAppStore(({ themeMode }) => themeMode);
   const { t } = useTranslation(["pages"]);
 
   return (
@@ -986,11 +982,11 @@ export const TypographyPage: FC = () => {
 
           <Stack
             gap={"size8"}
-            style={{
-              background: themeMode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"],
+            css={(theme) => ({
+              background: theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"],
               padding: "2rem",
               borderRadius: theme.default.borderRadius,
-            }}
+            })}
           >
             <Title
               level={3}
@@ -1037,11 +1033,11 @@ export const TypographyPage: FC = () => {
 
           <Stack
             gap={"size8"}
-            style={{
-              background: themeMode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"],
+            css={(theme) => ({
+              background: theme.mode === "light" ? theme.palette.gray["100"] : theme.palette.washDark["100"],
               padding: "2rem",
               borderRadius: theme.default.borderRadius,
-            }}
+            })}
           >
             <Title
               level={3}

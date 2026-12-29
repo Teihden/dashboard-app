@@ -1,9 +1,9 @@
 export type {
-  IBtn,
   ICommonBtnProps,
   IStyledBtnProps,
   IStyledIconProps,
   TAnchorProps,
+  TBtn,
   TBtnProps,
   TButtonProps,
 } from "./config";

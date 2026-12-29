@@ -1,66 +1,83 @@
-import { Btn as ComponentBtn } from "@shared/ui/btn";
+import type { CSSObject, Theme } from "@emotion/react";
 import type { IStyledPlayBtn } from "@shared/ui/video/config";
-import styled, { css } from "styled-components";
 
-export const Video = styled.video`
-  user-select: none;
-  overflow: hidden;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: ${({ theme }) => theme.default.borderRadius};
-  object-fit: cover;
-  background: ${({ theme }) => (theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"])};
-  box-shadow: none;
-  transition: ${({ theme }) => theme.default.transitionDuration} ease;
-`;
+export const getVideoStyles = (theme: Theme): CSSObject => ({
+  userSelect: "none",
+  overflow: "hidden",
+  display: "block",
+  width: "100%",
+  height: "100%",
+  border: 0,
+  borderRadius: theme.default.borderRadius,
+  objectFit: "cover",
+  background: theme.mode === "light" ? theme.palette.darkGray["100"] : theme.palette.washDark["100"],
+  boxShadow: "none",
+  transition: `${theme.default.transitionDuration} ease`,
+});
 
-export const PlayBtn = styled(ComponentBtn)<IStyledPlayBtn>`
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 15rem;
-  height: 15rem;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  color: ${({ theme }) => theme.palette.primary["100"]};
-  background: ${({ theme }) => theme.palette.white["75"]};
+export const getPlayBtnStyles =
+  ({ isPlaying = false }: IStyledPlayBtn) =>
+  (theme: Theme): CSSObject => ({
+    pointerEvents: "none",
+    cursor: "pointer",
+    position: "absolute",
+    inset: "50% auto auto 50%",
+    transform: "translate(-50%, -50%)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "15rem",
+    height: "15rem",
+    padding: 0,
+    border: "none",
+    borderRadius: "50%",
+    color: theme.palette.primary["100"],
+    background: theme.palette.white["75"],
+    fontSize: 72,
+    transition: `${theme.default.transitionDuration} ease-in-out`,
+    [theme.bp.down("mobile")]: {
+      width: "9.25rem",
+      height: "9.25rem",
+      fontSize: 40,
+    },
+    ...(isPlaying && {
+      transform: "translate(-50%, -50%) scale(0.8)",
+      visibility: "hidden",
+      opacity: 0,
+    }),
+  });
 
-  ${({ theme }) => theme.bp.down("mobile")} {
-    width: 9.25rem;
-    height: 9.25rem;
-  }
+export const getVideoWrapperStyles = (theme: Theme): CSSObject => ({
+  cursor: "pointer",
+  position: "relative",
+  display: "block",
+  width: "100%",
+  height: "auto",
+  maxHeight: "100%",
+  "@media (hover: hover)": {
+    "&:hover": {
+      ".video-play-btn": {
+        color: theme.palette.primary["75"],
+        background: theme.palette.white["50"],
+      },
+    },
+  },
+});
 
-  ${({ $isPlaying }) => {
-    return (
-      $isPlaying
-      && css`
-        transform: translate(-50%, -50%) scale(0.8);
-        visibility: hidden;
-        opacity: 0;
-      `
-    );
-  }}
-`;
-
-export const VideoWrapper = styled.div`
-  cursor: pointer;
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 100%;
-
-  @media (hover: hover) {
-    &:hover {
-      ${PlayBtn} {
-        color: ${({ theme }) => theme.palette.primary["75"]};
-        background: ${({ theme }) => theme.palette.white["50"]};
-      }
-    }
-  }
-`;
+export const getPlaybackButtonStyles = (theme: Theme): CSSObject => ({
+  cursor: "pointer",
+  position: "absolute",
+  inset: 0,
+  width: "100%",
+  height: "100%",
+  padding: 0,
+  border: 0,
+  borderRadius: theme.default.borderRadius,
+  appearance: "none",
+  background: "transparent",
+  WebkitTapHighlightColor: "transparent",
+  "&:focus-visible": {
+    outline: theme.btn.outline,
+    outlineOffset: "0.25rem",
+  },
+});

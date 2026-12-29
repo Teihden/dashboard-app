@@ -1,4 +1,4 @@
-import type { ILoaderComponent } from "../config";
+import type { TLoaderComponent } from "../config";
 import * as S from "./styles";
 
 /**
@@ -10,26 +10,23 @@ import * as S from "./styles";
  * @param props.minHeight - Minimum height of the loader container.
  * @returns Loader component.
  */
-export const Loader: ILoaderComponent = ({ className, message = "", minHeight }) => {
+export const Loader: TLoaderComponent = ({ className, message = "", minHeight }) => {
   return (
-    <S.Loader
+    <div
+      css={S.getLoaderStyles({ minHeight })}
       className={className}
-      $minHeight={minHeight}
       role={"status"}
       aria-live={"polite"}
     >
-      <S.LoaderWrapper>
-        <S.LoaderSpinner aria-hidden={true}>
-          <S.LoaderSpinnerInner />
-        </S.LoaderSpinner>
-        {!!message && <S.LoaderMessage>{message}</S.LoaderMessage>}
-      </S.LoaderWrapper>
-    </S.Loader>
+      <div css={S.getLoaderWrapperStyles}>
+        <div
+          css={S.getLoaderSpinnerStyles}
+          aria-hidden={true}
+        >
+          <div css={S.getLoaderSpinnerInnerStyles} />
+        </div>
+        {!!message && <p css={S.loaderMessageStyles}>{message}</p>}
+      </div>
+    </div>
   );
 };
-
-Loader.Loader = S.Loader;
-Loader.LoaderWrapper = S.LoaderWrapper;
-Loader.LoaderSpinner = S.LoaderSpinner;
-Loader.LoaderSpinnerInner = S.LoaderSpinnerInner;
-Loader.LoaderMessage = S.LoaderMessage;

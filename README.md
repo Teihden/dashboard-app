@@ -10,7 +10,7 @@ A personal frontend project for building a modern administrative dashboard and p
 - Vite 8 with React Compiler and Lightning CSS.
 - React Router 8 for client-side navigation.
 - Redux Toolkit / RTK Query and Zustand for server and application state.
-- Styled-components, styled-breakpoints and reusable themed UI.
+- Emotion (Object Styles and the css prop), styled-breakpoints and reusable themed UI.
 - Formik and Yup for forms and validation.
 - i18next for English and Russian localization.
 - MSW for development API mocking.

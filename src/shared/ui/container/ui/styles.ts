@@ -1,16 +1,14 @@
-import styled from "styled-components";
+import type { CSSObject, Theme } from "@emotion/react";
 
-export const Container = styled.div`
-  width: 100%;
-  max-width: ${({ theme }) => theme.container.maxWidth};
-  margin: auto;
-  padding-inline: ${({ theme }) => theme.container.paddingInline.desktop};
-
-  ${({ theme }) => theme.bp.down("tablet")} {
-    padding-inline: ${({ theme }) => theme.container.paddingInline.tablet};
-  }
-
-  ${({ theme }) => theme.bp.down("mobile")} {
-    padding-inline: ${({ theme }) => theme.container.paddingInline.mobile};
-  }
-`;
+export const getContainerStyles = (theme: Theme): CSSObject => ({
+  width: "100%",
+  maxWidth: theme.container.maxWidth,
+  margin: "auto",
+  paddingInline: theme.container.paddingInline.desktop,
+  [theme.bp.down("tablet")]: {
+    paddingInline: theme.container.paddingInline.tablet,
+  },
+  [theme.bp.down("mobile")]: {
+    paddingInline: theme.container.paddingInline.mobile,
+  },
+});

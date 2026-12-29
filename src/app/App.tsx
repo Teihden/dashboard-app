@@ -1,6 +1,7 @@
 import { BrowserRouterProvider, ReduxProvider, StyleProvider } from "@app/providers";
 import { useAppStore } from "@app/store/useAppStore";
-import { GlobalStyle } from "@app/styles";
+import { getGlobalStyles } from "@app/styles";
+import { Global } from "@emotion/react";
 import { i18n } from "@shared/i18n/init";
 import type { TLanguage } from "@shared/types";
 import { setThemeChangeListener } from "@shared/utils";
@@ -28,7 +29,7 @@ export const App: FC = () => {
     <ReduxProvider>
       <StyleProvider>
         <HelmetProvider>
-          <GlobalStyle />
+          <Global styles={getGlobalStyles} />
           <BrowserRouterProvider />
         </HelmetProvider>
       </StyleProvider>

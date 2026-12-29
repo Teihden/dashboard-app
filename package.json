@@ -44,6 +44,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
+    "@emotion/babel-plugin": "^11.13.5",
     "@rolldown/plugin-babel": "^0.3.2",
     "@svgr/plugin-jsx": "^8.1.0",
     "@svgr/plugin-svgo": "^8.1.0",
@@ -54,7 +55,6 @@
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "^1.0.0",
-    "babel-plugin-styled-components": "^2.4.0",
     "browserslist": "^4.30.0",
     "browserslist-to-esbuild": "^2.1.1",
     "commitlint": "^21.3.0",
@@ -83,6 +83,7 @@
   "dependencies": {
     "@bedrock-layout/css": "^3.0.1",
     "@bedrock-layout/primitives": "^4.0.1",
+    "@emotion/react": "^11.14.0",
     "@ramonak/react-progress-bar": "^5.4.0",
     "@reduxjs/toolkit": "^2.17.0",
     "clsx": "^2.1.1",
@@ -105,7 +106,6 @@
     "react-tooltip": "^6.0.14",
     "remeda": "^2.62.4",
     "styled-breakpoints": "^15.0.4",
-    "styled-components": "^6.7.0",
     "swiper": "^14.5.0",
     "yup": "^1.7.1",
     "zustand": "^5.1.1"

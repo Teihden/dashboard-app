@@ -1,6 +1,6 @@
+import { useTheme } from "@emotion/react";
 import type { FC } from "react";
 import { Toaster } from "react-hot-toast";
-import { useTheme } from "styled-components";
 import type { IToastProps } from "../config";
 
 /**

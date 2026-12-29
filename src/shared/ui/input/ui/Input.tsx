@@ -1,4 +1,5 @@
-import type { IInput } from "../config";
+import type { TextareaHTMLAttributes } from "react";
+import type { TInput } from "../config";
 import * as S from "./styles";
 
 /**
@@ -16,7 +17,7 @@ import * as S from "./styles";
  * @param props.rest - Additional props forwarded to the root element.
  * @returns Input component.
  */
-export const Input: IInput = (props) => {
+export const Input: TInput = (props) => {
   const {
     as = "input",
     variant = "primary",
@@ -25,23 +26,25 @@ export const Input: IInput = (props) => {
     isFocus = false,
     isInvalid = false,
     disabled = false,
-    style,
     ...rest
   } = props;
 
+  const inputStyles = S.getInputStyles({ variant, componentSize, isHover, isFocus, isInvalid });
+
+  if (as === "textarea") {
+    return (
+      <textarea
+        css={inputStyles}
+        disabled={disabled}
+        {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+      />
+    );
+  }
   return (
-    <S.Input
-      as={as}
-      $variant={variant}
-      $componentSize={componentSize}
-      $isHover={isHover}
-      $isFocus={isFocus}
-      $isInvalid={isInvalid}
+    <input
+      css={inputStyles}
       disabled={disabled}
-      {...(style ? { style } : {})}
       {...rest}
     />
   );
 };
-
-Input.Input = S.Input;

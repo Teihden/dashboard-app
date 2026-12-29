@@ -88,20 +88,19 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
-      react(),
+      react({ jsxImportSource: "@emotion/react" }),
       babel({
         plugins: [
           ["babel-plugin-react-compiler", { target: "19" }],
           [
-            "babel-plugin-styled-components",
+            "@emotion/babel-plugin",
             {
-              displayName: isDev,
-              fileName: isDev,
-              meaninglessFileNames: ["index", "styles"],
-              minify: isProd,
-              pure: isProd,
-              ssr: false,
-              transpileTemplateLiterals: isProd,
+              sourceMap: true,
+              autoLabel: "dev-only",
+              labelFormat: "[dirname]-[local]",
+              // TODO: Enable after Emotion supports Babel 8 (removed NodePath.hoist()); static css() calls can also fail.
+              cssPropOptimization: false,
+              importMap: {},
             },
           ],
         ],

@@ -1,18 +1,33 @@
-import styled, { css } from "styled-components";
+import type { CSSObject, Theme } from "@emotion/react";
 import type { IStyledOverlayProps } from "../config";
 
-export const Overlay = styled.div<IStyledOverlayProps>`
-  ${({ $isVisible = true, $background = null, $opacity = null, $backdropFilter = null }) => css`
-    pointer-events: ${$isVisible ? "auto" : "none"};
-    position: fixed;
-    z-index: ${({ theme }) => theme.overlay.zIndex};
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: ${$isVisible ? ($opacity ?? 1) : 0};
-    background: ${({ theme }) => $background ?? theme.overlay.bg};
-    backdrop-filter: ${$backdropFilter ?? "none"};
-    transition: opacity ${({ theme }) => theme.default.transitionDuration} ease-in-out;
-  `}
-`;
+export const getOverlayStyles =
+  ({ isVisible = true, background = null, opacity = null, backdropFilter = null }: IStyledOverlayProps) =>
+  (theme: Theme): CSSObject => ({
+    pointerEvents: isVisible ? "auto" : "none",
+    position: "fixed",
+    zIndex: theme.overlay.zIndex,
+    inset: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    opacity: isVisible ? (opacity ?? 1) : 0,
+    background: background ?? theme.overlay.bg,
+    backdropFilter: backdropFilter ?? "none",
+    transition: `opacity ${theme.default.transitionDuration} ease-in-out`,
+  });
+
+export const getCloseButtonStyles = (theme: Theme): CSSObject => ({
+  cursor: "pointer",
+  position: "absolute",
+  zIndex: -1,
+  inset: 0,
+  padding: 0,
+  border: 0,
+  appearance: "none",
+  background: "transparent",
+  "&:focus-visible": {
+    outline: theme.btn.outline,
+    outlineOffset: "-0.25rem",
+  },
+});

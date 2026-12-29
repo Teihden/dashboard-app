@@ -1,8 +1,6 @@
 import type { FC, Key, ReactNode } from "react";
-import type { CSSProp } from "styled-components";
-import type Swiper from "swiper";
+import type { Swiper as TSwiper } from "swiper";
 import type { SwiperOptions } from "swiper/types";
-import type { Container, Navigation, NavigationBtn, NavigationItem, Pagination, Slide, Slider, SlideWrapper } from "../ui/styles";
 
 export interface ISliderSlide {
   id: Key;
@@ -11,13 +9,12 @@ export interface ISliderSlide {
 
 export interface ISliderProps {
   className?: string;
-  swiperCfg?: Swiper["params"];
-  swiperThumbsCfg?: Swiper["params"];
+  swiperCfg?: TSwiper["params"];
+  swiperThumbsCfg?: TSwiper["params"];
   slides?: ISliderSlide[] | null;
   thumbsSlides?: ISliderSlide[] | null;
   isLazyLoadingSlide?: boolean;
   isLazyLoadingThumbSlide?: boolean;
-  css?: CSSProp;
 }
 
 const defaultCfg: SwiperOptions = {
@@ -71,13 +68,9 @@ export const cfgs = {
   defaultThumbsCfg,
 };
 
-export interface ISlider extends FC<ISliderProps> {
-  Slider: typeof Slider;
-  Container: typeof Container;
-  Slide: typeof Slide;
-  SlideWrapper: typeof SlideWrapper;
-  Navigation: typeof Navigation;
-  NavigationItem: typeof NavigationItem;
-  NavigationBtn: typeof NavigationBtn;
-  Pagination: typeof Pagination;
-}
+// Swiper exposes these properties as required in its types, but only installs
+// optional modules when selected and deletes instance properties on destroy.
+export type TSwiperRuntime = Omit<TSwiper, "autoplay" | "navigation" | "pagination" | "el"> &
+  Partial<Pick<TSwiper, "autoplay" | "navigation" | "pagination" | "el">>;
+
+export type TSlider = FC<ISliderProps>;

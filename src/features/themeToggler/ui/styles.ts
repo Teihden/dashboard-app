@@ -1,6 +1,5 @@
-import { Btn } from "@shared/ui/btn";
-import styled from "styled-components";
+import type { CSSObject } from "@emotion/react";
 
-export const ThemeToggler = styled(Btn)`
-  display: flex;
-`;
+export const themeTogglerStyles: CSSObject = {
+  display: "flex",
+};

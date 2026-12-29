@@ -1,6 +1,5 @@
 import type { defaultTheme } from "@app/styles";
 import type { FC, InputHTMLAttributes } from "react";
-import type { Input } from "../ui/styles";
 
 type TInputSize = keyof typeof defaultTheme.input.sizes;
 
@@ -17,14 +16,12 @@ export interface IInputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export interface IStyledInputProps {
-  $componentSize: TInputSize;
-  $variant: TInputVariant;
-  $isHover?: boolean;
-  $isFocus?: boolean;
-  $isInvalid?: boolean;
+  componentSize: TInputSize;
+  variant: TInputVariant;
+  isHover?: boolean;
+  isFocus?: boolean;
+  isInvalid?: boolean;
   disabled?: boolean;
 }
 
-export interface IInput extends FC<IInputProps> {
-  Input: typeof Input;
-}
+export type TInput = FC<IInputProps>;

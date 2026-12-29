@@ -1,7 +1,7 @@
 import { useAppStore } from "@app/store/useAppStore";
 import { darkTheme, lightTheme } from "@app/styles";
+import { ThemeProvider } from "@emotion/react";
 import type { FC, PropsWithChildren } from "react";
-import { ThemeProvider } from "styled-components";
 
 const themes = {
   light: lightTheme,
@@ -9,7 +9,7 @@ const themes = {
 };
 
 /**
- * Provides the styled-components theme for application content.
+ * Provides the Emotion theme for application content.
  *
  * @param props - Component props.
  * @returns Style provider component.

@@ -1,2 +1,2 @@
-export type { IAccordion, IAccordionProps, IStyledBtn } from "./config";
+export type { IAccordionProps, IStyledBtn, TAccordion } from "./config";
 export { Accordion } from "./ui/Accordion";

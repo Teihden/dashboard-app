@@ -1,7 +1,7 @@
-import type { Dispatch, Ref, RefObject, SetStateAction } from "react";
+import type { Dispatch, RefObject, SetStateAction } from "react";
 
 export interface IBurgerBtnRef {
-  ref: Ref<HTMLButtonElement | null>;
+  ref: RefObject<HTMLButtonElement | null>;
   isBurgerBtnActive: boolean;
   setIsBurgerBtnActive: Dispatch<SetStateAction<boolean>>;
 }
@@ -12,5 +12,5 @@ export interface IBurgerBtnProps {
 }
 
 export interface IStyledBurgerBtnProps {
-  $isBurgerBtnActive?: boolean;
+  isBurgerBtnActive?: boolean;
 }

@@ -2,7 +2,7 @@ import { defaultTheme } from "@app/styles";
 import ProgressBarModule from "@ramonak/react-progress-bar";
 import { Overlay } from "@shared/ui/overlay";
 import { useEffect, useState } from "react";
-import type { IPreloader } from "../config";
+import type { TPreloader } from "../config";
 import { isPreloaderShown, usePageLoadProgress } from "../lib";
 import * as S from "./styles";
 
@@ -16,8 +16,8 @@ const ProgressBar = (ProgressBarModule as unknown as { default?: typeof Progress
  * @param props.logo - Optional logo rendered above the progress bar.
  * @returns Preloader component.
  */
-export const Preloader: IPreloader = (props) => {
-  const { logo = null } = props;
+export const Preloader: TPreloader = (props) => {
+  const { logo = null, className } = props;
 
   const progress = usePageLoadProgress();
   const [isVisible, setIsVisible] = useState(() => !isPreloaderShown());
@@ -37,8 +37,11 @@ export const Preloader: IPreloader = (props) => {
 
   return (
     <Overlay isVisible={isVisible}>
-      <S.Preloader>
-        {logo && <S.Logo>{logo}</S.Logo>}
+      <div
+        css={S.getPreloaderStyles}
+        className={className}
+      >
+        {logo && <div css={S.logoStyles}>{logo}</div>}
         <ProgressBar
           className={"progress-bar"}
           completed={progress}
@@ -51,9 +54,7 @@ export const Preloader: IPreloader = (props) => {
           isLabelVisible={false}
           transitionDuration={"0.2s"}
         />
-      </S.Preloader>
+      </div>
     </Overlay>
   );
 };
-
-Preloader.Preloader = S.Preloader;
